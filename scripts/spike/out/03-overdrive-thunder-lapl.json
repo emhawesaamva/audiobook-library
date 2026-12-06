@@ -1,0 +1,1723 @@
+{
+  "ranAt": "2026-12-06T19:21:26.719Z",
+  "discovery": {
+    "ebook": {
+      "ebook-kindle": 51,
+      "ebook-overdrive": 65,
+      "ebook-epub-adobe": 60,
+      "ebook-kobo": 52,
+      "ebook-epub-open": 6,
+      "ebook-pdf-adobe": 2
+    },
+    "audiobook": {
+      "audiobook-overdrive": 31,
+      "audiobook-mp3": 31
+    }
+  },
+  "unknownFormat": {
+    "error": "https://thunder.api.overdrive.com/v2/libraries/lapl/media?query=dune&format=ebook-not-a-format&perPage=5 -> 400"
+  },
+  "summary": {
+    "library": "lapl",
+    "formatList": "ebook-overdrive,ebook-epub-adobe,ebook-kindle,ebook-epub-open,ebook-pdf-adobe",
+    "ebookMatched": "100% (50/50)",
+    "ebookOwned": "100% (50/50)",
+    "ebookAvailable": "34% (17/50)",
+    "ebookWait": "66% (33/50)",
+    "ebookWaitWithEstimate": "100% (33/33)",
+    "matchedTypeNotEbook": [],
+    "audiobookOwned": "94% (47/50)",
+    "errors": []
+  },
+  "results": [
+    {
+      "id": "S01",
+      "title": "Pride and Prejudice",
+      "ebook": {
+        "totalItems": 313,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-epub-open"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": null,
+        "holds": 0,
+        "copies": null
+      },
+      "audio": {
+        "totalItems": 115,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 14,
+        "holds": 0,
+        "copies": 1
+      }
+    },
+    {
+      "id": "S02",
+      "title": "Frankenstein",
+      "ebook": {
+        "totalItems": 103,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-epub-open"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": null,
+        "holds": 0,
+        "copies": null
+      },
+      "audio": {
+        "totalItems": 41,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 90,
+        "holds": 31,
+        "copies": 5
+      }
+    },
+    {
+      "id": "S03",
+      "title": "The Great Gatsby",
+      "ebook": {
+        "totalItems": 68,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-overdrive",
+          "ebook-epub-adobe"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": null,
+        "holds": 0,
+        "copies": null
+      },
+      "audio": {
+        "totalItems": 16,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 6,
+        "holds": 3,
+        "copies": 11
+      }
+    },
+    {
+      "id": "S04",
+      "title": "Nineteen Eighty-Four",
+      "ebook": {
+        "totalItems": 6,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-overdrive",
+          "ebook-pdf-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 28,
+        "holds": 1,
+        "copies": 1
+      },
+      "audio": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 7,
+        "holds": 0,
+        "copies": 2
+      }
+    },
+    {
+      "id": "S05",
+      "title": "To Kill a Mockingbird",
+      "ebook": {
+        "totalItems": 21,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 44,
+        "holds": 30,
+        "copies": 10
+      },
+      "audio": {
+        "totalItems": 9,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 3,
+        "holds": 7,
+        "copies": 49
+      }
+    },
+    {
+      "id": "S06",
+      "title": "One Hundred Years of Solitude",
+      "ebook": {
+        "totalItems": 15,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-epub-open",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 79,
+        "holds": 66,
+        "copies": 12
+      },
+      "audio": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": null,
+        "holds": 0,
+        "copies": null
+      }
+    },
+    {
+      "id": "S07",
+      "title": "The Name of the Rose",
+      "ebook": {
+        "totalItems": 13,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 39,
+        "holds": 21,
+        "copies": 8
+      },
+      "audio": {
+        "totalItems": 3,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 62,
+        "holds": 43,
+        "copies": 10
+      }
+    },
+    {
+      "id": "S08",
+      "title": "Beloved",
+      "ebook": {
+        "totalItems": 24,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 84,
+        "holds": 124,
+        "copies": 21
+      },
+      "audio": {
+        "totalItems": 11,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 4,
+        "holds": 14,
+        "copies": 64
+      }
+    },
+    {
+      "id": "S09",
+      "title": "Kitchen",
+      "ebook": {
+        "totalItems": 1,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 11,
+        "holds": 6,
+        "copies": 9
+      },
+      "audio": {
+        "totalItems": 0,
+        "matched": false,
+        "type": null,
+        "formats": [],
+        "owned": false,
+        "available": null,
+        "waitDays": null,
+        "holds": null,
+        "copies": null
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Never Let Me Go",
+      "ebook": {
+        "totalItems": 12,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 50,
+        "holds": 149,
+        "copies": 42
+      },
+      "audio": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 35,
+        "holds": 150,
+        "copies": 61
+      }
+    },
+    {
+      "id": "S11",
+      "title": "The Road",
+      "ebook": {
+        "totalItems": 20,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 66,
+        "holds": 79,
+        "copies": 17
+      },
+      "audio": {
+        "totalItems": 11,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 29
+      }
+    },
+    {
+      "id": "S12",
+      "title": "Gone Girl",
+      "ebook": {
+        "totalItems": 144,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 176
+      },
+      "audio": {
+        "totalItems": 87,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 94
+      }
+    },
+    {
+      "id": "S13",
+      "title": "Sapiens",
+      "ebook": {
+        "totalItems": 36,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 31
+      },
+      "audio": {
+        "totalItems": 13,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 200
+      }
+    },
+    {
+      "id": "S14",
+      "title": "Convenience Store Woman",
+      "ebook": {
+        "totalItems": 12,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 10,
+        "holds": 19,
+        "copies": 28
+      },
+      "audio": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 26,
+        "holds": 21,
+        "copies": 12
+      }
+    },
+    {
+      "id": "S15",
+      "title": "Educated",
+      "ebook": {
+        "totalItems": 25,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 161
+      },
+      "audio": {
+        "totalItems": 11,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 329
+      }
+    },
+    {
+      "id": "S16",
+      "title": "Atomic Habits",
+      "ebook": {
+        "totalItems": 23,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 29,
+        "holds": 109,
+        "copies": 54
+      },
+      "audio": {
+        "totalItems": 26,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 19,
+        "holds": 192,
+        "copies": 150
+      }
+    },
+    {
+      "id": "S17",
+      "title": "The Midnight Library",
+      "ebook": {
+        "totalItems": 31,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 62,
+        "holds": 313,
+        "copies": 72
+      },
+      "audio": {
+        "totalItems": 22,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 92,
+        "holds": 431,
+        "copies": 66
+      }
+    },
+    {
+      "id": "S18",
+      "title": "Project Hail Mary",
+      "ebook": {
+        "totalItems": 9,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 1,
+        "holds": 17,
+        "copies": 444
+      },
+      "audio": {
+        "totalItems": 3,
+        "matched": false,
+        "type": null,
+        "formats": [],
+        "owned": false,
+        "available": null,
+        "waitDays": null,
+        "holds": null,
+        "copies": null
+      }
+    },
+    {
+      "id": "S19",
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "ebook": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 46,
+        "holds": 118,
+        "copies": 37
+      },
+      "audio": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 55,
+        "holds": 206,
+        "copies": 53
+      }
+    },
+    {
+      "id": "S20",
+      "title": "Demon Copperhead",
+      "ebook": {
+        "totalItems": 8,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 43,
+        "holds": 48,
+        "copies": 16
+      },
+      "audio": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 2,
+        "holds": 18,
+        "copies": 261
+      }
+    },
+    {
+      "id": "S21",
+      "title": "Orbital",
+      "ebook": {
+        "totalItems": 5,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 250
+      },
+      "audio": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 24,
+        "holds": 16,
+        "copies": 10
+      }
+    },
+    {
+      "id": "S22",
+      "title": "James",
+      "ebook": {
+        "totalItems": 6,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 3,
+        "holds": 8,
+        "copies": 55
+      },
+      "audio": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 6,
+        "holds": 25,
+        "copies": 67
+      }
+    },
+    {
+      "id": "S23",
+      "title": "The Women",
+      "ebook": {
+        "totalItems": 114,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 67,
+        "holds": 208,
+        "copies": 44
+      },
+      "audio": {
+        "totalItems": 45,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 377
+      }
+    },
+    {
+      "id": "S24",
+      "title": "Intermezzo",
+      "ebook": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 72,
+        "holds": 60,
+        "copies": 12
+      },
+      "audio": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 263
+      }
+    },
+    {
+      "id": "S25",
+      "title": "The God of the Woods",
+      "ebook": {
+        "totalItems": 5,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 31,
+        "holds": 147,
+        "copies": 69
+      },
+      "audio": {
+        "totalItems": 3,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 13,
+        "holds": 96,
+        "copies": 113
+      }
+    },
+    {
+      "id": "R01",
+      "title": "Anne of Green Gables",
+      "ebook": {
+        "totalItems": 38,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 3,
+        "holds": 0,
+        "copies": 5
+      },
+      "audio": {
+        "totalItems": 24,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 26,
+        "holds": 10,
+        "copies": 6
+      }
+    },
+    {
+      "id": "R02",
+      "title": "The Fellowship of the Ring",
+      "ebook": {
+        "totalItems": 12,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 84
+      },
+      "audio": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 48
+      }
+    },
+    {
+      "id": "R03",
+      "title": "The Lion, the Witch and the Wardrobe",
+      "ebook": {
+        "totalItems": 9,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 18
+      },
+      "audio": {
+        "totalItems": 14,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 24
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Murder on the Orient Express",
+      "ebook": {
+        "totalItems": 187,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 70,
+        "holds": 14,
+        "copies": 3
+      },
+      "audio": {
+        "totalItems": 149,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 37
+      }
+    },
+    {
+      "id": "R05",
+      "title": "Dune",
+      "ebook": {
+        "totalItems": 68,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 116,
+        "holds": 148,
+        "copies": 18
+      },
+      "audio": {
+        "totalItems": 30,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 4,
+        "holds": 29,
+        "copies": 121
+      }
+    },
+    {
+      "id": "R06",
+      "title": "Foundation",
+      "ebook": {
+        "totalItems": 17,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 40,
+        "holds": 19,
+        "copies": 7
+      },
+      "audio": {
+        "totalItems": 13,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 10,
+        "holds": 9,
+        "copies": 14
+      }
+    },
+    {
+      "id": "R07",
+      "title": "Killing Floor",
+      "ebook": {
+        "totalItems": 5,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 3,
+        "holds": 2,
+        "copies": 17
+      },
+      "audio": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 27,
+        "holds": 29,
+        "copies": 16
+      }
+    },
+    {
+      "id": "R08",
+      "title": "A Game of Thrones",
+      "ebook": {
+        "totalItems": 76,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 2,
+        "holds": 1,
+        "copies": 27
+      },
+      "audio": {
+        "totalItems": 17,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 160
+      }
+    },
+    {
+      "id": "R09",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "ebook": {
+        "totalItems": 3,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 30
+      },
+      "audio": {
+        "totalItems": 5,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 34
+      }
+    },
+    {
+      "id": "R10",
+      "title": "The Shadow of the Wind",
+      "ebook": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 56,
+        "holds": 71,
+        "copies": 18
+      },
+      "audio": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 81,
+        "holds": 103,
+        "copies": 18
+      }
+    },
+    {
+      "id": "R11",
+      "title": "The Lightning Thief",
+      "ebook": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 9,
+        "holds": 13,
+        "copies": 23
+      },
+      "audio": {
+        "totalItems": 3,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 16,
+        "holds": 50,
+        "copies": 46
+      }
+    },
+    {
+      "id": "R12",
+      "title": "The Girl with the Dragon Tattoo",
+      "ebook": {
+        "totalItems": 30,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 31
+      },
+      "audio": {
+        "totalItems": 17,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 3,
+        "holds": 2,
+        "copies": 20
+      }
+    },
+    {
+      "id": "R13",
+      "title": "The Name of the Wind",
+      "ebook": {
+        "totalItems": 6,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 8,
+        "holds": 18,
+        "copies": 36
+      },
+      "audio": {
+        "totalItems": 1,
+        "matched": false,
+        "type": null,
+        "formats": [],
+        "owned": false,
+        "available": null,
+        "waitDays": null,
+        "holds": null,
+        "copies": null
+      }
+    },
+    {
+      "id": "R14",
+      "title": "The Three-Body Problem",
+      "ebook": {
+        "totalItems": 11,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-epub-open",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 82,
+        "holds": 121,
+        "copies": 21
+      },
+      "audio": {
+        "totalItems": 10,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 171
+      }
+    },
+    {
+      "id": "R15",
+      "title": "The Hunger Games",
+      "ebook": {
+        "totalItems": 49,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 7,
+        "holds": 19,
+        "copies": 41
+      },
+      "audio": {
+        "totalItems": 16,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 108,
+        "holds": 360,
+        "copies": 47
+      }
+    },
+    {
+      "id": "R16",
+      "title": "The Way of Kings",
+      "ebook": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-epub-open",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 59,
+        "holds": 66,
+        "copies": 16
+      },
+      "audio": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 3,
+        "holds": 10,
+        "copies": 55
+      }
+    },
+    {
+      "id": "R17",
+      "title": "My Brilliant Friend",
+      "ebook": {
+        "totalItems": 26,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 64
+      },
+      "audio": {
+        "totalItems": 15,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": null,
+        "holds": 0,
+        "copies": null
+      }
+    },
+    {
+      "id": "R18",
+      "title": "The Cuckoo's Calling",
+      "ebook": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 75
+      },
+      "audio": {
+        "totalItems": 1,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 20
+      }
+    },
+    {
+      "id": "R19",
+      "title": "A Court of Thorns and Roses",
+      "ebook": {
+        "totalItems": 34,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 1,
+        "holds": 15,
+        "copies": 292
+      },
+      "audio": {
+        "totalItems": 47,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 5,
+        "holds": 23,
+        "copies": 73
+      }
+    },
+    {
+      "id": "R20",
+      "title": "Before the Coffee Gets Cold",
+      "ebook": {
+        "totalItems": 10,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 15
+      },
+      "audio": {
+        "totalItems": 7,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 6,
+        "holds": 17,
+        "copies": 49
+      }
+    },
+    {
+      "id": "R21",
+      "title": "All Systems Red",
+      "ebook": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-epub-open",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 11,
+        "holds": 17,
+        "copies": 24
+      },
+      "audio": {
+        "totalItems": 2,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 7,
+        "holds": 9,
+        "copies": 22
+      }
+    },
+    {
+      "id": "R22",
+      "title": "The Thursday Murder Club",
+      "ebook": {
+        "totalItems": 68,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 58,
+        "holds": 57,
+        "copies": 14
+      },
+      "audio": {
+        "totalItems": 43,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 104,
+        "holds": 147,
+        "copies": 20
+      }
+    },
+    {
+      "id": "R23",
+      "title": "Fourth Wing",
+      "ebook": {
+        "totalItems": 22,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 92,
+        "holds": 429,
+        "copies": 66
+      },
+      "audio": {
+        "totalItems": 25,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 8,
+        "holds": 52,
+        "copies": 93
+      }
+    },
+    {
+      "id": "R24",
+      "title": "Onyx Storm",
+      "ebook": {
+        "totalItems": 9,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 1,
+        "holds": 0,
+        "copies": 830
+      },
+      "audio": {
+        "totalItems": 21,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": true,
+        "waitDays": 6,
+        "holds": 23,
+        "copies": 61
+      }
+    },
+    {
+      "id": "R25",
+      "title": "Sunrise on the Reaping",
+      "ebook": {
+        "totalItems": 4,
+        "matched": true,
+        "type": "ebook",
+        "formats": [
+          "ebook-kindle",
+          "ebook-overdrive",
+          "ebook-epub-adobe",
+          "ebook-kobo"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 22,
+        "holds": 703,
+        "copies": 464
+      },
+      "audio": {
+        "totalItems": 3,
+        "matched": true,
+        "type": "audiobook",
+        "formats": [
+          "audiobook-overdrive",
+          "audiobook-mp3"
+        ],
+        "owned": true,
+        "available": false,
+        "waitDays": 38,
+        "holds": 806,
+        "copies": 302
+      }
+    }
+  ]
+}

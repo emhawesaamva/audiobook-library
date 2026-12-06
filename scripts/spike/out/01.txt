@@ -1,0 +1,105 @@
+| id  | title                              | A rank | B rank | B title-only | pages | cover | rating (n)  | dist 1-5 | expected             | genre (priority)     | genre (first subj)   |
+|-----|------------------------------------|--------|--------|--------------|-------|-------|-------------|----------|----------------------|----------------------|----------------------|
+| S01 | Pride and Prejudice                | 1      | 1      |              | 351   | y     | 4.22 (432)  | y        | Classics             | Romance              | Romance              |
+| S02 | Frankenstein                       | 1      | 1      |              | 240   | y     | 3.98 (235)  | y        | Classics             | Science Fiction      | Horror               |
+| S03 | The Great Gatsby                   | 1      | 1      |              | 185   | y     | 4.00 (266)  | y        | Classics             | Romance              | Self-Help            |
+| S04 | Nineteen Eighty-Four               | 1      | miss   | miss         | 314   | y     | 4.31 (471)  | y        | Classics             | Science Fiction      | Science Fiction      |
+| S05 | To Kill a Mockingbird              | 1      | 1      |              | 320   | y     | 4.14 (292)  | y        | Classics             | Classics             | Classics             |
+| S06 | One Hundred Years of Solitude      | miss   | 1      |              |       |       | 3.50 (2)    | y        | Literary Fiction     |                      |                      |
+| S07 | The Name of the Rose               | miss   | 1      |              | 518   | y     | 4.00 (1)    | y        | Historical Fiction   |                      |                      |
+| S08 | Beloved                            | 1      | 1      |              | 321   | y     | 3.91 (75)   | y        | Literary Fiction     | Crime                | History              |
+| S09 | Kitchen                            | miss   | miss   | 2 (吉本 ばなな)   |       |       |             |          | Literary Fiction     |                      |                      |
+| S10 | Never Let Me Go                    | 1      | 1      |              | 319   | y     | 3.86 (79)   | y        | Literary Fiction     | Science Fiction      | Science Fiction      |
+| S11 | The Road                           | 1      | 1      |              | 256   | y     | 3.87 (183)  | y        | Literary Fiction     | Science Fiction      | Action & Adventure   |
+| S12 | Gone Girl                          | 1      | 1      |              | 475   | y     | 3.80 (81)   | y        | Thriller             | Thriller             | Mystery              |
+| S13 | Sapiens                            | 1      | 1      |              | 456   | y     | 4.19 (216)  | y        | History              | Science & Technology | Science & Technology |
+| S14 | Convenience Store Woman            | miss   | miss   | 1 (村田沙耶香)    |       |       |             |          | Literary Fiction     |                      |                      |
+| S15 | Educated                           | 1      | 1      |              | 384   | y     | 4.46 (24)   | y        | Memoir               | Children             | Biography            |
+| S16 | Atomic Habits                      | 1      | 1      |              | 322   | y     | 3.97 (1515) | y        | Self-Help            | Self-Help            | Business & Finance   |
+| S17 | The Midnight Library               | 1      | 1      |              | 304   | y     | 4.01 (92)   | y        | Contemporary Fiction | Science Fiction      | Fantasy              |
+| S18 | Project Hail Mary                  | 1      | 1      |              | 496   | y     | 4.54 (203)  | y        | Science Fiction      | Science Fiction      | Science Fiction      |
+| S19 | Tomorrow, and Tomorrow, and Tomorr | 1      | 1      |              | 460   | y     | 4.09 (32)   | y        | Literary Fiction     |                      |                      |
+| S20 | Demon Copperhead                   | 1      | 1      |              | 560   | y     | 4.56 (9)    | y        | Literary Fiction     | Young Adult          | Young Adult          |
+| S21 | Orbital                            | 1      | 1      |              | 144   | y     | 3.00 (1)    | y        | Literary Fiction     |                      |                      |
+| S22 | James                              | 1      | 1      |              | 320   | y     | 4.08 (13)   | y        | Historical Fiction   | Historical Fiction   | Comedy               |
+| S23 | The Women                          | 2      | 1      |              | 480   | y     | 4.00 (5)    | y        | Historical Fiction   | Historical Fiction   | Historical Fiction   |
+| S24 | Intermezzo                         | 1      | 1      |              | 459   | y     | 3.33 (12)   | y        | Literary Fiction     | Literary Fiction     | Literary Fiction     |
+| S25 | The God of the Woods               | 1      | 1      |              | 438   | y     | 4.00 (7)    | y        | Mystery              |                      |                      |
+| R01 | Anne of Green Gables               | 1      | 1      |              | 309   | y     | 4.34 (113)  | y        | Classics             | Fantasy              | Children             |
+| R02 | The Fellowship of the Ring         | 1      | 1      |              | 492   | y     | 4.35 (413)  | y        | Fantasy              | Fantasy              | Fantasy              |
+| R03 | The Lion, the Witch and the Wardro | 1      | 1      |              | 186   | y     | 4.13 (124)  | y        | Children             | Science Fiction      | Children             |
+| R04 | Murder on the Orient Express       | 1      | 1      |              | 240   | y     | 4.14 (135)  | y        | Mystery              | Mystery              | Mystery              |
+| R05 | Dune                               | 1      | 1      |              | 605   | y     | 4.32 (470)  | y        | Science Fiction      | Science Fiction      | Science Fiction      |
+| R06 | Foundation                         | 1      | 1      |              | 240   | y     | 4.08 (318)  | y        | Science Fiction      | Science Fiction      | History              |
+| R07 | Killing Floor                      | 1      | 1      |              | 500   | y     | 3.78 (41)   | y        | Thriller             | Thriller             | Mystery              |
+| R08 | A Game of Thrones                  | 1      | 1      |              | 801   | y     | 4.23 (776)  | y        | Fantasy              | Science Fiction      | Action & Adventure   |
+| R09 | Harry Potter and the Prisoner of A | 1      | 1      |              | 416   | y     | 4.26 (671)  | y        | Fantasy              | Science Fiction      | Fantasy              |
+| R10 | The Shadow of the Wind             | 3      | 1      |              |       |       |             |          | Literary Fiction     |                      |                      |
+| R11 | The Lightning Thief                | 1      | 1      |              | 384   | y     | 4.29 (447)  | y        | Middle Grade         | Science Fiction      | Fantasy              |
+| R12 | The Girl with the Dragon Tattoo    | miss   | miss   | miss         |       |       |             |          | Thriller             |                      |                      |
+| R13 | The Name of the Wind               | 1      | 1      |              | 736   | y     | 4.35 (266)  | y        | Fantasy              | Fantasy              | Young Adult          |
+| R14 | The Three-Body Problem             | miss   | 3      |              |       | y     |             |          | Science Fiction      |                      |                      |
+| R15 | The Hunger Games                   | 1      | 1      |              | 397   | y     | 4.13 (605)  | y        | Young Adult          | Science Fiction      | Science Fiction      |
+| R16 | The Way of Kings                   | 1      | 1      |              | 1008  | y     | 4.51 (169)  | y        | Fantasy              | Fantasy              | Fantasy              |
+| R17 | My Brilliant Friend                | 2      | 1      |              | 256   | y     |             |          | Literary Fiction     | Historical Fiction   | Historical Fiction   |
+| R18 | The Cuckoo's Calling               | 1      | 1      |              | 480   | y     | 3.75 (36)   | y        | Mystery              | Mystery              | Crime                |
+| R19 | A Court of Thorns and Roses        | 1      | 1      |              | 454   | y     | 3.92 (158)  | y        | Fantasy              | Fantasy              | Fantasy              |
+| R20 | Before the Coffee Gets Cold        | miss   | miss   | 1 (川口俊和)     |       |       |             |          | Literary Fiction     |                      |                      |
+| R21 | All Systems Red                    | 1      | 1      |              | 158   | y     | 4.29 (45)   | y        | Science Fiction      | Science Fiction      | Science Fiction      |
+| R22 | The Thursday Murder Club           | 1      | 1      |              | 449   | y     | 3.65 (20)   | y        | Mystery              | Thriller             | Mystery              |
+| R23 | Fourth Wing                        | 1      | 1      |              | 522   | y     | 4.31 (120)  | y        | Fantasy              | Fantasy              | Fantasy              |
+| R24 | Onyx Storm                         | 1      | 1      |              | 544   | y     | 4.41 (41)   | y        | Fantasy              | Fantasy              | Fantasy              |
+| R25 | Sunrise on the Reaping             | 1      | 1      |              | 400   | y     | 4.52 (42)   | y        | Young Adult          | Science Fiction      | Young Adult          |
+
+Summary (denominator = all 50 titles):
+{
+  "A": {
+    "top3": "86% (43/50)",
+    "top3TitleOnly": "94% (47/50)",
+    "titleOnlyNonLatinAuthor": [
+      "S09",
+      "S14",
+      "R20"
+    ],
+    "rank1": "80% (40/50)",
+    "pages": "84% (42/50)",
+    "cover": "84% (42/50)",
+    "ratings": "82% (41/50)",
+    "ratings200": "32% (16/50)",
+    "dist": "82% (41/50)",
+    "medianRatingCount": 124,
+    "ratingsUnder10": "8% (4/50)",
+    "genrePriority": "38% (19/50)",
+    "genreFirst": "32% (16/50)",
+    "genreAny": "78% (39/50)"
+  },
+  "B": {
+    "top3": "90% (45/50)",
+    "top3TitleOnly": "96% (48/50)",
+    "titleOnlyNonLatinAuthor": [
+      "S09",
+      "S14",
+      "R20"
+    ],
+    "rank1": "88% (44/50)",
+    "pages": "84% (42/50)",
+    "cover": "86% (43/50)",
+    "ratings": "84% (42/50)",
+    "ratings200": "30% (15/50)",
+    "dist": "84% (42/50)",
+    "medianRatingCount": 120,
+    "ratingsUnder10": "12% (6/50)",
+    "genrePriority": "38% (19/50)",
+    "genreFirst": "32% (16/50)",
+    "genreAny": "76% (38/50)"
+  },
+  "bestOfAB": {
+    "top3": "92% (46/50)",
+    "pages": "86% (43/50)",
+    "cover": "88% (44/50)",
+    "ratings": "86% (43/50)",
+    "dist": "86% (43/50)"
+  }
+}
+
+Thresholds: top-3 >= 90%, pages >= 80%, cover >= 90%, ratings >= 50%

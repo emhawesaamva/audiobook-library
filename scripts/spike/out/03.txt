@@ -1,0 +1,86 @@
+Library: lapl
+
+Format ids seen, by item type (count of items carrying each):
+{
+  "ebook": {
+    "ebook-kindle": 51,
+    "ebook-overdrive": 65,
+    "ebook-epub-adobe": 60,
+    "ebook-kobo": 52,
+    "ebook-epub-open": 6,
+    "ebook-pdf-adobe": 2
+  },
+  "audiobook": {
+    "audiobook-overdrive": 31,
+    "audiobook-mp3": 31
+  }
+}
+
+Unknown format id behaviour: {"error":"https://thunder.api.overdrive.com/v2/libraries/lapl/media?query=dune&format=ebook-not-a-format&perPage=5 -> 400"}
+
+| id  | title                              | ebook type | ebook state | holds | copies | ebook formats                                                            | audiobook state |
+|-----|------------------------------------|------------|-------------|-------|--------|--------------------------------------------------------------------------|-----------------|
+| S01 | Pride and Prejudice                | ebook      | available   | 0     |        | ebook-overdrive ebook-epub-adobe ebook-epub-open                         | wait 14d        |
+| S02 | Frankenstein                       | ebook      | available   | 0     |        | ebook-overdrive ebook-epub-adobe ebook-epub-open                         | wait 90d        |
+| S03 | The Great Gatsby                   | ebook      | available   | 0     |        | ebook-overdrive ebook-epub-adobe                                         | wait 6d         |
+| S04 | Nineteen Eighty-Four               | ebook      | wait 28d    | 1     | 1      | ebook-overdrive ebook-pdf-adobe ebook-kobo                               | available       |
+| S05 | To Kill a Mockingbird              | ebook      | wait 44d    | 30    | 10     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 3d         |
+| S06 | One Hundred Years of Solitude      | ebook      | wait 79d    | 66    | 12     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-epub-open ebook-kobo | available       |
+| S07 | The Name of the Rose               | ebook      | wait 39d    | 21    | 8      | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 62d        |
+| S08 | Beloved                            | ebook      | wait 84d    | 124   | 21     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 4d         |
+| S09 | Kitchen                            | ebook      | wait 11d    | 6     | 9      | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | absent          |
+| S10 | Never Let Me Go                    | ebook      | wait 50d    | 149   | 42     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 35d        |
+| S11 | The Road                           | ebook      | wait 66d    | 79    | 17     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S12 | Gone Girl                          | ebook      | available   | 0     | 176    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S13 | Sapiens                            | ebook      | available   | 0     | 31     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S14 | Convenience Store Woman            | ebook      | wait 10d    | 19    | 28     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 26d        |
+| S15 | Educated                           | ebook      | available   | 0     | 161    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S16 | Atomic Habits                      | ebook      | wait 29d    | 109   | 54     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 19d        |
+| S17 | The Midnight Library               | ebook      | wait 62d    | 313   | 72     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 92d        |
+| S18 | Project Hail Mary                  | ebook      | wait 1d     | 17    | 444    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | absent          |
+| S19 | Tomorrow, and Tomorrow, and Tomorr | ebook      | wait 46d    | 118   | 37     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 55d        |
+| S20 | Demon Copperhead                   | ebook      | wait 43d    | 48    | 16     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S21 | Orbital                            | ebook      | available   | 0     | 250    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 24d        |
+| S22 | James                              | ebook      | wait 3d     | 8     | 55     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 6d         |
+| S23 | The Women                          | ebook      | wait 67d    | 208   | 44     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S24 | Intermezzo                         | ebook      | wait 72d    | 60    | 12     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| S25 | The God of the Woods               | ebook      | wait 31d    | 147   | 69     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 13d        |
+| R01 | Anne of Green Gables               | ebook      | available   | 0     | 5      | ebook-overdrive ebook-epub-adobe ebook-kobo                              | wait 26d        |
+| R02 | The Fellowship of the Ring         | ebook      | available   | 0     | 84     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R03 | The Lion, the Witch and the Wardro | ebook      | available   | 0     | 18     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R04 | Murder on the Orient Express       | ebook      | wait 70d    | 14    | 3      | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R05 | Dune                               | ebook      | wait 116d   | 148   | 18     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 4d         |
+| R06 | Foundation                         | ebook      | wait 40d    | 19    | 7      | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 10d        |
+| R07 | Killing Floor                      | ebook      | wait 3d     | 2     | 17     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 27d        |
+| R08 | A Game of Thrones                  | ebook      | wait 2d     | 1     | 27     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R09 | Harry Potter and the Prisoner of A | ebook      | available   | 0     | 30     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R10 | The Shadow of the Wind             | ebook      | wait 56d    | 71    | 18     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 81d        |
+| R11 | The Lightning Thief                | ebook      | wait 9d     | 13    | 23     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 16d        |
+| R12 | The Girl with the Dragon Tattoo    | ebook      | available   | 0     | 31     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R13 | The Name of the Wind               | ebook      | wait 8d     | 18    | 36     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | absent          |
+| R14 | The Three-Body Problem             | ebook      | wait 82d    | 121   | 21     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-epub-open ebook-kobo | available       |
+| R15 | The Hunger Games                   | ebook      | available   | 19    | 41     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 108d       |
+| R16 | The Way of Kings                   | ebook      | wait 59d    | 66    | 16     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-epub-open ebook-kobo | wait 3d         |
+| R17 | My Brilliant Friend                | ebook      | available   | 0     | 64     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R18 | The Cuckoo's Calling               | ebook      | available   | 0     | 75     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R19 | A Court of Thorns and Roses        | ebook      | wait 1d     | 15    | 292    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 5d         |
+| R20 | Before the Coffee Gets Cold        | ebook      | available   | 0     | 15     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 6d         |
+| R21 | All Systems Red                    | ebook      | wait 11d    | 17    | 24     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-epub-open ebook-kobo | wait 7d         |
+| R22 | The Thursday Murder Club           | ebook      | wait 58d    | 57    | 14     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 104d       |
+| R23 | Fourth Wing                        | ebook      | wait 92d    | 429   | 66     | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 8d         |
+| R24 | Onyx Storm                         | ebook      | available   | 0     | 830    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | available       |
+| R25 | Sunrise on the Reaping             | ebook      | wait 22d    | 703   | 464    | ebook-kindle ebook-overdrive ebook-epub-adobe ebook-kobo                 | wait 38d        |
+
+Summary:
+{
+  "library": "lapl",
+  "formatList": "ebook-overdrive,ebook-epub-adobe,ebook-kindle,ebook-epub-open,ebook-pdf-adobe",
+  "ebookMatched": "100% (50/50)",
+  "ebookOwned": "100% (50/50)",
+  "ebookAvailable": "34% (17/50)",
+  "ebookWait": "66% (33/50)",
+  "ebookWaitWithEstimate": "100% (33/33)",
+  "matchedTypeNotEbook": [],
+  "audiobookOwned": "94% (47/50)",
+  "errors": []
+}

@@ -1,0 +1,62 @@
+| id  | title                          | OL avg | OL n | Audible avg | Audible n | diff  |
+|-----|--------------------------------|--------|------|-------------|-----------|-------|
+| S01 | Pride and Prejudice            | 4.22   | 432  |             |           |       |
+| S02 | Frankenstein                   | 3.98   | 235  |             |           |       |
+| S03 | The Great Gatsby               | 4.00   | 266  | 4.5         | 23957     | 0.50  |
+| S04 | Nineteen Eighty-Four           | 4.31   | 471  | 3           | 1         | -1.31 |
+| S05 | To Kill a Mockingbird          | 4.14   | 292  | 4.8         | 49721     | 0.66  |
+| S06 | One Hundred Years of Solitude  | 3.50   | 2    | 4.1         | 6780      | 0.60  |
+| S07 | The Name of the Rose           | 4.00   | 1    |             |           |       |
+| S08 | Beloved                        | 3.91   | 75   | 4.5         | 5550      | 0.59  |
+| S09 | Kitchen                        |        |      | 4.3         | 300       |       |
+| S10 | Never Let Me Go                | 3.86   | 79   | 4           | 11256     | 0.14  |
+| S11 | The Road                       | 3.87   | 183  | 4.4         | 24703     | 0.53  |
+| S12 | Gone Girl                      | 3.80   | 81   | 4.4         | 60150     | 0.60  |
+| S13 | Sapiens                        | 4.19   | 216  | 4.7         | 57687     | 0.51  |
+| S14 | Convenience Store Woman        |        |      | 4.1         | 124       |       |
+| S15 | Educated                       | 4.46   | 24   | 4.8         | 129534    | 0.34  |
+| S16 | Atomic Habits                  | 3.97   | 1515 | 4.8         | 149737    | 0.83  |
+| S17 | The Midnight Library           | 4.01   | 92   | 4.6         | 71982     | 0.59  |
+| S18 | Project Hail Mary              | 4.54   | 203  | 4.9         | 318488    | 0.36  |
+| S19 | Tomorrow, and Tomorrow, and To | 4.09   | 32   | 4.4         | 17754     | 0.31  |
+| S20 | Demon Copperhead               | 4.56   | 9    | 4.8         | 37011     | 0.24  |
+| S21 | Orbital                        | 3.00   | 1    | 3.7         | 748       | 0.70  |
+| S22 | James                          | 4.08   | 13   | 4.8         | 20358     | 0.72  |
+| S23 | The Women                      | 4.00   | 5    | 4.8         | 60770     | 0.80  |
+| S24 | Intermezzo                     | 3.33   | 12   | 4.3         | 1831      | 0.97  |
+| S25 | The God of the Woods           | 4.00   | 7    | 4.3         | 17023     | 0.30  |
+| R01 | Anne of Green Gables           | 4.34   | 113  | 3.7         | 28        | -0.64 |
+| R02 | The Fellowship of the Ring     | 4.35   | 413  | 4.9         | 25906     | 0.55  |
+| R03 | The Lion, the Witch and the Wa | 4.13   | 124  | 4.7         | 17422     | 0.57  |
+| R04 | Murder on the Orient Express   | 4.14   | 135  | 4.7         | 13859     | 0.56  |
+| R05 | Dune                           | 4.32   | 470  | 5           | 6         | 0.68  |
+| R06 | Foundation                     | 4.08   | 318  | 4.4         | 19450     | 0.32  |
+| R07 | Killing Floor                  | 3.78   | 41   | 4.5         | 22614     | 0.72  |
+| R08 | A Game of Thrones              | 4.23   | 776  | 4.8         | 149167    | 0.57  |
+| R09 | Harry Potter and the Prisoner  | 4.26   | 671  | 4.9         | 2167      | 0.64  |
+| R10 | The Shadow of the Wind         |        |      | 4.2         | 7139      |       |
+| R11 | The Lightning Thief            | 4.29   | 447  | 4.7         | 34521     | 0.41  |
+| R12 | The Girl with the Dragon Tatto |        |      | 4.6         | 42306     |       |
+| R13 | The Name of the Wind           | 4.35   | 266  | 4.7         | 109564    | 0.35  |
+| R14 | The Three-Body Problem         |        |      | 4.4         | 31705     |       |
+| R15 | The Hunger Games               | 4.13   | 605  | 4.9         | 17816     | 0.77  |
+| R16 | The Way of Kings               | 4.51   | 169  | 4.8         | 114541    | 0.29  |
+| R17 | My Brilliant Friend            |        |      | 4.1         | 9304      |       |
+| R18 | The Cuckoo's Calling           | 3.75   | 36   | 4.4         | 37871     | 0.65  |
+| R19 | A Court of Thorns and Roses    | 3.92   | 158  | 4.7         | 1525      | 0.78  |
+| R20 | Before the Coffee Gets Cold    |        |      | 4.1         | 209       |       |
+| R21 | All Systems Red                | 4.29   | 45   | 4.5         | 22879     | 0.21  |
+| R22 | The Thursday Murder Club       | 3.65   | 20   | 4.4         | 10246     | 0.75  |
+| R23 | Fourth Wing                    | 4.31   | 120  | 4.7         | 58712     | 0.39  |
+| R24 | Onyx Storm                     | 4.41   | 41   | 4.8         | 1299      | 0.39  |
+| R25 | Sunrise on the Reaping         | 4.52   | 42   | 4.9         | 42887     | 0.38  |
+
+Summary:
+{
+  "pairs": 40,
+  "meanAudibleMinusOL": "0.46",
+  "olBelow3_8": "14% (6/43)",
+  "audibleBelow3_8": "6% (3/47)",
+  "olAtLeast4_5": "9% (4/43)",
+  "audibleAtLeast4_5": "60% (28/47)"
+}
