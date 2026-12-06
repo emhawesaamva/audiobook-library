@@ -293,7 +293,7 @@ AudioLib's side is proven by INV-1.
 | P-77 | Import help text | "Accepts Audible Library Extractor (CSV or JSON), Goodreads, StoryGraph, or Libby…" | "Accepts Goodreads, StoryGraph, or Libby…" | copy check |
 | P-78 | Enrich checkbox | "…covers, narrators & durations…" | "…covers, page counts & series…" | copy check |
 | P-79 | Import guides | Audible, Goodreads, Libby, StoryGraph | Kindle (copy from Amazon → Paste a list, one page at a time), Goodreads, Libby, StoryGraph; Libby note: "Libby's spreadsheet doesn't say which loans were ebooks, so audiobooks you borrowed come in too — untick them in the preview." | e2e |
-| P-80 | Format detection and parsers | as today | Goodreads also reads "Number of Pages" → `page_count`; Libby JSON keeps **ebook** entries (`cover.format === "ebook"`, unverified until a real export is checked); a Libby CSV into an ebook library always goes through the import preview so audiobooks can be unticked; an Audible file is refused (D-11) | unit csv tests (ebook) |
+| P-80 | Format detection and parsers | as today | Goodreads also reads "Number of Pages" → `page_count`; Libby JSON keeps **ebook** entries (`cover.format === "ebook"`, unverified until a real export is checked, F-13); a Libby CSV into an ebook library always goes through the import preview so audiobooks can be unticked; an Audible file is refused (D-11) | unit csv tests (ebook) |
 | P-81 | AI column mapping (field list) and row repair | includes narrator, duration_minutes | includes page_count, not narrator/duration | unit prompt snapshot |
 | P-82 | Import confirm / update confirm / triage ("haven't listened to yet") | as today | "…haven't read yet" | e2e (fixture CSV) |
 | P-83 | Smart-merge fill fields | narrator, duration_minutes, … | page_count, … | unit `mergeBook(ebook)` |
@@ -732,8 +732,10 @@ test with the same sample. Record every number.
 
 **Spike results, 2026-12-06** (`docs/ebook-sources-spike.md`): item 1 passed
 except covers (86–88%), so the Google Books rerun is required (F-09), and R4-02's
-search work waits for it; item 2 passed; items 3–7 passed with the corrections
-written into items 3, 4 and 7 above; item 8 is pending (F-12). R4-02 and R4-03
+search work waits for it; item 2 passed; items 3, 4, 6 and 7 passed with the corrections
+written into items 3, 4 and 7 above; item 5 is partly confirmed (the CSV has no
+format column; the JSON `cover.format` value comes from a third-party parser, not
+a real export) and is pending (F-13); item 8 is pending (F-12). R4-02 and R4-03
 may proceed for everything except the choice of search source.
 
 **Two calibrations finish R4-00:**
@@ -808,7 +810,7 @@ structured `title=`/`author=` query. The rules, from the spike:
 **R4-03 Ebook importers.** Goodreads parser reads "Number of Pages" into
 `page_count` (dropped for audiobooks by `cleanFields`); Libby JSON filter takes
 `config.libby.timelineFormat` (`ebook`; unverified until a real export is
-checked, so the guide doesn't promise it); a Libby **CSV** into an ebook library
+checked (F-13), so the guide doesn't promise it); a Libby **CSV** into an ebook library
 always goes through the import preview (it imports directly today), so borrowed
 audiobooks can be unticked; `detectImportFormat` results for Audible files are
 refused under the ebook config with the D-11 message. On the ebook config,
@@ -1193,6 +1195,7 @@ notes. None of these is fixed under this plan (E2).
 | F-10 | Only if series ever falls back to Hardcover (D-08): create a Hardcover API token and add it to Vercel env (`HARDCOVER_TOKEN`). Not needed today (series passed) | R4, if needed |
 | F-11 | Choose a role contact address (not a personal one) for StoryLib's Open Library `User-Agent` | R4 |
 | F-12 | Run spike item 8: copy one page of Kindle's *Manage Your Content and Devices* list into Paste a list on a preview deployment, and record the URL, steps and how many of 20 titles were identified | R4 (before R6-03) |
+| F-13 | Close spike item 5: export a real Libby timeline as JSON and as a spreadsheet (CSV), and record the `cover.format` value on ebook entries and whether any CSV column (including `Details`) shows the format. Until then `config.libby.timelineFormat` stays unverified and the guide doesn't promise ebook filtering | R4 (before R4-03 ships) |
 
 ---
 
@@ -1356,6 +1359,7 @@ choice to Em, the choice made is marked **(call)** and can be reversed.
 | Spike: genre mapping 38% | R4-00 calibration; genre unset until a mapping passes |
 | Spike: series titles, box sets, numbering | R4-02 rules |
 | Spike: Kindle test needs Amazon login | F-12 |
+| Spike: Libby export format unverified | F-13; P-80, R4-03 |
 
 Found while applying: `mcp-scope.js` maps the library-name constraint **by
 name** to its error message, so R5-01 re-creates the constraint under the same
@@ -1366,9 +1370,9 @@ Admin counts without paging, series numbers from `sort`) are recorded for
 `to-do.md` in R9-04 and are not fixed under this plan (E2).
 
 **Pass 7 — consistency sweep after pass 6.** 113 P-rows numbered without gaps;
-13 DIFF rows; 21 decisions; F-01…F-12; INV-1 (a)–(i); every new R-, D-, F- and
+13 DIFF rows; 21 decisions; F-01…F-13; INV-1 (a)–(i); every new R-, D-, F- and
 P- reference resolves to a definition.
 
 **Status:** no contradictions known. Not yet ready past R3: R4's search source
 waits on the Google Books rerun (F-09), the crowd and genre calibrations, and
-Em's Kindle test (F-12). R0–R3 can start now.
+Em's Kindle test (F-12) and Libby export check (F-13). R0–R3 can start now.
