@@ -7,7 +7,7 @@ Last reviewed: 2026-08-18.
 ## 0. StoryLib: waiting on Em (added 2026-12-06)
 
 From `PLAN-ebooks-addition.md` (Part F and Part G, pass 6). Releases R0–R3 can
-start without any of these; R4 can't finish without the first three.
+start without any of these; R4 can't finish without the first four.
 
 - [ ] **Google Books API key** → Vercel env `GOOGLE_BOOKS_API_KEY` (F-09). The
       Open Library cover result missed its target, so the rerun with this key
@@ -17,6 +17,9 @@ start without any of these; R4 can't finish without the first three.
 - [ ] **Kindle paste test** (F-12). Copy one page of Amazon's *Manage Your Content
       and Devices* book list into StoryLib's Paste a list on a preview, and note
       the URL, steps and how many of 20 titles came through.
+- [ ] **Libby export check** (F-13). Export a real Libby timeline as JSON and as
+      a spreadsheet, and note what the ebook entries say about format (the
+      `cover.format` value, and any CSV column that shows it).
 - [ ] **Export today's auth emails** from Supabase → Auth → Email templates into
       `supabase/templates/audiolib/` (F-06 step 0). Needed for R0.
 - [ ] **Confirm or reverse two calls** made for you:
