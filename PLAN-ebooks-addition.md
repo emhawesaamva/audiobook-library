@@ -1,13 +1,13 @@
-# AudioLib + StoryLib
+# Adding ebooks: AudioLib + StoryLib
 
 **Part A — Design record** (why) · **Part B — Phase 1 spec** (executable) ·
 **Part C — Phases 2–5 plan** (not yet specced) · **Appendix — What changed**
 
 > Revised 2026-12-06 to the **lighter version**: one app that knows about kinds,
 > with no `src/core` / `src/packs` extraction. The 2026-11-25 plan (full core
-> extraction) is in git history at `f26b291` if a third kind ever makes it worth
-> doing. `REVIEW-core-extraction.md` reviewed that earlier plan; the appendix says
-> which of its points still apply.
+> extraction), and the review it was revised against, are in git history at
+> `f26b291` (`PLAN-core-extraction.md`, `REVIEW-core-extraction.md`) if a third
+> kind ever makes that approach worth doing.
 
 ---
 
@@ -625,7 +625,7 @@ npm run test:integration          # auth + RLS against live Supabase
 **Moved to "Optional, separate"**
 - The auto-recommender duplicate guard (was HOOK-02).
 
-**`REVIEW-core-extraction.md` items that still apply:** the Libby-is-shared
+**Points from the earlier review that still apply:** the Libby-is-shared
 decision; the missing items in the vocabulary table (`profileEmpty`,
 `profileLoadError`); the server can't import `.jsx` (INV-02); the server hardcodes
 formats (PROV-02); `recommended_by` ×3 and `document.title` (BRAND-02); no brand for
