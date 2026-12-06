@@ -1,0 +1,51 @@
+id,kind,title,author,series,position,alt_positions,first_published,origin_language,expected_genre
+S01,standalone,Pride and Prejudice,Jane Austen,,,,1813,English,Classics
+S02,standalone,Frankenstein,Mary Shelley,,,,1818,English,Classics
+S03,standalone,The Great Gatsby,F. Scott Fitzgerald,,,,1925,English,Classics
+S04,standalone,Nineteen Eighty-Four,George Orwell,,,,1949,English,Classics
+S05,standalone,To Kill a Mockingbird,Harper Lee,,,,1960,English,Classics
+S06,standalone,One Hundred Years of Solitude,Gabriel García Márquez,,,,1967,Spanish,Literary Fiction
+S07,standalone,The Name of the Rose,Umberto Eco,,,,1980,Italian,Historical Fiction
+S08,standalone,Beloved,Toni Morrison,,,,1987,English,Literary Fiction
+S09,standalone,Kitchen,Banana Yoshimoto,,,,1988,Japanese,Literary Fiction
+S10,standalone,Never Let Me Go,Kazuo Ishiguro,,,,2005,English,Literary Fiction
+S11,standalone,The Road,Cormac McCarthy,,,,2006,English,Literary Fiction
+S12,standalone,Gone Girl,Gillian Flynn,,,,2012,English,Thriller
+S13,standalone,Sapiens,Yuval Noah Harari,,,,2011,Hebrew,History
+S14,standalone,Convenience Store Woman,Sayaka Murata,,,,2016,Japanese,Literary Fiction
+S15,standalone,Educated,Tara Westover,,,,2018,English,Memoir
+S16,standalone,Atomic Habits,James Clear,,,,2018,English,Self-Help
+S17,standalone,The Midnight Library,Matt Haig,,,,2020,English,Contemporary Fiction
+S18,standalone,Project Hail Mary,Andy Weir,,,,2021,English,Science Fiction
+S19,standalone,"Tomorrow, and Tomorrow, and Tomorrow",Gabrielle Zevin,,,,2022,English,Literary Fiction
+S20,standalone,Demon Copperhead,Barbara Kingsolver,,,,2022,English,Literary Fiction
+S21,standalone,Orbital,Samantha Harvey,,,,2023,English,Literary Fiction
+S22,standalone,James,Percival Everett,,,,2024,English,Historical Fiction
+S23,standalone,The Women,Kristin Hannah,,,,2024,English,Historical Fiction
+S24,standalone,Intermezzo,Sally Rooney,,,,2024,English,Literary Fiction
+S25,standalone,The God of the Woods,Liz Moore,,,,2024,English,Mystery
+R01,series,Anne of Green Gables,L. M. Montgomery,Anne of Green Gables,1,,1908,English,Classics
+R02,series,The Fellowship of the Ring,J. R. R. Tolkien,The Lord of the Rings,1,,1954,English,Fantasy
+R03,series,"The Lion, the Witch and the Wardrobe",C. S. Lewis,The Chronicles of Narnia,2,1,1950,English,Children
+R04,series,Murder on the Orient Express,Agatha Christie,Hercule Poirot,10,,1934,English,Mystery
+R05,series,Dune,Frank Herbert,Dune,1,,1965,English,Science Fiction
+R06,series,Foundation,Isaac Asimov,Foundation,1,3,1951,English,Science Fiction
+R07,series,Killing Floor,Lee Child,Jack Reacher,1,,1997,English,Thriller
+R08,series,A Game of Thrones,George R. R. Martin,A Song of Ice and Fire,1,,1996,English,Fantasy
+R09,series,Harry Potter and the Prisoner of Azkaban,J. K. Rowling,Harry Potter,3,,1999,English,Fantasy
+R10,series,The Shadow of the Wind,Carlos Ruiz Zafón,The Cemetery of Forgotten Books,1,,2001,Spanish,Literary Fiction
+R11,series,The Lightning Thief,Rick Riordan,Percy Jackson and the Olympians,1,,2005,English,Middle Grade
+R12,series,The Girl with the Dragon Tattoo,Stieg Larsson,Millennium,1,,2005,Swedish,Thriller
+R13,series,The Name of the Wind,Patrick Rothfuss,The Kingkiller Chronicle,1,,2007,English,Fantasy
+R14,series,The Three-Body Problem,Cixin Liu,Remembrance of Earth's Past,1,,2008,Chinese,Science Fiction
+R15,series,The Hunger Games,Suzanne Collins,The Hunger Games,1,,2008,English,Young Adult
+R16,series,The Way of Kings,Brandon Sanderson,The Stormlight Archive,1,,2010,English,Fantasy
+R17,series,My Brilliant Friend,Elena Ferrante,Neapolitan Novels,1,,2011,Italian,Literary Fiction
+R18,series,The Cuckoo's Calling,Robert Galbraith,Cormoran Strike,1,,2013,English,Mystery
+R19,series,A Court of Thorns and Roses,Sarah J. Maas,A Court of Thorns and Roses,1,,2015,English,Fantasy
+R20,series,Before the Coffee Gets Cold,Toshikazu Kawaguchi,Before the Coffee Gets Cold,1,,2015,Japanese,Literary Fiction
+R21,series,All Systems Red,Martha Wells,The Murderbot Diaries,1,,2017,English,Science Fiction
+R22,series,The Thursday Murder Club,Richard Osman,Thursday Murder Club,1,,2020,English,Mystery
+R23,series,Fourth Wing,Rebecca Yarros,The Empyrean,1,,2023,English,Fantasy
+R24,series,Onyx Storm,Rebecca Yarros,The Empyrean,3,,2025,English,Fantasy
+R25,series,Sunrise on the Reaping,Suzanne Collins,The Hunger Games,5,0.5|0,2025,English,Young Adult

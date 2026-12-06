@@ -1,0 +1,77 @@
+eq        brand=null     signup 200 -> AUDIOLIB  | recover 200 -> AUDIOLIB
+eq        brand=storylib signup 200 -> STORYLIB  | recover 200 -> STORYLIB
+index-eq  brand=null     signup 200 -> AUDIOLIB  | recover 200 -> AUDIOLIB
+index-eq  brand=storylib signup 200 -> STORYLIB  | recover 200 -> STORYLIB
+truthy    brand=null     signup 200 -> AUDIOLIB  | recover 200 -> AUDIOLIB
+truthy    brand=storylib signup 200 -> STORYLIB  | recover 200 -> STORYLIB
+{
+  "eq": {
+    "template": "{{ if eq .Data.signup_brand \"storylib\" }}BRAND=STORYLIB{{ else }}BRAND=AUDIOLIB{{ end }} raw=[{{ .Data.signup_brand }}] link={{ .ConfirmationURL }}",
+    "absent": {
+      "signupStatus": 200,
+      "signupError": null,
+      "confirmationBranch": "AUDIOLIB",
+      "confirmationSample": "BRAND=AUDIOLIB raw=[] link=http://127.0.0.1:54321/auth/v1/verify?token=00c89ec7b471cd6cf4a7caa4bd464279f345fadae6bc89571a913719&amp;type=signup&amp;redirect_to=http://127.0.0.1:3000",
+      "recoverStatus": 200,
+      "recoverError": null,
+      "recoveryBranch": "AUDIOLIB",
+      "recoverySample": "BRAND=AUDIOLIB raw=[] link=http://127.0.0.1:54321/auth/v1/verify?token=7f7e352c51f1040c4c144eef5f1b13f12f951fb917a5e10e52f59986&amp;type=recovery&amp;redirect_to=http://127.0.0.1:3000"
+    },
+    "storylib": {
+      "signupStatus": 200,
+      "signupError": null,
+      "confirmationBranch": "STORYLIB",
+      "confirmationSample": "BRAND=STORYLIB raw=[storylib] link=http://127.0.0.1:54321/auth/v1/verify?token=b961138363bf6f02e6eade332202ef0ecd491dead8e155b437441636&amp;type=signup&amp;redirect_to=http://127.0.0.1:3000",
+      "recoverStatus": 200,
+      "recoverError": null,
+      "recoveryBranch": "STORYLIB",
+      "recoverySample": "BRAND=STORYLIB raw=[storylib] link=http://127.0.0.1:54321/auth/v1/verify?token=e07ae7547a64706f7636aced4c6092bb056b5ef738882d8f45a36540&amp;type=recovery&amp;redirect_to=http://127.0.0.1:3000"
+    }
+  },
+  "index-eq": {
+    "template": "{{ if eq (index .Data \"signup_brand\") \"storylib\" }}BRAND=STORYLIB{{ else }}BRAND=AUDIOLIB{{ end }} link={{ .ConfirmationURL }}",
+    "absent": {
+      "signupStatus": 200,
+      "signupError": null,
+      "confirmationBranch": "AUDIOLIB",
+      "confirmationSample": "BRAND=AUDIOLIB link=http://127.0.0.1:54321/auth/v1/verify?token=37c4800bcac1703766397bd4b71990465132142a076929038d879c1c&amp;type=signup&amp;redirect_to=http://127.0.0.1:3000",
+      "recoverStatus": 200,
+      "recoverError": null,
+      "recoveryBranch": "AUDIOLIB",
+      "recoverySample": "BRAND=AUDIOLIB link=http://127.0.0.1:54321/auth/v1/verify?token=c421b7e98d7cfa681202e798b89c71be5e9cb1b37e93de8961ebe7e6&amp;type=recovery&amp;redirect_to=http://127.0.0.1:3000"
+    },
+    "storylib": {
+      "signupStatus": 200,
+      "signupError": null,
+      "confirmationBranch": "STORYLIB",
+      "confirmationSample": "BRAND=STORYLIB link=http://127.0.0.1:54321/auth/v1/verify?token=0362aecfe0057580387cca7c1cffded7a427dba98a6cfdf6bc92a117&amp;type=signup&amp;redirect_to=http://127.0.0.1:3000",
+      "recoverStatus": 200,
+      "recoverError": null,
+      "recoveryBranch": "STORYLIB",
+      "recoverySample": "BRAND=STORYLIB link=http://127.0.0.1:54321/auth/v1/verify?token=161ca2c45fc4a3116703bb8f58e4ce9a049950fe619484dc72e0f844&amp;type=recovery&amp;redirect_to=http://127.0.0.1:3000"
+    }
+  },
+  "truthy": {
+    "template": "{{ if .Data.signup_brand }}BRAND=STORYLIB{{ else }}BRAND=AUDIOLIB{{ end }} link={{ .ConfirmationURL }}",
+    "absent": {
+      "signupStatus": 200,
+      "signupError": null,
+      "confirmationBranch": "AUDIOLIB",
+      "confirmationSample": "BRAND=AUDIOLIB link=http://127.0.0.1:54321/auth/v1/verify?token=3adf8ef6616432224dce5c62a3a967927ad8e0a2f09111d29966a8b4&amp;type=signup&amp;redirect_to=http://127.0.0.1:3000",
+      "recoverStatus": 200,
+      "recoverError": null,
+      "recoveryBranch": "AUDIOLIB",
+      "recoverySample": "BRAND=AUDIOLIB link=http://127.0.0.1:54321/auth/v1/verify?token=057574f47938976ccc338ba75d38467233d6a016cf2257af5ddd364c&amp;type=recovery&amp;redirect_to=http://127.0.0.1:3000"
+    },
+    "storylib": {
+      "signupStatus": 200,
+      "signupError": null,
+      "confirmationBranch": "STORYLIB",
+      "confirmationSample": "BRAND=STORYLIB link=http://127.0.0.1:54321/auth/v1/verify?token=90216f118ecfbdac65a9eb4bc413ef446e555a2eacc37a904582748e&amp;type=signup&amp;redirect_to=http://127.0.0.1:3000",
+      "recoverStatus": 200,
+      "recoverError": null,
+      "recoveryBranch": "STORYLIB",
+      "recoverySample": "BRAND=STORYLIB link=http://127.0.0.1:54321/auth/v1/verify?token=30d2665b099fdfe23efb4c3caf153f013dfd5e492235f8755a9c01d0&amp;type=recovery&amp;redirect_to=http://127.0.0.1:3000"
+    }
+  }
+}

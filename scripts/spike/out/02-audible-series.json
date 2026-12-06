@@ -1,0 +1,2643 @@
+{
+  "ranAt": "2026-12-06T19:28:34.892Z",
+  "summary": {
+    "foundOnAudible": "100% (25/25)",
+    "seriesNameCorrect": "100% (25/25)",
+    "seriesAndPositionCorrect": "88% (22/25)",
+    "seriesAndOrderCorrect": "68% (17/25)",
+    "volumesTotal": 253,
+    "volumesWithPages_all": "66% (167/253)",
+    "volumesWithPages_correctSeriesOnly": "63% (94/150)",
+    "volumesMatchedOnOL": "72% (183/253)"
+  },
+  "results": [
+    {
+      "id": "R01",
+      "title": "Anne of Green Gables",
+      "expectedSeries": "Anne of Green Gables",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Anne Of Green Gables -Complete 8-Book Box Set",
+      "series": {
+        "asin": "B006K1O85G",
+        "title": "Anne of Green Gables",
+        "position": null
+      },
+      "seriesNameOk": true,
+      "positionOk": false,
+      "volumeCount": 17,
+      "seriesTitle": "Anne of Green Gables",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Anne Of Green Gables -Complete 8-Book Box Set",
+          "author": "L.M. Montgomery",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Anne of Green Gables Collection",
+          "author": "L.M. Montgomery",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Anne of Green Gables Collection"
+        },
+        {
+          "position": 3,
+          "title": "Anne of Green Gables",
+          "author": "Lucy Maud Montgomery",
+          "matched": true,
+          "pages": 309,
+          "olTitle": "Anne of Green Gables"
+        },
+        {
+          "position": 4,
+          "title": "The Anne of Green Gables Devotional Journey",
+          "author": "L.M. Montgomery, Rachel Dodge",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "Anne of Green Gables",
+          "author": "Lucy Maud Montgomery",
+          "matched": true,
+          "pages": 309,
+          "olTitle": "Anne of Green Gables"
+        },
+        {
+          "position": 6,
+          "title": "Anne of Avonlea",
+          "author": "Lucy Maud Montgomery",
+          "matched": true,
+          "pages": 277,
+          "olTitle": "Anne of Avonlea"
+        },
+        {
+          "position": 7,
+          "title": "Anne of the Island",
+          "author": "Lucy Maud Montgomery",
+          "matched": true,
+          "pages": 232,
+          "olTitle": "Anne of the Island"
+        },
+        {
+          "position": 8,
+          "title": "Anne of Windy Poplars",
+          "author": "L. M. Montgomery",
+          "matched": true,
+          "pages": 258,
+          "olTitle": "Anne of Windy Poplars"
+        },
+        {
+          "position": 9,
+          "title": "Anne's House of Dreams",
+          "author": "Lucy Maud Montgomery",
+          "matched": true,
+          "pages": 256,
+          "olTitle": "Anne's House of Dreams"
+        },
+        {
+          "position": 10,
+          "title": "Anne of Ingleside",
+          "author": "L. M. Montgomery",
+          "matched": true,
+          "pages": 336,
+          "olTitle": "Anne of Ingleside"
+        },
+        {
+          "position": 11,
+          "title": "Rainbow Valley",
+          "author": "L.M. Montgomery",
+          "matched": true,
+          "pages": 240,
+          "olTitle": "Rainbow Valley"
+        },
+        {
+          "position": 12,
+          "title": "Rilla of Ingleside",
+          "author": "Lucy Maud Montgomery",
+          "matched": true,
+          "pages": 284,
+          "olTitle": "Rilla of Ingleside"
+        },
+        {
+          "position": 13,
+          "title": "The Blythes Are Quoted",
+          "author": "L. M. Montgomery",
+          "matched": true,
+          "pages": 544,
+          "olTitle": "The Blythes are quoted"
+        },
+        {
+          "position": 14,
+          "title": "Further Chronicles of Avonlea",
+          "author": "L. M. Montgomery",
+          "matched": true,
+          "pages": 214,
+          "olTitle": "Further chronicles of Avonlea"
+        },
+        {
+          "position": 15,
+          "title": "Christmas with Anne",
+          "author": "L.M. Montgomery",
+          "matched": true,
+          "pages": 214,
+          "olTitle": "Christmas with Anne"
+        },
+        {
+          "position": 16,
+          "title": "Anne: The Green Gables",
+          "author": "L.M. Montgomery",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 17,
+          "title": "The Classic Anne of Green Gables Collection: 6 of the 8 Books in the Beloved \"Anne Shirley\" Series + 2 Avonlea Short Story Collections",
+          "author": "L. M. Montgomery",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": false
+    },
+    {
+      "id": "R02",
+      "title": "The Fellowship of the Ring",
+      "expectedSeries": "The Lord of the Rings",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Fellowship of the Ring",
+      "series": {
+        "asin": "B009CFOEGK",
+        "title": "The Lord of the Rings",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 5,
+      "seriesTitle": "The Lord of the Rings",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Silmarillion",
+          "author": "J. R. R. Tolkien, Christopher Tolkien — Editor",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Hobbit",
+          "author": "J.R.R. Tolkien",
+          "matched": true,
+          "pages": 310,
+          "olTitle": "The Hobbit"
+        },
+        {
+          "position": 3,
+          "title": "The Fellowship of the Ring",
+          "author": "J.R.R. Tolkien",
+          "matched": true,
+          "pages": 492,
+          "olTitle": "The Fellowship of the Ring"
+        },
+        {
+          "position": 4,
+          "title": "The Two Towers",
+          "author": "J. R. R. Tolkien",
+          "matched": true,
+          "pages": 434,
+          "olTitle": "The Two Towers"
+        },
+        {
+          "position": 5,
+          "title": "The Return of the King",
+          "author": "J.R.R. Tolkien",
+          "matched": true,
+          "pages": 499,
+          "olTitle": "The Return of the King"
+        }
+      ],
+      "listedPosition": 3,
+      "orderOk": false
+    },
+    {
+      "id": "R03",
+      "title": "The Lion, the Witch and the Wardrobe",
+      "expectedSeries": "The Chronicles of Narnia",
+      "accepted": [
+        2,
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Lion, the Witch, and the Wardrobe",
+      "series": {
+        "asin": "B0070Z9DM4",
+        "title": "The Chronicles of Narnia (Publication Order)",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 8,
+      "seriesTitle": "The Chronicles of Narnia (Publication Order)",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Collected Works of C.S. Lewis Fantasy Classics, Science Fiction Novels, Religious Studies",
+          "author": "C. S. Lewis",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Lion, the Witch and the Wardrobe",
+          "author": "C. S. Lewis",
+          "matched": true,
+          "pages": 186,
+          "olTitle": "The Lion, the Witch and the Wardrobe"
+        },
+        {
+          "position": 3,
+          "title": "Prince Caspian - CFX",
+          "author": "C. S. Lewis",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "The Voyage of the Dawn Treader: Unabridged",
+          "author": "C. S. Lewis",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "The Silver Chair",
+          "author": "C. S. Lewis",
+          "matched": true,
+          "pages": 217,
+          "olTitle": "The Silver Chair"
+        },
+        {
+          "position": 6,
+          "title": "The Horse and His Boy",
+          "author": "C. S. Lewis",
+          "matched": true,
+          "pages": 208,
+          "olTitle": "The Horse and His Boy"
+        },
+        {
+          "position": 7,
+          "title": "The Magician's Nephew",
+          "author": "C.S. Lewis",
+          "matched": true,
+          "pages": 186,
+          "olTitle": "The Magician's Nephew"
+        },
+        {
+          "position": 8,
+          "title": "The Last Battle: Unabridged",
+          "author": "C. S. Lewis",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 2,
+      "orderOk": true
+    },
+    {
+      "id": "R04",
+      "title": "Murder on the Orient Express",
+      "expectedSeries": "Hercule Poirot",
+      "accepted": [
+        10
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Murder on the Orient Express",
+      "series": {
+        "asin": "B0GDDDVKH4",
+        "title": "Hercule Poirot",
+        "position": 10
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 46,
+      "seriesTitle": "Hercule Poirot",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Disappearance of Mr. Davenheim",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Disappearance of Mr. Davenheim"
+        },
+        {
+          "position": 2,
+          "title": "The Mysterious Affair at Styles",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 204,
+          "olTitle": "The Mysterious Affair at Styles"
+        },
+        {
+          "position": 3,
+          "title": "The Murder On The Links",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 224,
+          "olTitle": "Murder on the Links"
+        },
+        {
+          "position": 4,
+          "title": "Poirot Investigates",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 192,
+          "olTitle": "Poirot investigates"
+        },
+        {
+          "position": 5,
+          "title": "The Murder of Roger Ackroyd",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 256,
+          "olTitle": "The Murder of Roger Ackroyd"
+        },
+        {
+          "position": 6,
+          "title": "The Big Four",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 223,
+          "olTitle": "The Big Four"
+        },
+        {
+          "position": 7,
+          "title": "The Mystery of the Blue Train",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 257,
+          "olTitle": "The Mystery of the Blue Train"
+        },
+        {
+          "position": 8,
+          "title": "Black Coffee",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 116,
+          "olTitle": "Black Coffee [play]"
+        },
+        {
+          "position": 9,
+          "title": "Peril at End House",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 223,
+          "olTitle": "Peril at End House"
+        },
+        {
+          "position": 10,
+          "title": "Lord Edgware Dies",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 238,
+          "olTitle": "Lord Edgware Dies"
+        },
+        {
+          "position": 11,
+          "title": "Murder on the Orient Express",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 240,
+          "olTitle": "Murder on the Orient Express"
+        },
+        {
+          "position": 12,
+          "title": "Three Act Tragedy",
+          "author": "Agatha Christie",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 13,
+          "title": "Death in the Clouds",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 251,
+          "olTitle": "Death in the Clouds"
+        },
+        {
+          "position": 14,
+          "title": "The ABC Murders",
+          "author": "Agatha Christie",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 15,
+          "title": "Murder in Mesopotamia",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 248,
+          "olTitle": "Murder in Mesopotamia"
+        },
+        {
+          "position": 16,
+          "title": "Cards on the Table",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 226,
+          "olTitle": "Cards on the Table"
+        },
+        {
+          "position": 17,
+          "title": "Dumb Witness",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 256,
+          "olTitle": "Dumb Witness"
+        },
+        {
+          "position": 18,
+          "title": "Death on the Nile",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 276,
+          "olTitle": "Death on the Nile"
+        },
+        {
+          "position": 19,
+          "title": "Murder in the Mews",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 224,
+          "olTitle": "Murder in the Mews"
+        },
+        {
+          "position": 20,
+          "title": "Appointment with Death",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 224,
+          "olTitle": "Appointment with Death"
+        },
+        {
+          "position": 21,
+          "title": "Hercule Poirot's Christmas",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 221,
+          "olTitle": "Hercule Poirot's Christmas"
+        },
+        {
+          "position": 22,
+          "title": "Sad Cypress",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 239,
+          "olTitle": "Sad Cypress"
+        },
+        {
+          "position": 23,
+          "title": "One, Two, Buckle My Shoe",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 208,
+          "olTitle": "One, Two, Buckle My Shoe"
+        },
+        {
+          "position": 24,
+          "title": "Evil Under the Sun",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 224,
+          "olTitle": "Evil Under the Sun"
+        },
+        {
+          "position": 25,
+          "title": "Five Little Pigs",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 234,
+          "olTitle": "Five Little Pigs"
+        },
+        {
+          "position": 26,
+          "title": "The Hollow",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 252,
+          "olTitle": "The Hollow"
+        },
+        {
+          "position": 27,
+          "title": "The Labours of Hercules",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 263,
+          "olTitle": "The Labours of Hercules"
+        },
+        {
+          "position": 28,
+          "title": "Taken at the Flood",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 224,
+          "olTitle": "Taken at the Flood"
+        },
+        {
+          "position": 29,
+          "title": "Mrs. McGinty's Dead",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 234,
+          "olTitle": "Mrs. McGinty's Dead"
+        },
+        {
+          "position": 30,
+          "title": "After the Funeral",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 237,
+          "olTitle": "After the Funeral"
+        },
+        {
+          "position": 31,
+          "title": "Hickory Dickory Dock",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 128,
+          "olTitle": "Hickory Dickory Dock (adaptation)"
+        },
+        {
+          "position": 32,
+          "title": "Dead Man's Folly",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 217,
+          "olTitle": "Dead Man's Folly"
+        },
+        {
+          "position": 33,
+          "title": "Cat Among the Pigeons",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 256,
+          "olTitle": "Cat Among the Pigeons"
+        },
+        {
+          "position": 34,
+          "title": "The Adventure of the Christmas Pudding",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 249,
+          "olTitle": "The Adventure of the Christmas Pudding"
+        },
+        {
+          "position": 35,
+          "title": "The Clocks",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 257,
+          "olTitle": "The Clocks"
+        },
+        {
+          "position": 36,
+          "title": "Third Girl",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 253,
+          "olTitle": "Third Girl"
+        },
+        {
+          "position": 37,
+          "title": "Hallowe'en Party",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 244,
+          "olTitle": "Hallowe'en Party"
+        },
+        {
+          "position": 38,
+          "title": "Elephants Can Remember",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 224,
+          "olTitle": "Elephants Can Remember"
+        },
+        {
+          "position": 39,
+          "title": "Poirot's Early Cases",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 256,
+          "olTitle": "Poirot's Early Cases"
+        },
+        {
+          "position": 40,
+          "title": "Curtain",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 232,
+          "olTitle": "Curtain"
+        },
+        {
+          "position": 41,
+          "title": "The Underdog",
+          "author": "Agatha Christie",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 42,
+          "title": "The Market Basing Mystery",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Market Basing Mystery"
+        },
+        {
+          "position": 43,
+          "title": "The Mystery of Hunter's Lodge",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 24,
+          "olTitle": "The Mystery of Hunter's Lodge"
+        },
+        {
+          "position": 44,
+          "title": "The Jewel Robbery at the Grand Metropolitan",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 24,
+          "olTitle": "The Jewel Robbery at the Grand Metropolitan"
+        },
+        {
+          "position": 45,
+          "title": "The Plymouth Express Affair",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 24,
+          "olTitle": "The Plymouth Express Affair"
+        },
+        {
+          "position": 46,
+          "title": "The Adventure of the Italian Nobleman",
+          "author": "Agatha Christie",
+          "matched": true,
+          "pages": 26,
+          "olTitle": "Adventure of the Italian Nobleman"
+        }
+      ],
+      "listedPosition": 11,
+      "orderOk": false
+    },
+    {
+      "id": "R05",
+      "title": "Dune",
+      "expectedSeries": "Dune",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Dune",
+      "series": {
+        "asin": "B005NALAG0",
+        "title": "Dune",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 8,
+      "seriesTitle": "Dune",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": 605,
+          "olTitle": "Dune"
+        },
+        {
+          "position": 2,
+          "title": "Dune Messiah",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": 279,
+          "olTitle": "Dune Messiah"
+        },
+        {
+          "position": 3,
+          "title": "Children of Dune",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": 504,
+          "olTitle": "Children of Dune"
+        },
+        {
+          "position": 4,
+          "title": "God Emperor of Dune",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": 475,
+          "olTitle": "God Emperor of Dune"
+        },
+        {
+          "position": 5,
+          "title": "Heretics of Dune",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": 512,
+          "olTitle": "Heretics of Dune"
+        },
+        {
+          "position": 6,
+          "title": "Chapterhouse Dune",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": 495,
+          "olTitle": "Chapterhouse Dune"
+        },
+        {
+          "position": 7,
+          "title": "The Road to Dune",
+          "author": "Kevin J. Anderson, Brian Herbert, Frank Herbert",
+          "matched": true,
+          "pages": 465,
+          "olTitle": "The road to Dune"
+        },
+        {
+          "position": 8,
+          "title": "The Dune Audio Collection",
+          "author": "Frank Herbert",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Dune Audio Collection"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R06",
+      "title": "Foundation",
+      "expectedSeries": "Foundation",
+      "accepted": [
+        1,
+        3
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Foundation",
+      "series": {
+        "asin": "B006K1PIRI",
+        "title": "Foundation",
+        "position": 3
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 8,
+      "seriesTitle": "Foundation",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Prelude to Foundation",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 440,
+          "olTitle": "Prelude to Foundation"
+        },
+        {
+          "position": 2,
+          "title": "Prelude to Foundation",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 440,
+          "olTitle": "Prelude to Foundation"
+        },
+        {
+          "position": 3,
+          "title": "Forward the Foundation",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 447,
+          "olTitle": "Forward the Foundation"
+        },
+        {
+          "position": 4,
+          "title": "Foundation",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 240,
+          "olTitle": "Foundation"
+        },
+        {
+          "position": 5,
+          "title": "Foundation and Empire",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 253,
+          "olTitle": "Foundation and Empire"
+        },
+        {
+          "position": 6,
+          "title": "Second Foundation",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 235,
+          "olTitle": "Second Foundation"
+        },
+        {
+          "position": 7,
+          "title": "Foundation’s Edge",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 451,
+          "olTitle": "Foundation's Edge"
+        },
+        {
+          "position": 8,
+          "title": "Foundation and Earth",
+          "author": "Isaac Asimov",
+          "matched": true,
+          "pages": 503,
+          "olTitle": "Foundation and Earth"
+        }
+      ],
+      "listedPosition": 4,
+      "orderOk": false
+    },
+    {
+      "id": "R07",
+      "title": "Killing Floor",
+      "expectedSeries": "Jack Reacher",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Killing Floor",
+      "series": {
+        "asin": "B005NASKDG",
+        "title": "Jack Reacher",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 42,
+      "seriesTitle": "Jack Reacher",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Killing Floor",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 500,
+          "olTitle": "Killing Floor"
+        },
+        {
+          "position": 2,
+          "title": "Die Trying",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 434,
+          "olTitle": "Die Trying"
+        },
+        {
+          "position": 3,
+          "title": "Tripwire",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 422,
+          "olTitle": "Tripwire"
+        },
+        {
+          "position": 4,
+          "title": "The Visitor",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 478,
+          "olTitle": "The Visitor"
+        },
+        {
+          "position": 5,
+          "title": "Echo Burning",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 432,
+          "olTitle": "Echo Burning"
+        },
+        {
+          "position": 6,
+          "title": "Without Fail",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 416,
+          "olTitle": "Without Fail"
+        },
+        {
+          "position": 7,
+          "title": "Persuader",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 465,
+          "olTitle": "Persuader"
+        },
+        {
+          "position": 8,
+          "title": "The Enemy",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 472,
+          "olTitle": "The enemy"
+        },
+        {
+          "position": 9,
+          "title": "One Shot",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 436,
+          "olTitle": "One Shot"
+        },
+        {
+          "position": 10,
+          "title": "The Hard Way",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 448,
+          "olTitle": "The Hard Way"
+        },
+        {
+          "position": 11,
+          "title": "Bad Luck and Trouble",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 439,
+          "olTitle": "Bad Luck and Trouble"
+        },
+        {
+          "position": 12,
+          "title": "Nothing to Lose",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 439,
+          "olTitle": "Nothing to Lose"
+        },
+        {
+          "position": 13,
+          "title": "Gone Tomorrow",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 448,
+          "olTitle": "Gone Tomorrow"
+        },
+        {
+          "position": 14,
+          "title": "61 Hours",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 445,
+          "olTitle": "61 hours"
+        },
+        {
+          "position": 15,
+          "title": "Worth Dying For",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 440,
+          "olTitle": "Worth Dying For"
+        },
+        {
+          "position": 16,
+          "title": "Second Son",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 32,
+          "olTitle": "Second Son"
+        },
+        {
+          "position": 17,
+          "title": "The Affair",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 543,
+          "olTitle": "The Affair"
+        },
+        {
+          "position": 18,
+          "title": "Deep Down",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 52,
+          "olTitle": "Deep Down"
+        },
+        {
+          "position": 19,
+          "title": "A Wanted Man",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 445,
+          "olTitle": "A wanted man"
+        },
+        {
+          "position": 20,
+          "title": "High Heat",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 48,
+          "olTitle": "High Heat"
+        },
+        {
+          "position": 21,
+          "title": "Never Go Back",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 440,
+          "olTitle": "Never Go Back"
+        },
+        {
+          "position": 22,
+          "title": "Not a Drill",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 52,
+          "olTitle": "Not a Drill"
+        },
+        {
+          "position": 23,
+          "title": "Personal",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 432,
+          "olTitle": "Personal"
+        },
+        {
+          "position": 24,
+          "title": "Small Wars",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 44,
+          "olTitle": "Small Wars : (the New Jack Reacher Short Story)"
+        },
+        {
+          "position": 25,
+          "title": "Make Me",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 432,
+          "olTitle": "Make Me"
+        },
+        {
+          "position": 26,
+          "title": "Night School",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 472,
+          "olTitle": "Night school"
+        },
+        {
+          "position": 27,
+          "title": "The Midnight Line",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 416,
+          "olTitle": "The Midnight Line"
+        },
+        {
+          "position": 28,
+          "title": "The Christmas Scorpion",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Christmas Scorpion"
+        },
+        {
+          "position": 29,
+          "title": "Past Tense",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 410,
+          "olTitle": "Past tense"
+        },
+        {
+          "position": 30,
+          "title": "The Fourth Man",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Fourth Man"
+        },
+        {
+          "position": 31,
+          "title": "Cleaning the Gold",
+          "author": "Karin Slaughter, Lee Child",
+          "matched": true,
+          "pages": 112,
+          "olTitle": "Cleaning the Gold"
+        },
+        {
+          "position": 32,
+          "title": "Blue Moon",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": 444,
+          "olTitle": "Blue Moon"
+        },
+        {
+          "position": 33,
+          "title": "The Sentinel",
+          "author": "Lee Child, Andrew Child",
+          "matched": true,
+          "pages": 404,
+          "olTitle": "The Sentinel"
+        },
+        {
+          "position": 34,
+          "title": "Better Off Dead",
+          "author": "Lee Child, Andrew Child",
+          "matched": true,
+          "pages": 460,
+          "olTitle": "Better Off Dead"
+        },
+        {
+          "position": 35,
+          "title": "No Plan B",
+          "author": "Andrew Child, Andrew Child",
+          "matched": true,
+          "pages": 384,
+          "olTitle": "No Plan B"
+        },
+        {
+          "position": 36,
+          "title": "The Secret",
+          "author": "Lee Child, Andrew Child",
+          "matched": true,
+          "pages": 304,
+          "olTitle": "The Secret"
+        },
+        {
+          "position": 37,
+          "title": "In Too Deep",
+          "author": "Lee Child, Andrew Child",
+          "matched": true,
+          "pages": 376,
+          "olTitle": "In Too Deep"
+        },
+        {
+          "position": 38,
+          "title": "Exit Strategy",
+          "author": "Lee Child, Andrew Child",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 39,
+          "title": "Chain Reaction",
+          "author": "Lee Child, Andrew Child",
+          "matched": true,
+          "pages": 416,
+          "olTitle": "Chain Reaction"
+        },
+        {
+          "position": 40,
+          "title": "Three More Jack Reacher Novellas",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": null,
+          "olTitle": "Three More Jack Reacher Novellas"
+        },
+        {
+          "position": 41,
+          "title": "Three Jack Reacher Novellas (with Bonus Jack Reacher's Rules)",
+          "author": "Lee Child",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 42,
+          "title": "Reacher: The Stories Behind The Stories",
+          "author": "Lee Child",
+          "matched": true,
+          "pages": null,
+          "olTitle": "Reacher: The Stories Behind the Stories"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R08",
+      "title": "A Game of Thrones",
+      "expectedSeries": "A Song of Ice and Fire",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "A Game of Thrones",
+      "series": {
+        "asin": "B006K1QER6",
+        "title": "A Song of Ice and Fire",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 10,
+      "seriesTitle": "A Song of Ice and Fire",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "A Knight of the Seven Kingdoms (HBO Tie-In Edition)",
+          "author": "George R. R. Martin",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "A Game of Thrones",
+          "author": "George R. R. Martin",
+          "matched": true,
+          "pages": 801,
+          "olTitle": "A Game of Thrones"
+        },
+        {
+          "position": 3,
+          "title": "A Clash of Kings",
+          "author": "George R.R. Martin",
+          "matched": true,
+          "pages": 761,
+          "olTitle": "A Clash of Kings"
+        },
+        {
+          "position": 4,
+          "title": "A Storm of Swords",
+          "author": "George R. R. Martin",
+          "matched": true,
+          "pages": 992,
+          "olTitle": "A Storm of Swords"
+        },
+        {
+          "position": 5,
+          "title": "A Feast for Crows",
+          "author": "George R. R. Martin",
+          "matched": true,
+          "pages": 800,
+          "olTitle": "A Feast for Crows"
+        },
+        {
+          "position": 6,
+          "title": "A Dance with Dragons",
+          "author": "George R. R. Martin",
+          "matched": true,
+          "pages": 1040,
+          "olTitle": "A Dance With Dragons"
+        },
+        {
+          "position": 7,
+          "title": "The World of Ice & Fire",
+          "author": "George R. R. Martin, Elio M. García Jr, Linda Antonsson",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 8,
+          "title": "The World of Ice and Fire",
+          "author": "George R.R. Martin, Elio M. Garcia Jr., Linda Antonsson",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 9,
+          "title": "The Book of Swords",
+          "author": "George R. R. Martin, Robin Hobb, Garth Nix, Gardner Dozois - editor",
+          "matched": true,
+          "pages": 528,
+          "olTitle": "The Book of Swords"
+        },
+        {
+          "position": 10,
+          "title": "Dangerous Women",
+          "author": "George R. R. Martin — Editor, Gardner Dozois — Editor",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 2,
+      "orderOk": false
+    },
+    {
+      "id": "R09",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "expectedSeries": "Harry Potter",
+      "accepted": [
+        3
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Harry Potter and the Prisoner of Azkaban (Narrated by Stephen Fry)",
+      "series": {
+        "asin": "B0D22KHBM5",
+        "title": "Harry Potter (Narrated by Stephen Fry)",
+        "position": 3
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 7,
+      "seriesTitle": "Harry Potter (Narrated by Stephen Fry)",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Harry Potter and the Philosopher's Stone (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "Harry Potter and the Chamber of Secrets (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 3,
+          "title": "Harry Potter and the Prisoner of Azkaban (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "Harry Potter and the Goblet of Fire (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "Harry Potter and the Order of the Phoenix (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 6,
+          "title": "Harry Potter and the Half-Blood Prince (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 7,
+          "title": "Harry Potter and the Deathly Hallows (Narrated by Stephen Fry)",
+          "author": "J.K. Rowling",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 3,
+      "orderOk": true
+    },
+    {
+      "id": "R10",
+      "title": "The Shadow of the Wind",
+      "expectedSeries": "The Cemetery of Forgotten Books",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Shadow of the Wind",
+      "series": {
+        "asin": "B01MA36FSV",
+        "title": "Cemetery of Forgotten Books",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 5,
+      "seriesTitle": "Cemetery of Forgotten Books",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Shadow of the Wind",
+          "author": "Carlos Ruiz Zafon",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Shadow of the Wind"
+        },
+        {
+          "position": 2,
+          "title": "The Angel's Game",
+          "author": "Carlos Ruiz Zafón",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Angel's Game"
+        },
+        {
+          "position": 3,
+          "title": "The Prisoner of Heaven",
+          "author": "Carlos Ruiz Zafón",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Prisoner of Heaven"
+        },
+        {
+          "position": 4,
+          "title": "The Labyrinth of the Spirits",
+          "author": "Carlos Ruiz Zafon",
+          "matched": true,
+          "pages": 1,
+          "olTitle": "The Labyrinth of the Spirits"
+        },
+        {
+          "position": 5,
+          "title": "The City of Mist",
+          "author": "Carlos Ruiz Zafon",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R11",
+      "title": "The Lightning Thief",
+      "expectedSeries": "Percy Jackson and the Olympians",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Lightning Thief",
+      "series": {
+        "asin": "B005NAZSPO",
+        "title": "Percy Jackson and the Olympians",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 14,
+      "seriesTitle": "Percy Jackson and the Olympians",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Percy Jackson and the Lightning Thief",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Sea of Monsters",
+          "author": "Rick Riordan",
+          "matched": true,
+          "pages": 282,
+          "olTitle": "The Sea of Monsters"
+        },
+        {
+          "position": 3,
+          "title": "The Titan's Curse",
+          "author": "Rick Riordan",
+          "matched": true,
+          "pages": 320,
+          "olTitle": "The Titan's Curse"
+        },
+        {
+          "position": 4,
+          "title": "Percy Jackson and the Battle of the Labyrinth",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "Percy Jackson and the Last Olympian",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 6,
+          "title": "Percy Jackson: The Demigod Files",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 7,
+          "title": "Percy Jackson and the Olympians: The Chalice of the Gods",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 8,
+          "title": "Wrath of the Triple Goddess",
+          "author": "Rick Riordan",
+          "matched": true,
+          "pages": 322,
+          "olTitle": "Wrath of the Triple Goddess"
+        },
+        {
+          "position": 9,
+          "title": "The Heroes of Olympus: The Demigod Diaries",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 10,
+          "title": "Percy Jackson & The Olympians: The Demigod Files",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 11,
+          "title": "Percy Jackson and the Greek Heroes",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 12,
+          "title": "Percy Jackson's Greek Gods",
+          "author": "Rick Riordan",
+          "matched": true,
+          "pages": 406,
+          "olTitle": "Percy Jackson's Greek Gods"
+        },
+        {
+          "position": 13,
+          "title": "Camp Half-Blood Confidential (Percy Jackson and the Olympians)",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 14,
+          "title": "Demigods and Magicians",
+          "author": "Rick Riordan",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R12",
+      "title": "The Girl with the Dragon Tattoo",
+      "expectedSeries": "Millennium",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Girl with the Dragon Tattoo",
+      "series": {
+        "asin": "B005NAT8KK",
+        "title": "Millennium Series",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 9,
+      "seriesTitle": "Millennium Series",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Girl with the Dragon Tattoo",
+          "author": "Stieg Larsson",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Girl Who Played With Fire",
+          "author": "Stieg Larsson",
+          "matched": true,
+          "pages": 664,
+          "olTitle": "The Girl Who Played with Fire"
+        },
+        {
+          "position": 3,
+          "title": "The Girl Who Kicked the Hornets' Nest",
+          "author": "Stieg Larsson",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "The Girl in the Spider's Web",
+          "author": "David Lagercrantz, George Goulding - translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "The Girl Who Takes an Eye for an Eye",
+          "author": "David Lagercrantz, George Goulding - translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 6,
+          "title": "The Girl Who Lived Twice",
+          "author": "David Lagercrantz, George Goulding - translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 7,
+          "title": "The Girl in the Eagle's Talons",
+          "author": "Karin Smirnoff, Sarah Death - translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 8,
+          "title": "The Girl with Ice in Her Veins",
+          "author": "Karin Smirnoff, Sarah Death — Translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 9,
+          "title": "The Girl Who Hates Men",
+          "author": "Karin Smirnoff, Ian Giles — Translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R13",
+      "title": "The Name of the Wind",
+      "expectedSeries": "The Kingkiller Chronicle",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Name of the Wind",
+      "series": {
+        "asin": "B005NATG0M",
+        "title": "Kingkiller Chronicle",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 4,
+      "seriesTitle": "Kingkiller Chronicle",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Name of the Wind",
+          "author": "Patrick Rothfuss",
+          "matched": true,
+          "pages": 736,
+          "olTitle": "The Name of the Wind"
+        },
+        {
+          "position": 2,
+          "title": "The Wise Man's Fear",
+          "author": "Patrick Rothfuss",
+          "matched": true,
+          "pages": 1008,
+          "olTitle": "The Wise Man’s Fear"
+        },
+        {
+          "position": 3,
+          "title": "The Slow Regard of Silent Things",
+          "author": "Patrick Rothfuss",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "The Narrow Road Between Desires",
+          "author": "Patrick Rothfuss, Nate Taylor - illustrator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R14",
+      "title": "The Three-Body Problem",
+      "expectedSeries": "Remembrance of Earth's Past",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Three-Body Problem",
+      "series": {
+        "asin": "B014I4P332",
+        "title": "The Remembrance of Earth's Past",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 4,
+      "seriesTitle": "The Remembrance of Earth's Past",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Three-Body Problem",
+          "author": "Cixin Liu, Ken Liu — Translator",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Dark Forest",
+          "author": "Cixin Liu",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 3,
+          "title": "Death's End",
+          "author": "Cixin Liu",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "The Redemption of Time",
+          "author": "Baoshu",
+          "matched": true,
+          "pages": 329,
+          "olTitle": "The Redemption of Time"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R15",
+      "title": "The Hunger Games",
+      "expectedSeries": "The Hunger Games",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Hunger Games",
+      "series": {
+        "asin": "B005NAJGNE",
+        "title": "The Hunger Games",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 5,
+      "seriesTitle": "The Hunger Games",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Ballad of Songbirds and Snakes",
+          "author": "Suzanne Collins",
+          "matched": true,
+          "pages": 528,
+          "olTitle": "The Ballad of Songbirds and Snakes"
+        },
+        {
+          "position": 2,
+          "title": "The Hunger Games (The Hunger Games, Book One)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 3,
+          "title": "Catching Fire (Hunger Games, Book Two)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "Mockingjay (The Hunger Games, Book Three)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "Sunrise on the Reaping (The Hunger Games)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 2,
+      "orderOk": false
+    },
+    {
+      "id": "R16",
+      "title": "The Way of Kings",
+      "expectedSeries": "The Stormlight Archive",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Way of Kings",
+      "series": {
+        "asin": "B006K1RP8I",
+        "title": "The Stormlight Archive",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 7,
+      "seriesTitle": "The Stormlight Archive",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Way of Kings",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 1008,
+          "olTitle": "The Way of Kings"
+        },
+        {
+          "position": 2,
+          "title": "Words of Radiance",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 1088,
+          "olTitle": "Words of Radiance"
+        },
+        {
+          "position": 3,
+          "title": "Edgedancer",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 249,
+          "olTitle": "Edgedancer"
+        },
+        {
+          "position": 4,
+          "title": "Oathbringer",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 1243,
+          "olTitle": "Oathbringer"
+        },
+        {
+          "position": 5,
+          "title": "Dawnshard",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 227,
+          "olTitle": "Dawnshard"
+        },
+        {
+          "position": 6,
+          "title": "Rhythm of War",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 1136,
+          "olTitle": "Rhythm of War"
+        },
+        {
+          "position": 7,
+          "title": "Wind and Truth",
+          "author": "Brandon Sanderson",
+          "matched": true,
+          "pages": 1376,
+          "olTitle": "Wind and Truth"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R17",
+      "title": "My Brilliant Friend",
+      "expectedSeries": "Neapolitan Novels",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "My Brilliant Friend",
+      "series": {
+        "asin": "B00WH5V2J4",
+        "title": "The Neapolitan Novels",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 4,
+      "seriesTitle": "The Neapolitan Novels",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "My Brilliant Friend: The Neapolitan Novels, Book 1",
+          "author": "Elena Ferrante",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "The Story of a New Name",
+          "author": "Elena Ferrante",
+          "matched": true,
+          "pages": null,
+          "olTitle": "Story of a New Name. The : My Brilliant Friend Book 2 (Neapolitan Novels) by Elena Ferrante ( 2013 ) Paperback"
+        },
+        {
+          "position": 3,
+          "title": "Those Who Leave and Those Who Stay",
+          "author": "Elena Ferrante",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "The Story of the Lost Child",
+          "author": "Elena Ferrante",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R18",
+      "title": "The Cuckoo's Calling",
+      "expectedSeries": "Cormoran Strike",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Cuckoo's Calling",
+      "series": {
+        "asin": "B00IJF85KU",
+        "title": "A Cormoran Strike Novel",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 8,
+      "seriesTitle": "A Cormoran Strike Novel",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Cuckoo's Calling",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": 654,
+          "olTitle": "The Cuckoo's Calling"
+        },
+        {
+          "position": 2,
+          "title": "The Silkworm",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": null,
+          "olTitle": "The Silkworm"
+        },
+        {
+          "position": 3,
+          "title": "Career of Evil",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": 528,
+          "olTitle": "Career of Evil"
+        },
+        {
+          "position": 4,
+          "title": "Lethal White",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": 656,
+          "olTitle": "Lethal White"
+        },
+        {
+          "position": 5,
+          "title": "Troubled Blood",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": null,
+          "olTitle": "Troubled Blood"
+        },
+        {
+          "position": 6,
+          "title": "The Ink Black Heart",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": 1072,
+          "olTitle": "The Ink Black Heart"
+        },
+        {
+          "position": 7,
+          "title": "The Running Grave",
+          "author": "Robert Galbraith",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 8,
+          "title": "The Hallmarked Man",
+          "author": "Robert Galbraith",
+          "matched": true,
+          "pages": 896,
+          "olTitle": "The Hallmarked Man"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R19",
+      "title": "A Court of Thorns and Roses",
+      "expectedSeries": "A Court of Thorns and Roses",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "A Court of Thorns and Roses (10th Anniversary Recording)",
+      "series": {
+        "asin": "B01DH5QNS2",
+        "title": "A Court of Thorns and Roses",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 7,
+      "seriesTitle": "A Court of Thorns and Roses",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "A Court of Thorns and Roses",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 454,
+          "olTitle": "A Court of Thorns and Roses"
+        },
+        {
+          "position": 2,
+          "title": "A Court of Mist and Fury",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 626,
+          "olTitle": "A Court of Mist and Fury"
+        },
+        {
+          "position": 3,
+          "title": "A Court of Wings and Ruin",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 720,
+          "olTitle": "A Court of Wings and Ruin"
+        },
+        {
+          "position": 4,
+          "title": "A Court of Frost and Starlight",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 259,
+          "olTitle": "A Court of Frost and Starlight"
+        },
+        {
+          "position": 5,
+          "title": "A Court of Silver Flames",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 768,
+          "olTitle": "A Court of Silver Flames"
+        },
+        {
+          "position": 6,
+          "title": "A Court of Splintered Harmony",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 352,
+          "olTitle": "A Court of Splintered Harmony"
+        },
+        {
+          "position": 7,
+          "title": "A Court of Forgotten Melody",
+          "author": "Sarah J. Maas",
+          "matched": true,
+          "pages": 928,
+          "olTitle": "A Court of Forgotten Melody"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R20",
+      "title": "Before the Coffee Gets Cold",
+      "expectedSeries": "Before the Coffee Gets Cold",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Before the Coffee Gets Cold: A Toshikazu Kawaguchi Book Set",
+      "series": {
+        "asin": "B096Y713SW",
+        "title": "Before the Coffee Gets Cold Series",
+        "position": null
+      },
+      "seriesNameOk": true,
+      "positionOk": false,
+      "volumeCount": 7,
+      "seriesTitle": "Before the Coffee Gets Cold Series",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Before the Coffee Gets Cold: A Toshikazu Kawaguchi Book Set",
+          "author": "Toshikazu Kawaguchi",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 2,
+          "title": "Before the Coffee Gets Cold Deluxe Edition",
+          "author": "Toshikazu Kawaguchi",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 3,
+          "title": "Tales from the Cafe",
+          "author": "Toshikazu Kawaguchi",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "Before Your Memory Fades",
+          "author": "Toshikazu Kawaguchi",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "Before We Say Goodbye",
+          "author": "Toshikazu Kawaguchi",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 6,
+          "title": "Before We Forget Kindness",
+          "author": "Toshikazu Kawaguchi",
+          "matched": true,
+          "pages": null,
+          "olTitle": "Before We Forget Kindness"
+        },
+        {
+          "position": 7,
+          "title": "Before I Knew I Loved You",
+          "author": "Toshikazu Kawaguchi",
+          "matched": true,
+          "pages": null,
+          "olTitle": "Before I Knew I Loved You"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": false
+    },
+    {
+      "id": "R21",
+      "title": "All Systems Red",
+      "expectedSeries": "The Murderbot Diaries",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "All Systems Red",
+      "series": {
+        "asin": "B07CJMTVQC",
+        "title": "Murderbot Diaries",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 9,
+      "seriesTitle": "Murderbot Diaries",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "All Systems Red",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 158,
+          "olTitle": "All Systems Red"
+        },
+        {
+          "position": 2,
+          "title": "Artificial Condition",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 163,
+          "olTitle": "Artificial Condition"
+        },
+        {
+          "position": 3,
+          "title": "Rapport: Friendship, Solidarity, Communion, Empathy",
+          "author": "Martha Wells",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "Rogue Protocol",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 158,
+          "olTitle": "Rogue Protocol"
+        },
+        {
+          "position": 5,
+          "title": "Exit Strategy",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 182,
+          "olTitle": "Exit Strategy"
+        },
+        {
+          "position": 6,
+          "title": "Network Effect",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 333,
+          "olTitle": "Network Effect"
+        },
+        {
+          "position": 7,
+          "title": "Fugitive Telemetry",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 176,
+          "olTitle": "Fugitive Telemetry"
+        },
+        {
+          "position": 8,
+          "title": "System Collapse",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 203,
+          "olTitle": "System Collapse"
+        },
+        {
+          "position": 9,
+          "title": "Platform Decay",
+          "author": "Martha Wells",
+          "matched": true,
+          "pages": 256,
+          "olTitle": "Platform Decay"
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R22",
+      "title": "The Thursday Murder Club",
+      "expectedSeries": "Thursday Murder Club",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "The Thursday Murder Club",
+      "series": {
+        "asin": "B09168SRZK",
+        "title": "A Thursday Murder Club Mystery",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 6,
+      "seriesTitle": "A Thursday Murder Club Mystery",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Thursday Murder Club",
+          "author": "Richard Osman",
+          "matched": true,
+          "pages": 449,
+          "olTitle": "The Thursday Murder Club"
+        },
+        {
+          "position": 2,
+          "title": "The Man Who Died Twice",
+          "author": "Richard Osman",
+          "matched": true,
+          "pages": 479,
+          "olTitle": "The Man Who Died Twice"
+        },
+        {
+          "position": 3,
+          "title": "The Bullet That Missed",
+          "author": "Richard Osman",
+          "matched": true,
+          "pages": 416,
+          "olTitle": "The Bullet That Missed"
+        },
+        {
+          "position": 4,
+          "title": "The Last Devil to Die",
+          "author": "Richard Osman",
+          "matched": true,
+          "pages": 422,
+          "olTitle": "The Last Devil to Die"
+        },
+        {
+          "position": 5,
+          "title": "The Impossible Fortune",
+          "author": "Richard Osman",
+          "matched": true,
+          "pages": 448,
+          "olTitle": "The Impossible Fortune"
+        },
+        {
+          "position": 6,
+          "title": "Untitled Thursday Murder Club 6",
+          "author": "Richard Osman",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R23",
+      "title": "Fourth Wing",
+      "expectedSeries": "The Empyrean",
+      "accepted": [
+        1
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Fourth Wing",
+      "series": {
+        "asin": "B0CB11LYGJ",
+        "title": "The Empyrean",
+        "position": 1
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 4,
+      "seriesTitle": "The Empyrean",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Fourth Wing",
+          "author": "Rebecca Yarros",
+          "matched": true,
+          "pages": 522,
+          "olTitle": "Fourth Wing"
+        },
+        {
+          "position": 2,
+          "title": "Iron Flame",
+          "author": "Rebecca Yarros",
+          "matched": true,
+          "pages": 640,
+          "olTitle": "Iron Flame"
+        },
+        {
+          "position": 3,
+          "title": "Onyx Storm",
+          "author": "Rebecca Yarros",
+          "matched": true,
+          "pages": 544,
+          "olTitle": "Onyx Storm"
+        },
+        {
+          "position": 4,
+          "title": "Threshing Day (Wing and Claw Collection)",
+          "author": "Rebecca Yarros",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 1,
+      "orderOk": true
+    },
+    {
+      "id": "R24",
+      "title": "Onyx Storm",
+      "expectedSeries": "The Empyrean",
+      "accepted": [
+        3
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Onyx Storm (Part 2 of 2) (Dramatized Adaptation)",
+      "series": {
+        "asin": "B0CB11LYGJ",
+        "title": "The Empyrean",
+        "position": 3
+      },
+      "seriesNameOk": true,
+      "positionOk": true,
+      "volumeCount": 4,
+      "seriesTitle": "The Empyrean",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "Fourth Wing",
+          "author": "Rebecca Yarros",
+          "matched": true,
+          "pages": 522,
+          "olTitle": "Fourth Wing"
+        },
+        {
+          "position": 2,
+          "title": "Iron Flame",
+          "author": "Rebecca Yarros",
+          "matched": true,
+          "pages": 640,
+          "olTitle": "Iron Flame"
+        },
+        {
+          "position": 3,
+          "title": "Onyx Storm",
+          "author": "Rebecca Yarros",
+          "matched": true,
+          "pages": 544,
+          "olTitle": "Onyx Storm"
+        },
+        {
+          "position": 4,
+          "title": "Threshing Day (Wing and Claw Collection)",
+          "author": "Rebecca Yarros",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 3,
+      "orderOk": true
+    },
+    {
+      "id": "R25",
+      "title": "Sunrise on the Reaping",
+      "expectedSeries": "The Hunger Games",
+      "accepted": [
+        5,
+        0.5,
+        0
+      ],
+      "source": "audible",
+      "found": true,
+      "audibleTitle": "Sunrise on the Reaping (The Hunger Games)",
+      "series": {
+        "asin": "B005NAJGNE",
+        "title": "The Hunger Games",
+        "position": null
+      },
+      "seriesNameOk": true,
+      "positionOk": false,
+      "volumeCount": 5,
+      "seriesTitle": "The Hunger Games",
+      "volumes": [
+        {
+          "position": 1,
+          "title": "The Ballad of Songbirds and Snakes",
+          "author": "Suzanne Collins",
+          "matched": true,
+          "pages": 528,
+          "olTitle": "The Ballad of Songbirds and Snakes"
+        },
+        {
+          "position": 2,
+          "title": "The Hunger Games (The Hunger Games, Book One)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 3,
+          "title": "Catching Fire (Hunger Games, Book Two)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 4,
+          "title": "Mockingjay (The Hunger Games, Book Three)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        },
+        {
+          "position": 5,
+          "title": "Sunrise on the Reaping (The Hunger Games)",
+          "author": "Suzanne Collins",
+          "matched": false,
+          "pages": null,
+          "olTitle": null
+        }
+      ],
+      "listedPosition": 5,
+      "orderOk": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+  429 from www.googleapis.com; backing off 2000 ms
+  429 from www.googleapis.com; backing off 4000 ms
+  429 from www.googleapis.com; backing off 8000 ms
+  429 from www.googleapis.com; backing off 16000 ms
+  429 from www.googleapis.com; backing off 32000 ms
+S01 miss Pride and Prejudice (https://www.googleapis.com/books/v1/volumes?q=intitle%3APride%20and%20Prejudice%20inauthor%3AAusten&maxResults=5&langRestrict=en&printType=books -> 429)
+  429 from www.googleapis.com; backing off 2000 ms
+  429 from www.googleapis.com; backing off 4000 ms
+  429 from www.googleapis.com; backing off 8000 ms
+  429 from www.googleapis.com; backing off 16000 ms
+  429 from www.googleapis.com; backing off 32000 ms
+S02 miss Frankenstein (https://www.googleapis.com/books/v1/volumes?q=intitle%3AFrankenstein%20inauthor%3AShelley&maxResults=5&langRestrict=en&printType=books -> 429)
+  429 from www.googleapis.com; backing off 2000 ms
+  429 from www.googleapis.com; backing off 4000 ms
+  429 from www.googleapis.com; backing off 8000 ms
+  429 from www.googleapis.com; backing off 16000 ms
+  429 from www.googleapis.com; backing off 32000 ms

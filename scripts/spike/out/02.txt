@@ -1,0 +1,41 @@
+| id  | title                          | found | Audible series                     | #   | name ok | pos ok | in list ok | vols | vols w/ pages |
+|-----|--------------------------------|-------|------------------------------------|-----|---------|--------|------------|------|---------------|
+| R01 | Anne of Green Gables           | y     | Anne of Green Gables               | NaN | y       |        |            | 17   | 12/17         |
+| R02 | The Fellowship of the Ring     | y     | The Lord of the Rings              | 1   | y       | y      |            | 5    | 4/5           |
+| R03 | The Lion, the Witch and the Wa | y     | The Chronicles of Narnia (Publicat | 1   | y       | y      | y          | 8    | 4/8           |
+| R04 | Murder on the Orient Express   | y     | Hercule Poirot                     | 10  | y       | y      |            | 46   | 41/46         |
+| R05 | Dune                           | y     | Dune                               | 1   | y       | y      | y          | 8    | 7/8           |
+| R06 | Foundation                     | y     | Foundation                         | 3   | y       | y      |            | 8    | 8/8           |
+| R07 | Killing Floor                  | y     | Jack Reacher                       | 1   | y       | y      | y          | 42   | 36/42         |
+| R08 | A Game of Thrones              | y     | A Song of Ice and Fire             | 1   | y       | y      |            | 10   | 6/10          |
+| R09 | Harry Potter and the Prisoner  | y     | Harry Potter (Narrated by Stephen  | 3   | y       | y      | y          | 7    | 0/7           |
+| R10 | The Shadow of the Wind         | y     | Cemetery of Forgotten Books        | 1   | y       | y      | y          | 5    | 1/5           |
+| R11 | The Lightning Thief            | y     | Percy Jackson and the Olympians    | 1   | y       | y      | y          | 14   | 4/14          |
+| R12 | The Girl with the Dragon Tatto | y     | Millennium Series                  | 1   | y       | y      | y          | 9    | 1/9           |
+| R13 | The Name of the Wind           | y     | Kingkiller Chronicle               | 1   | y       | y      | y          | 4    | 2/4           |
+| R14 | The Three-Body Problem         | y     | The Remembrance of Earth's Past    | 1   | y       | y      | y          | 4    | 1/4           |
+| R15 | The Hunger Games               | y     | The Hunger Games                   | 1   | y       | y      |            | 5    | 1/5           |
+| R16 | The Way of Kings               | y     | The Stormlight Archive             | 1   | y       | y      | y          | 7    | 7/7           |
+| R17 | My Brilliant Friend            | y     | The Neapolitan Novels              | 1   | y       | y      | y          | 4    | 0/4           |
+| R18 | The Cuckoo's Calling           | y     | A Cormoran Strike Novel            | 1   | y       | y      | y          | 8    | 5/8           |
+| R19 | A Court of Thorns and Roses    | y     | A Court of Thorns and Roses        | 1   | y       | y      | y          | 7    | 7/7           |
+| R20 | Before the Coffee Gets Cold    | y     | Before the Coffee Gets Cold Series | NaN | y       |        |            | 7    | 0/7           |
+| R21 | All Systems Red                | y     | Murderbot Diaries                  | 1   | y       | y      | y          | 9    | 8/9           |
+| R22 | The Thursday Murder Club       | y     | A Thursday Murder Club Mystery     | 1   | y       | y      | y          | 6    | 5/6           |
+| R23 | Fourth Wing                    | y     | The Empyrean                       | 1   | y       | y      | y          | 4    | 3/4           |
+| R24 | Onyx Storm                     | y     | The Empyrean                       | 3   | y       | y      | y          | 4    | 3/4           |
+| R25 | Sunrise on the Reaping         | y     | The Hunger Games                   |     | y       |        |            | 5    | 1/5           |
+
+Summary:
+{
+  "foundOnAudible": "100% (25/25)",
+  "seriesNameCorrect": "100% (25/25)",
+  "seriesAndPositionCorrect": "88% (22/25)",
+  "seriesAndOrderCorrect": "68% (17/25)",
+  "volumesTotal": 253,
+  "volumesWithPages_all": "66% (167/253)",
+  "volumesWithPages_correctSeriesOnly": "63% (94/150)",
+  "volumesMatchedOnOL": "72% (183/253)"
+}
+
+Thresholds: series + order >= 80% of 25; volumes with page count >= 70%

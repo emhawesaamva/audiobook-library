@@ -1,0 +1,463 @@
+{
+  "ranAt": "2026-12-06T19:33:41.693Z",
+  "summary": {
+    "pairs": 40,
+    "meanAudibleMinusOL": "0.46",
+    "olBelow3_8": "14% (6/43)",
+    "audibleBelow3_8": "6% (3/47)",
+    "olAtLeast4_5": "9% (4/43)",
+    "audibleAtLeast4_5": "60% (28/47)"
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "title": "Pride and Prejudice",
+      "OL avg": "4.22",
+      "OL n": 432,
+      "Audible avg": "",
+      "Audible n": "",
+      "diff": ""
+    },
+    {
+      "id": "S02",
+      "title": "Frankenstein",
+      "OL avg": "3.98",
+      "OL n": 235,
+      "Audible avg": "",
+      "Audible n": "",
+      "diff": ""
+    },
+    {
+      "id": "S03",
+      "title": "The Great Gatsby",
+      "OL avg": "4.00",
+      "OL n": 266,
+      "Audible avg": 4.5,
+      "Audible n": 23957,
+      "diff": "0.50"
+    },
+    {
+      "id": "S04",
+      "title": "Nineteen Eighty-Four",
+      "OL avg": "4.31",
+      "OL n": 471,
+      "Audible avg": 3,
+      "Audible n": 1,
+      "diff": "-1.31"
+    },
+    {
+      "id": "S05",
+      "title": "To Kill a Mockingbird",
+      "OL avg": "4.14",
+      "OL n": 292,
+      "Audible avg": 4.8,
+      "Audible n": 49721,
+      "diff": "0.66"
+    },
+    {
+      "id": "S06",
+      "title": "One Hundred Years of Solitude",
+      "OL avg": "3.50",
+      "OL n": 2,
+      "Audible avg": 4.1,
+      "Audible n": 6780,
+      "diff": "0.60"
+    },
+    {
+      "id": "S07",
+      "title": "The Name of the Rose",
+      "OL avg": "4.00",
+      "OL n": 1,
+      "Audible avg": "",
+      "Audible n": "",
+      "diff": ""
+    },
+    {
+      "id": "S08",
+      "title": "Beloved",
+      "OL avg": "3.91",
+      "OL n": 75,
+      "Audible avg": 4.5,
+      "Audible n": 5550,
+      "diff": "0.59"
+    },
+    {
+      "id": "S09",
+      "title": "Kitchen",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.3,
+      "Audible n": 300,
+      "diff": ""
+    },
+    {
+      "id": "S10",
+      "title": "Never Let Me Go",
+      "OL avg": "3.86",
+      "OL n": 79,
+      "Audible avg": 4,
+      "Audible n": 11256,
+      "diff": "0.14"
+    },
+    {
+      "id": "S11",
+      "title": "The Road",
+      "OL avg": "3.87",
+      "OL n": 183,
+      "Audible avg": 4.4,
+      "Audible n": 24703,
+      "diff": "0.53"
+    },
+    {
+      "id": "S12",
+      "title": "Gone Girl",
+      "OL avg": "3.80",
+      "OL n": 81,
+      "Audible avg": 4.4,
+      "Audible n": 60150,
+      "diff": "0.60"
+    },
+    {
+      "id": "S13",
+      "title": "Sapiens",
+      "OL avg": "4.19",
+      "OL n": 216,
+      "Audible avg": 4.7,
+      "Audible n": 57687,
+      "diff": "0.51"
+    },
+    {
+      "id": "S14",
+      "title": "Convenience Store Woman",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.1,
+      "Audible n": 124,
+      "diff": ""
+    },
+    {
+      "id": "S15",
+      "title": "Educated",
+      "OL avg": "4.46",
+      "OL n": 24,
+      "Audible avg": 4.8,
+      "Audible n": 129534,
+      "diff": "0.34"
+    },
+    {
+      "id": "S16",
+      "title": "Atomic Habits",
+      "OL avg": "3.97",
+      "OL n": 1515,
+      "Audible avg": 4.8,
+      "Audible n": 149737,
+      "diff": "0.83"
+    },
+    {
+      "id": "S17",
+      "title": "The Midnight Library",
+      "OL avg": "4.01",
+      "OL n": 92,
+      "Audible avg": 4.6,
+      "Audible n": 71982,
+      "diff": "0.59"
+    },
+    {
+      "id": "S18",
+      "title": "Project Hail Mary",
+      "OL avg": "4.54",
+      "OL n": 203,
+      "Audible avg": 4.9,
+      "Audible n": 318488,
+      "diff": "0.36"
+    },
+    {
+      "id": "S19",
+      "title": "Tomorrow, and Tomorrow, and To",
+      "OL avg": "4.09",
+      "OL n": 32,
+      "Audible avg": 4.4,
+      "Audible n": 17754,
+      "diff": "0.31"
+    },
+    {
+      "id": "S20",
+      "title": "Demon Copperhead",
+      "OL avg": "4.56",
+      "OL n": 9,
+      "Audible avg": 4.8,
+      "Audible n": 37011,
+      "diff": "0.24"
+    },
+    {
+      "id": "S21",
+      "title": "Orbital",
+      "OL avg": "3.00",
+      "OL n": 1,
+      "Audible avg": 3.7,
+      "Audible n": 748,
+      "diff": "0.70"
+    },
+    {
+      "id": "S22",
+      "title": "James",
+      "OL avg": "4.08",
+      "OL n": 13,
+      "Audible avg": 4.8,
+      "Audible n": 20358,
+      "diff": "0.72"
+    },
+    {
+      "id": "S23",
+      "title": "The Women",
+      "OL avg": "4.00",
+      "OL n": 5,
+      "Audible avg": 4.8,
+      "Audible n": 60770,
+      "diff": "0.80"
+    },
+    {
+      "id": "S24",
+      "title": "Intermezzo",
+      "OL avg": "3.33",
+      "OL n": 12,
+      "Audible avg": 4.3,
+      "Audible n": 1831,
+      "diff": "0.97"
+    },
+    {
+      "id": "S25",
+      "title": "The God of the Woods",
+      "OL avg": "4.00",
+      "OL n": 7,
+      "Audible avg": 4.3,
+      "Audible n": 17023,
+      "diff": "0.30"
+    },
+    {
+      "id": "R01",
+      "title": "Anne of Green Gables",
+      "OL avg": "4.34",
+      "OL n": 113,
+      "Audible avg": 3.7,
+      "Audible n": 28,
+      "diff": "-0.64"
+    },
+    {
+      "id": "R02",
+      "title": "The Fellowship of the Ring",
+      "OL avg": "4.35",
+      "OL n": 413,
+      "Audible avg": 4.9,
+      "Audible n": 25906,
+      "diff": "0.55"
+    },
+    {
+      "id": "R03",
+      "title": "The Lion, the Witch and the Wa",
+      "OL avg": "4.13",
+      "OL n": 124,
+      "Audible avg": 4.7,
+      "Audible n": 17422,
+      "diff": "0.57"
+    },
+    {
+      "id": "R04",
+      "title": "Murder on the Orient Express",
+      "OL avg": "4.14",
+      "OL n": 135,
+      "Audible avg": 4.7,
+      "Audible n": 13859,
+      "diff": "0.56"
+    },
+    {
+      "id": "R05",
+      "title": "Dune",
+      "OL avg": "4.32",
+      "OL n": 470,
+      "Audible avg": 5,
+      "Audible n": 6,
+      "diff": "0.68"
+    },
+    {
+      "id": "R06",
+      "title": "Foundation",
+      "OL avg": "4.08",
+      "OL n": 318,
+      "Audible avg": 4.4,
+      "Audible n": 19450,
+      "diff": "0.32"
+    },
+    {
+      "id": "R07",
+      "title": "Killing Floor",
+      "OL avg": "3.78",
+      "OL n": 41,
+      "Audible avg": 4.5,
+      "Audible n": 22614,
+      "diff": "0.72"
+    },
+    {
+      "id": "R08",
+      "title": "A Game of Thrones",
+      "OL avg": "4.23",
+      "OL n": 776,
+      "Audible avg": 4.8,
+      "Audible n": 149167,
+      "diff": "0.57"
+    },
+    {
+      "id": "R09",
+      "title": "Harry Potter and the Prisoner ",
+      "OL avg": "4.26",
+      "OL n": 671,
+      "Audible avg": 4.9,
+      "Audible n": 2167,
+      "diff": "0.64"
+    },
+    {
+      "id": "R10",
+      "title": "The Shadow of the Wind",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.2,
+      "Audible n": 7139,
+      "diff": ""
+    },
+    {
+      "id": "R11",
+      "title": "The Lightning Thief",
+      "OL avg": "4.29",
+      "OL n": 447,
+      "Audible avg": 4.7,
+      "Audible n": 34521,
+      "diff": "0.41"
+    },
+    {
+      "id": "R12",
+      "title": "The Girl with the Dragon Tatto",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.6,
+      "Audible n": 42306,
+      "diff": ""
+    },
+    {
+      "id": "R13",
+      "title": "The Name of the Wind",
+      "OL avg": "4.35",
+      "OL n": 266,
+      "Audible avg": 4.7,
+      "Audible n": 109564,
+      "diff": "0.35"
+    },
+    {
+      "id": "R14",
+      "title": "The Three-Body Problem",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.4,
+      "Audible n": 31705,
+      "diff": ""
+    },
+    {
+      "id": "R15",
+      "title": "The Hunger Games",
+      "OL avg": "4.13",
+      "OL n": 605,
+      "Audible avg": 4.9,
+      "Audible n": 17816,
+      "diff": "0.77"
+    },
+    {
+      "id": "R16",
+      "title": "The Way of Kings",
+      "OL avg": "4.51",
+      "OL n": 169,
+      "Audible avg": 4.8,
+      "Audible n": 114541,
+      "diff": "0.29"
+    },
+    {
+      "id": "R17",
+      "title": "My Brilliant Friend",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.1,
+      "Audible n": 9304,
+      "diff": ""
+    },
+    {
+      "id": "R18",
+      "title": "The Cuckoo's Calling",
+      "OL avg": "3.75",
+      "OL n": 36,
+      "Audible avg": 4.4,
+      "Audible n": 37871,
+      "diff": "0.65"
+    },
+    {
+      "id": "R19",
+      "title": "A Court of Thorns and Roses",
+      "OL avg": "3.92",
+      "OL n": 158,
+      "Audible avg": 4.7,
+      "Audible n": 1525,
+      "diff": "0.78"
+    },
+    {
+      "id": "R20",
+      "title": "Before the Coffee Gets Cold",
+      "OL avg": "",
+      "OL n": "",
+      "Audible avg": 4.1,
+      "Audible n": 209,
+      "diff": ""
+    },
+    {
+      "id": "R21",
+      "title": "All Systems Red",
+      "OL avg": "4.29",
+      "OL n": 45,
+      "Audible avg": 4.5,
+      "Audible n": 22879,
+      "diff": "0.21"
+    },
+    {
+      "id": "R22",
+      "title": "The Thursday Murder Club",
+      "OL avg": "3.65",
+      "OL n": 20,
+      "Audible avg": 4.4,
+      "Audible n": 10246,
+      "diff": "0.75"
+    },
+    {
+      "id": "R23",
+      "title": "Fourth Wing",
+      "OL avg": "4.31",
+      "OL n": 120,
+      "Audible avg": 4.7,
+      "Audible n": 58712,
+      "diff": "0.39"
+    },
+    {
+      "id": "R24",
+      "title": "Onyx Storm",
+      "OL avg": "4.41",
+      "OL n": 41,
+      "Audible avg": 4.8,
+      "Audible n": 1299,
+      "diff": "0.39"
+    },
+    {
+      "id": "R25",
+      "title": "Sunrise on the Reaping",
+      "OL avg": "4.52",
+      "OL n": 42,
+      "Audible avg": 4.9,
+      "Audible n": 42887,
+      "diff": "0.38"
+    }
+  ]
+}

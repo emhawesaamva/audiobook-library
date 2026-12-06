@@ -1,0 +1,125 @@
+
+## audiobooks (app today)
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/audiobooks/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/audiobooks/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir 6 TITLES IN Search Results audiobooks english deep search Page 1 of 1 Falcon Press Summary of Andy Weir's Project Hail Mary Title details at library Audiobook: 'Summary of Andy Weir's Project Hail Mary'. Cover image. Title details at library 21 MINUTES Place Hold Play Sample Save Buy now to get the main key ideas from Andy Weir’s Project Hail Mary. Out in the vast and endless darkness of ",
+  "mentions": {
+    "eBook": 0,
+    "bookItems": 0,
+    "audiobookItems": 6,
+    "titlesHeader": [
+      "6",
+      "audiobooks"
+    ],
+    "audiobook": 7,
+    "projectHailMary": 4
+  },
+  "screenshot": "scripts/spike/out/libby-audiobooks-app-today-.png"
+}
+
+## ebooks (plan's guess)
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/ebooks/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir 20 TITLES IN Search Results english deep search Page 1 of 1 Andy Weir Project Hail Mary Title details at library Book: 'Project Hail Mary'. Cover image. Title details at library Place Hold Read Sample Save A lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science — from the author of ",
+  "mentions": {
+    "eBook": 1,
+    "bookItems": 14,
+    "audiobookItems": 6,
+    "titlesHeader": null,
+    "audiobook": 6,
+    "projectHailMary": 6
+  },
+  "screenshot": "scripts/spike/out/libby-ebooks-plan-s-guess-.png"
+}
+
+## no format segment
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir 20 TITLES IN Search Results english deep search Page 1 of 1 Andy Weir Project Hail Mary Title details at library Book: 'Project Hail Mary'. Cover image. Title details at library Place Hold Read Sample Save A lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science — from the author of ",
+  "mentions": {
+    "eBook": 1,
+    "bookItems": 14,
+    "audiobookItems": 6,
+    "titlesHeader": null,
+    "audiobook": 6,
+    "projectHailMary": 6
+  },
+  "screenshot": "scripts/spike/out/libby-no-format-segment.png"
+}
+
+## format-ebook-overdrive
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/query-Project%20Hail%20Mary%20Andy%20Weir/format-ebook-overdrive/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir 20 TITLES IN Search Results english deep search Page 1 of 1 Andy Weir Project Hail Mary Title details at library Book: 'Project Hail Mary'. Cover image. Title details at library Place Hold Read Sample Save A lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science — from the author of ",
+  "mentions": {
+    "eBook": 1,
+    "bookItems": 14,
+    "audiobookItems": 6,
+    "titlesHeader": null,
+    "audiobook": 6,
+    "projectHailMary": 6
+  },
+  "screenshot": "scripts/spike/out/libby-format-ebook-overdrive.png"
+}
+
+## books
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/books/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/books/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir 14 TITLES IN Search Results books english deep search Page 1 of 1 Andy Weir Project Hail Mary Title details at library Book: 'Project Hail Mary'. Cover image. Title details at library Place Hold Read Sample Save A lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science — from the auth",
+  "mentions": {
+    "eBook": 1,
+    "bookItems": 14,
+    "audiobookItems": 0,
+    "titlesHeader": [
+      "14",
+      "books"
+    ],
+    "audiobook": 0,
+    "projectHailMary": 3
+  },
+  "screenshot": "scripts/spike/out/libby-books.png"
+}
+
+## ebook (singular)
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/ebook/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir 20 TITLES IN Search Results english deep search Page 1 of 1 Andy Weir Project Hail Mary Title details at library Book: 'Project Hail Mary'. Cover image. Title details at library Place Hold Read Sample Save A lone astronaut must save the earth from disaster in this “propulsive” (Entertainment Weekly), cinematic thriller full of suspense, humor, and fascinating science — from the author of ",
+  "mentions": {
+    "eBook": 1,
+    "bookItems": 14,
+    "audiobookItems": 6,
+    "titlesHeader": null,
+    "audiobook": 6,
+    "projectHailMary": 6
+  },
+  "screenshot": "scripts/spike/out/libby-ebook-singular-.png"
+}
+
+## magazines (control)
+{
+  "url": "https://libbyapp.com/search/lapl/search/scope-auto/magazines/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "httpStatus": 200,
+  "finalUrl": "https://libbyapp.com/search/lapl/search/scope-auto/magazines/query-Project%20Hail%20Mary%20Andy%20Weir/language-en/page-1",
+  "textSample": "Libby has encountered a problem. Tap for details. Updating… The Libby app is updating. This screen will be reloaded shortly. Tap for details. You are at: Search Results. NAVIGATION Project Hail Mary Andy Weir EVERYTHING IN Search Results No results. We couldn’t find any titles matching your search terms. Try another search. Search Library Menu Shelf Tags",
+  "mentions": {
+    "eBook": 0,
+    "bookItems": 0,
+    "audiobookItems": 0,
+    "titlesHeader": null,
+    "audiobook": 0,
+    "projectHailMary": 1
+  },
+  "screenshot": "scripts/spike/out/libby-magazines-control-.png"
+}

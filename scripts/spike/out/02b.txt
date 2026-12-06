@@ -1,0 +1,41 @@
+| id  | title                        | found in list | audio-only titles | non-volume entries | duplicate titles | vols | pages before | pages after clean | pages, real volumes |
+|-----|------------------------------|---------------|-------------------|--------------------|------------------|------|--------------|-------------------|---------------------|
+| R01 | Anne of Green Gables         | at #1         | 0                 | 4                  | 1                | 17   | 12/17        | 12/17             | 12/13               |
+| R02 | The Fellowship of the Ring   | at #3         | 0                 | 0                  | 0                | 5    | 4/5          | 4/5               | 4/5                 |
+| R03 | The Lion, the Witch and the  | at #2         | 0                 | 0                  | 0                | 8    | 4/8          | 4/8               | 4/8                 |
+| R04 | Murder on the Orient Express | at #11        | 0                 | 0                  | 0                | 46   | 41/46        | 41/46             | 41/46               |
+| R05 | Dune                         | at #1         | 0                 | 1                  | 0                | 8    | 7/8          | 7/8               | 7/7                 |
+| R06 | Foundation                   | at #4         | 0                 | 0                  | 1                | 8    | 8/8          | 8/8               | 8/8                 |
+| R07 | Killing Floor                | at #1         | 1                 | 0                  | 0                | 42   | 36/42        | 36/42             | 36/42               |
+| R08 | A Game of Thrones            | at #2         | 1                 | 3                  | 0                | 10   | 6/10         | 6/10              | 6/7                 |
+| R09 | Harry Potter and the Prisone | at #3         | 7                 | 0                  | 0                | 7    | 0/7          | 7/7               | 7/7                 |
+| R10 | The Shadow of the Wind       | at #1         | 0                 | 0                  | 0                | 5    | 1/5          | 1/5               | 1/5                 |
+| R11 | The Lightning Thief          | at #1         | 1                 | 0                  | 0                | 14   | 4/14         | 5/14              | 5/14                |
+| R12 | The Girl with the Dragon Tat | at #1         | 0                 | 0                  | 0                | 9    | 1/9          | 1/9               | 1/9                 |
+| R13 | The Name of the Wind         | at #1         | 0                 | 0                  | 0                | 4    | 2/4          | 2/4               | 2/4                 |
+| R14 | The Three-Body Problem       | at #1         | 0                 | 0                  | 0                | 4    | 1/4          | 1/4               | 1/4                 |
+| R15 | The Hunger Games             | at #2         | 4                 | 0                  | 0                | 5    | 1/5          | 5/5               | 5/5                 |
+| R16 | The Way of Kings             | at #1         | 0                 | 0                  | 0                | 7    | 7/7          | 7/7               | 7/7                 |
+| R17 | My Brilliant Friend          | at #1         | 1                 | 0                  | 0                | 4    | 0/4          | 1/4               | 1/4                 |
+| R18 | The Cuckoo's Calling         | at #1         | 0                 | 0                  | 0                | 8    | 5/8          | 5/8               | 5/8                 |
+| R19 | A Court of Thorns and Roses  | at #1         | 0                 | 0                  | 0                | 7    | 7/7          | 7/7               | 7/7                 |
+| R20 | Before the Coffee Gets Cold  | at #1         | 0                 | 2                  | 0                | 7    | 0/7          | 0/7               | 0/5                 |
+| R21 | All Systems Red              | at #1         | 0                 | 0                  | 0                | 9    | 8/9          | 8/9               | 8/9                 |
+| R22 | The Thursday Murder Club     | at #1         | 0                 | 0                  | 0                | 6    | 5/6          | 5/6               | 5/6                 |
+| R23 | Fourth Wing                  | at #1         | 1                 | 1                  | 0                | 4    | 3/4          | 3/4               | 3/3                 |
+| R24 | Onyx Storm                   | at #3         | 1                 | 1                  | 0                | 4    | 3/4          | 3/4               | 3/3                 |
+| R25 | Sunrise on the Reaping       | at #5         | 4                 | 0                  | 0                | 5    | 1/5          | 5/5               | 5/5                 |
+
+Summary:
+{
+  "sampleTitleFoundInVolumeList": "100% (25/25)",
+  "seriesWithAudioOnlyTitles": "36% (9/25)",
+  "volumesWithAudioOnlyTitles": "8% (21/253)",
+  "seriesWithNonVolumeEntries": "24% (6/25)",
+  "seriesWithDuplicateTitles": "8% (2/25)",
+  "volumesWithPages_before": "66% (167/253)",
+  "volumesWithPages_afterClean": "73% (184/253)",
+  "realVolumesWithPages_afterClean": "76% (184/241)",
+  "retriedOnOpenLibrary": 18,
+  "recoveredByCleaning": 17
+}
