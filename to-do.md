@@ -4,6 +4,33 @@ Last reviewed: 2026-08-18.
 
 ---
 
+## 0. StoryLib: waiting on Em (added 2026-12-06)
+
+From `PLAN-ebooks-addition.md` (Part F and Part G, pass 6). Releases R0–R3 can
+start without any of these; R4 can't finish without the first three.
+
+- [ ] **Google Books API key** → Vercel env `GOOGLE_BOOKS_API_KEY` (F-09). The
+      Open Library cover result missed its target, so the rerun with this key
+      decides StoryLib's search source.
+- [ ] **Contact email for Open Library** (F-11). A role address, not a personal
+      one; it goes in StoryLib's `User-Agent` and unlocks faster lookups.
+- [ ] **Kindle paste test** (F-12). Copy one page of Amazon's *Manage Your Content
+      and Devices* book list into StoryLib's Paste a list on a preview, and note
+      the URL, steps and how many of 20 titles came through.
+- [ ] **Export today's auth emails** from Supabase → Auth → Email templates into
+      `supabase/templates/audiolib/` (F-06 step 0). Needed for R0.
+- [ ] **Confirm or reverse two calls** made for you:
+      - RA-1: unknown pages on audiolib.io stay "not found" after StoryLib launches.
+      - RA-2: StoryLib's Admin keeps the shared settings (sign-ups, affiliate tag,
+        model) with copy saying they apply to both apps. The alternative is to
+        hide them on StoryLib.
+- [ ] **Optional:** an independent review of the plan as revised in PR #44.
+
+Later owner tasks (domain, Supabase and Google sign-in settings, Amazon
+Associates, branch protection) are in the plan's Part F, tied to R0, R6 and R8.
+
+***
+
 ## 1. Known gaps and open questions
 
 ### Series headers never show availability
