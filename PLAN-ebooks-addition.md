@@ -1,500 +1,666 @@
-# Adding ebooks: AudioLib + StoryLib
+# Adding ebooks: StoryLib at parity with AudioLib
 
-**Part A — Design record** (why) · **Part B — Phase 1 spec** (executable) ·
-**Part C — Phases 2–5 plan** (not yet specced) · **Appendix — What changed**
+**Status:** final plan, reviewed 2026-12-06 (see Part G, audit log).
+**Audience:** an AI coding agent carrying it out release by release, and Em, who
+owns the tasks that need dashboard access (Part F).
 
-> Revised 2026-12-06 to the **lighter version**: one app that knows about kinds,
-> with no `src/core` / `src/packs` extraction. The 2026-11-25 plan (full core
-> extraction), and the review it was revised against, are in git history at
-> `f26b291` (`PLAN-core-extraction.md`, `REVIEW-core-extraction.md`) if a third
-> kind ever makes that approach worth doing.
+**How to read it**
+- **Part A** — the goal, in Em's words, and the rules that never bend
+- **Part B** — decisions (each one final, with its reason)
+- **Part C** — the parity matrix: every screen, display, function, option and
+  mechanism, and what it does in AudioLib vs StoryLib
+- **Part D** — architecture
+- **Part E** — releases R0–R9: requirements, acceptance criteria, verification,
+  rollback
+- **Part F** — owner tasks (Em)
+- **Part G** — how "done" is measured, and the audit log
 
----
-
-# At a glance
-
-**The idea:** one app, two brands. Same code, same database, so both always get
-every update. The app is told which **kind** of library it is showing (audiobook
-or ebook) and looks up words, fields and links for that kind. Code that differs
-between kinds branches on `kind` where it is used.
-
-**Phase 1 — Make AudioLib kind-aware** *(users see nothing change)*
-- First, a safety net: page-text comparison and a snapshot of what MCP can write
-- Collect every audiobook word into one strings file
-- Make one list of book fields per kind, used everywhere
-- Let the server ask "which kind?" when it searches metadata or Libby
-- Pull the brand (name, title, `recommended_by`) out of the code
-- Ship each of these separately
-
-**Phase 2 — Put StoryLib.io online** *(unchanged)*
-- Point the new domain at the same app
-- Give it its own landing page, robots and sitemap
-- Add the domain to Supabase and Google sign-in
-
-**Phase 3 — Let the database hold more than audiobooks** *(unchanged)*
-- Add a "kind" column to libraries (not to books), and `page_count`
-- Keep the `books` table name
-
-**Phase 4 — Launch StoryLib for real**
-- Write the ebook strings file and field list
-- Add inline branches where the ebook screens really differ
-- Run every test against both apps
-
-**Phase 5 — Connect the two apps** *(unchanged)*
-
-**Along the way**
-- Nothing changes for AudioLib users until Phase 4
-- Every phase can be deployed on its own; you can stop after any of them
-- Phase 1 is now roughly a third of its former size
+The earlier full-core-extraction plan and its review are in git history at
+`f26b291`. This plan replaces them and the "lighter" revision.
 
 ---
 
-# Part A — Design record
+# Part A — Goal and invariants
 
-## Context
+## A.1 What Em asked for
 
-AudioLib.io is a Vite + React SPA (~11k lines) with Vercel functions in `api/`, one
-Supabase project, and an MCP server — all in one repo, all written in audiobook
-vocabulary. The goal is to launch **StoryLib.io**, an ebook version, without
-splitting the codebase, so every improvement reaches both automatically.
-AudioLib must stay **identical for its users** throughout.
+> "Our ebook functionality will match that of audiobooks … There must be no change
+> or degradation to the audiobook application. I expect the two formats to be
+> nearly identical in appearance and functionality, except that the ebook
+> interface will use blue instead of orange. … phases and releases that can move
+> forward and go into production while the audiobook system remains live and 100%
+> functional."
 
-The middle layer is mostly generic: `db.js` is plain CRUD, RLS is structural,
-`stats.js` is shared by app and MCP, and `profiles` is already a multi-library
-table. Ebooks are the closest sibling to audiobooks: Libby lends both, Goodreads
-and StoryGraph export both, Open Library covers both.
+Restated as five expectations the plan is audited against (Part G):
 
-## The design
-
-**One repo. One codebase. One database. One deployment. One host serving every
-domain — the web address decides the experience.**
-
-- **The address picks the brand** — landing page, name, chrome, previews.
-- **The library's `kind` picks the contents** — words, fields, links.
-- **The domain is the product.** Each has its own landing page, title, `og:` tags,
-  favicon, robots and sitemap. Chrome never changes while you're in a domain.
-- **Each app shows its own libraries by default.** Cross-app libraries are an
-  opt-in integration, badged (Phase 5).
-- **The user never switches domains**, so there is no SSO to build. Supabase's and
-  Google's allow-lists still need storylib.io (Phase 2, AUTH-01).
-
-### Why lighter
-
-The earlier plan moved every shared file into `src/core`, kept every medium word
-out of it with a custom ESLint rule, defined a validated pack contract, and broke
-`App.jsx` into hooks first. That buys a clean seam for many kinds, or for shipping
-the core as a library. With **two kinds**, neither is needed: a strings file per
-kind, a field list per kind and a handful of `kind ===` branches do the job, and
-the dual-brand e2e run (Phase 4) catches words that leak across.
-
-**When to revisit:** a third kind (podcasts, comics, films) is planned, or the
-`kind ===` branches pass roughly 25 sites. The strings files and field lists built
-here are exactly what a later extraction would turn into packs, so none of this
-work is thrown away.
-
-### Decisions
-
-| Axis | Choice |
+| ID | Expectation |
 |---|---|
-| Code layout | Files stay where they are. New: `src/kinds/` (per-kind config) and `src/brand/` (per-domain config). No `src/core`, no packs |
-| Deploy | One Vercel project, two domains, host-based rewrites (fallback: two projects, Phase 2) |
-| Auth | Existing Google OAuth. Config change only (AUTH-01) |
-| Data model | Today's `books` table, kept under that name. `kind` lives on `profiles` only |
-| Field storage | Real columns for every field. No `attrs jsonb` |
-| Kind config | One data-only, Node-safe file per kind (`src/kinds/audiobook.js`): strings, fields, effort, Libby/metadata settings, AI prompt wording. Importable by `api/` |
-| Strings | Flat object of whole sentences per kind + `t(key, vars)`. The audiobook file is the reference key set |
-| Differences in screens | Inline `kind === "ebook"` branches where the UI differs; icons chosen in the component |
-| Libby / holds | Shared by both kinds. "Libby", "OverDrive", "Goodreads", "StoryGraph" stay literal; "listen", "audiobook", "narrator" and "Audible" come from the kind's strings |
-| MCP server | Stays as it is. Its tool names are a public contract and do not change. Wording becomes kind-aware in Phase 4 |
-| Leak protection | No lint rule. Page-text diff in Phase 1; e2e over both brands from Phase 4 |
-| `App.jsx` | Not broken up as part of this plan. Edited in place where strings and fields change |
+| **E1** | Every audiobook feature has a working ebook counterpart, except details that only make sense for one format |
+| **E2** | AudioLib does not change and does not degrade, in any release |
+| **E3** | StoryLib looks and behaves nearly identically to AudioLib |
+| **E4** | StoryLib uses blue where AudioLib uses orange (amber) |
+| **E5** | Work ships in releases that each go to production while AudioLib stays live and fully working |
 
-> Supersedes the 2026-11-25 decisions on `src/core` / `src/packs` / `src/mcp`
-> directories, the pack contract and its zod validation, the medium-copy ESLint
-> rule, the `App.jsx` hook extraction, pixel-identical screenshots, and the
-> component-test stack. See the appendix.
+## A.2 Invariants (hold in every release)
 
-## Why drift can't happen
+**INV-1 — AudioLib is unchanged.** "Unchanged" means, for every page reachable on
+audiolib.io (signed out, signed in, `/share/*`), and for `audiolib.io/api/*`:
+- (a) the visible text of every page is identical to the R0 baseline;
+- (b) screenshots are identical to the R0 baseline within the per-shot tolerance
+  set in R0 (default 0 pixels);
+- (c) every existing automated test passes without edits beyond import paths,
+  added arguments that pass the audiobook config, and e2e copy assertions that
+  read their expected text from the audiobook strings file (the expected values
+  themselves do not change);
+- (d) the outbound URLs `/api/metadata` builds for an audiobook request are
+  byte-identical;
+- (e) the MCP server at `audiolib.io/api/mcp` returns byte-identical
+  `initialize`, `tools/list` and `prompts/list` responses and byte-identical
+  server instructions;
+- (f) the set of columns any audiobook write path can write is identical
+  (TEST-09);
+- (g) existing database rows keep every value they had. Schema changes are
+  additive only.
 
-One bundle, one deploy, one database — two versions cannot be live. The residual
-risk is **kind skew**: a feature is built for audiobooks and quietly shows
-audiobook words or fields to ebook users. Guarded by the strings key-set test
-(TEST-03), the field-list test (TEST-04), and from Phase 4 the e2e suite running
-against both brands in CI.
+The only permitted exceptions are listed in **A.3** and nowhere else.
+
+**INV-2 — Every release is deployable on its own** with the full suite green, and
+can be rolled back by reverting its PR. Migrations are additive and are never
+reverted; their code can be.
+
+**INV-3 — StoryLib is invisible in production until R8.** Before R8 no
+production custom domain serves it; it is reachable only with `?app=storylib` on
+localhost and on `*.vercel.app` deployment URLs, which are linked from nowhere.
+Those deployments use the production database, so manual testing there uses a
+dedicated test account, never a real user's, and its ebook libraries are deleted
+after each release.
+
+**INV-4 — One codebase, one database, one Vercel project.** No second repo,
+project or database, including as a fallback (see memory: one host, many
+domains).
+
+**INV-5 — The MCP server's authorization boundary does not widen.**
+`api/_lib/mcp-scope.js` keeps its table allowlist and `profile_id` pinning; a
+token still reaches exactly one library.
+
+## A.3 Permitted AudioLib-side differences (the complete list)
+
+None of these is user-visible on AudioLib.
+
+1. New columns and constraints (R5). Existing rows are untouched.
+2. The HTML entry file is renamed and served through a host rewrite (R8). The
+   HTML served on audiolib.io stays byte-identical apart from asset hashes (the
+   brand meta tag goes only in StoryLib's entry).
+3. `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`,
+   `apple-touch-icon.png` and `icon-512.png` move to `public/hosts/audiolib/`
+   and are served through rewrites (R8), because Vercel serves real files before
+   rewrites. The bytes served at those audiolib.io URLs stay identical.
+4. Write requests carry the new data: `createProfile` sends `kind`; the
+   metadata client may send `kind=audiobook` (R4/R5). No visible effect.
+5. Admin's user list is account-level, and accounts are shared, so it includes
+   accounts first created on StoryLib. Admin's book and library counts and
+   feedback list are filtered to the brand's kind, so every existing figure is
+   unchanged. Admin is visible only to admins.
 
 ---
 
-# Part B — Phase 1 spec: AudioLib becomes kind-aware
+# Part B — Decisions
 
-**Objective.** audiolib.io reads its words, fields and provider settings from
-`src/kinds/audiobook.js` and its chrome from `src/brand/audiolib.js`, with no
-user-visible change and no database change.
+Each decision is final for this plan. "Verify in R4 spike" means the agent must
+confirm a fact against the live service and record the result; each has a
+fallback written in already, so no decision is left open.
 
-Five steps (1.0–1.4), each independently deployable. Keyword usage per RFC 2119.
+| ID | Decision | Reason |
+|---|---|---|
+| **D-01** | StoryLib lives at **storylib.io**, served by the same Vercel project. The web address picks the brand. | Chosen architecture (one host, many domains) |
+| **D-02** | Each library (`profiles` row) has a **kind**: `audiobook` or `ebook`. audiolib.io shows only audiobook libraries; storylib.io only ebook libraries. One account works on both. | Kind belongs to the library; the domain is the product |
+| **D-03** | The blue palette is Tailwind's blue scale mapped onto the existing `accent-*` tokens (50 `#eff6ff`, 100 `#dbeafe`, 200 `#bfdbfe`, 300 `#93c5fd`, 400 `#60a5fa`, 500 `#3b82f6`, 600 `#2563eb`, 700 `#1d4ed8`). Text on `accent-500` stays `zinc-900` (contrast 4.8:1, passes WCAG AA) | Same token structure → same look; only the hue moves |
+| **D-04** | AudioLib's secondary "info" hue (Tailwind **sky**: Reading chip, Libby wait chip, "LIBBY ↗" button, landing Libby tile) becomes a token, every shade in use. AudioLib keeps sky; StoryLib uses the same shade numbers from Tailwind's **cyan** scale. Measured CIEDE2000 distance (100 / 700 shades): sky vs blue is 4 / 14, too close; teal vs emerald is 4 / 9, too close; **cyan** is ≥ 9.9 / ≥ 20 against blue, emerald, violet, zinc and red, the best of the cool hues. | Sky next to a blue accent makes the REC and NOW chips nearly the same colour, which would degrade StoryLib |
+| **D-05** | The audiobook store link (**Audible**) has a counterpart: **Kindle**, an Amazon search limited to Kindle Store (`https://www.amazon.com/s?k=<q>&i=digital-text`), with the same affiliate tag. | Same affiliate account; Kindle is the ebook store |
+| **D-06** | The Audible upsell modal has a counterpart: a **Kindle** modal that links the book on Kindle and mentions the Kindle Unlimited free trial **without claiming the book is in Kindle Unlimited**. Subscriber opt-out: "I'm a Kindle Unlimited subscriber" (`prefs.kindle_unlimited_subscriber`), throttled with its own `localStorage` key `kindle_promo_day`. | Audible credits buy any title; KU covers only part of the catalogue, so the Audible wording would be false for ebooks |
+| **D-07** | The Libby "absent" badge reads **"Kindle only"** on StoryLib (AudioLib: "Audible only"). | Same meaning: the library doesn't lend it, buy it |
+| **D-08** | Ebook metadata comes from **Open Library** search (title, author, cover, year, ISBN, `number_of_pages_median`, subjects → genre, `ratings_average`/`ratings_count`). **Series** come from Audible's series graph matched by title and author, then each volume gets its page count and cover from Open Library. Verify in R4 spike (thresholds in R4). Fallback, if the spike fails its thresholds: Google Books API (with an API key, Em task F-09) for search, and Hardcover's API for series. | No keyless ebook source has Audible's series data; series of works are the same across formats |
+| **D-09** | Ebooks have a **page count** (`books.page_count`) where audiobooks have a length in minutes. It drives the card, sort, stats, goals and series panels. Goal type `pages`. | Pages are the ebook measure of length |
+| **D-10** | **Narrator** has no ebook counterpart. On StoryLib it is not shown, searched, edited, exported or tallied, and the "Top narrators" panel is omitted. | Narrator is audiobook-only (permitted by E1) |
+| **D-11** | The Audible import (Audible Library Extractor CSV/JSON) has no ebook counterpart. StoryLib accepts Goodreads, StoryGraph, Libby, any CSV via AI mapping, and paste. An Audible file uploaded on StoryLib is refused with a message pointing to AudioLib. Kindle owners get a "How to bring in Kindle books" guide: copy the title list from Amazon's *Manage Your Content and Devices* page and use **Paste a list** (the AI paste importer handles messy text). Verify the page and steps in the R4 spike. | Amazon offers no Kindle library export; the paste importer already exists for exactly this |
+| **D-12** | MCP: one server code path. `storylib.io/api/mcp` presents StoryLib's identity and instructions; tools keep their **names** but their descriptions, field names and links follow the bound library's kind. A token whose library kind doesn't match the host's brand is refused with an error naming the right URL. | Tool names are a public contract; mismatched identity would confuse clients |
+| **D-13** | Google sign-in keeps the existing consent screen, which names AudioLib. StoryLib's sign-in page says the account is shared with AudioLib. | Changing the consent screen would change what AudioLib users see (INV-1) |
+| **D-14** | Auth emails branch on `{{ .Data.signup_brand }}`, which StoryLib sends as user metadata at email sign-up. AudioLib's emails render exactly as today when the value is absent. Verify in R4 spike; fallback: StoryLib users receive the existing AudioLib-branded emails (documented as DIFF-12). | Keeps AudioLib emails byte-identical |
+| **D-15** | Account-wide settings shared by both apps: Libby library code, theme, view, text size. Per-brand: the subscriber opt-out (D-06), the MCP promo dismissal (`mcp_promo_dismissed_at` for AudioLib, unchanged; `mcp_promo_dismissed_at_ebook` for StoryLib), the default library. | One library card; separate products |
+| **D-16** | Share links use the brand of the library's kind. A share link opened on the other brand's domain redirects (production hosts only) to the right one. "Add to my library" on a shared page offers only the viewer's libraries of the same kind. | A shared ebook shelf must look like StoryLib |
+| **D-17** | `feedback` gains a nullable `brand` column; StoryLib writes `storylib`, AudioLib writes nothing (NULL reads as AudioLib). Each app's Admin lists only its own feedback (AudioLib: `brand is null or brand = 'audiolib'`). | Feedback must say which app it came from without changing AudioLib's Admin |
+| **D-18** | One Google Analytics tag for both; reports split by hostname. | No new property to manage; owner may change later |
+| **D-19** | Cross-app features (seeing your ebook libraries inside AudioLib) are **out of scope**. They are not part of parity. | Scope control |
+| **D-20** | Icons: the brand mark and drawer icon `Headphones` → `BookOpenText`; queue icon `ListMusic` → `ListOrdered`; store link icon `Headphones` → `Tablet`. AudioLib icons unchanged. Verify each exists in the installed `lucide-react`; substitute the nearest equivalent if not and record it. | Audio imagery doesn't fit ebooks |
+| **D-21** | Wording swaps follow one rule: "listen/listening/listened" → "read/reading/read", "audiobook(s)" → "ebook(s)", "Want to Listen" → "Want to Read", "Re-listen" → "Re-read", "Young Listeners" → "Young Readers", "AudioLib(.io)" → "StoryLib(.io)", "Audible" → "Kindle". The full list is in the ebook strings file, and the R6 leak check enforces it. | Predictable, testable copy |
 
-## Global invariants
+### Deliberate differences between the two apps (the complete list)
 
-**INV-01** Phase 1 MUST NOT produce any user-visible change — copy, layout, ordering
-or behaviour.
+Everything not on this list must match (E3). The R6 tests assert each one.
 
-> Given the text baseline captured by VIS-01 from tag `kind-aware-baseline`
-> When `npm run test:copy -- --baseline` runs after any step
-> Then all `coverage.mjs` steps pass and every captured page's visible text is
-> identical
-> Test: `scripts/ui-test/copy-diff.mjs` (VIS-01..03)
+| ID | AudioLib | StoryLib | Why |
+|---|---|---|---|
+| DIFF-01 | Amber accent, sky info hue | Blue accent, cyan info hue | E4, D-04 |
+| DIFF-02 | Narrator field, display, search, stats | None | D-10 |
+| DIFF-03 | Length in hours/minutes | Length in pages | D-09 |
+| DIFF-04 | Hours goal, hours stats | Pages goal, pages stats | D-09 |
+| DIFF-05 | Audible links | Kindle links | D-05 |
+| DIFF-06 | Audible upsell modal | Kindle modal (honest KU wording) | D-06 |
+| DIFF-07 | "Audible only" Libby badge | "Kindle only" | D-07 |
+| DIFF-08 | Audible import + guide | Kindle-via-paste guide; Audible files refused | D-11 |
+| DIFF-09 | Audiobook catalogue (Audible) | Ebook catalogue (Open Library + series) | D-08 |
+| DIFF-10 | Audio icons | Book icons | D-20 |
+| DIFF-11 | Listening vocabulary | Reading vocabulary | D-21 |
+| DIFF-12 | — | Google consent screen names AudioLib; auth emails may (fallback of D-14) | D-13, D-14 |
+| DIFF-13 | Libby search and availability for audiobook formats | For ebook formats | D-08 |
 
-**INV-02** `src/kinds/*.js` and `src/brand/*.js` MUST stay data-only and Node-safe:
-no import of `react`, `react-dom`, `lucide-react` or any `.jsx` file. `api/`
-imports them. Checked by TEST-01.
+---
 
-**INV-03** Phase 1 MUST NOT alter the database schema. `profiles.kind` and
-`books.page_count` arrive in Phase 3.
+# Part C — Parity matrix
 
-**INV-04** Each step MUST leave the app deployable with the full suite green:
-`npm test`, `npm run test:e2e`, `npm run test:mobile`, `npm run test:copy`.
+Every surface in the app, from a full read of `src/`, `api/` and `public/` on
+2026-12-06. **Every row is a requirement.** "Same" means StoryLib behaves
+identically, with ebook wording (D-21) and blue styling (D-03). The **Check**
+column names the automated check that proves the StoryLib side (R6 unless noted);
+AudioLib's side is proven by INV-1.
 
-**INV-05** Every list of item fields in `src/` MUST derive from the kind's field
-list (FIELD-01). The MCP tool schemas are exempt until Phase 4 but MUST pass the
-parity test TEST-04b in the meantime.
+### C.1 Shell and navigation (`src/main.jsx`, `src/App.jsx`)
 
-## Step 1.0 — Safety net
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-01 | Routing: `/`, `/signin`, `/login`, `/share/:id` | as today | same | e2e `landing-page`, `sign-in`, `share-*` (both brands) |
+| P-02 | Loading / load-failed screens | "Couldn't load your libraries… Your books are safe" | same text | unit render test |
+| P-03 | Create-first-library screen | shown when the account has no libraries | shown when the account has no **ebook** libraries; creates `kind='ebook'` | e2e `create-library` (storylib) |
+| P-04 | Top bar brand mark | `Headphones`, amber | `BookOpenText`, blue | e2e screenshot + leak check |
+| P-05 | Library switcher, "+ new" | lists all libraries | lists ebook libraries; new ones are ebook | e2e `library-switcher-kind` |
+| P-06 | Toolbar: theme, share, size, contact, settings, "+ Add" | as today | same | e2e |
+| P-07 | Header stats: finished, listening, wanted, loved | "listening" | "reading" | copy check |
+| P-08 | Tabs: Library, Recommend, Libby Holds, Stats, Admin | as today | same | e2e |
+| P-09 | `document.title` | "<name> · AudioLib.io" | "<name> · StoryLib.io" | unit test |
+| P-10 | Affiliate footer | "As an Amazon Associate, AudioLib.io earns…" | "…StoryLib.io earns…" | copy check |
+| P-11 | Banners (recommendation progress, errors, admin AI-credit alert) | as today | same | e2e |
+| P-12 | Toasts | as today | same with ebook wording | e2e |
 
-No application code changes. Ships alone.
+### C.2 Library view (`App.jsx`, `BookCard.jsx`, `shared.jsx`)
 
-**VIS-01** `coverage.mjs` and `mobile-audit.mjs` MUST gain a capture mode
-(`UI_TEST_CAPTURE=<dir>`): after each step passes, write `<dir>/<step>.txt` from
-`document.body.innerText`, whitespace-normalised. No screenshots — pixel identity
-is not a goal of the lighter plan, since no layout code is restructured.
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-13 | Filter pills (All…Crowd 4.5+) | as today | same | e2e `filter-pills` |
+| P-14 | Search box | placeholder "Search title, author, narrator…"; matches title, author, narrator, tags | "Search title, author, tags…"; matches title, author, tags | e2e `search-box` |
+| P-15 | Genre and rating selects, search clear (×), "Clear filters" | as today | same | e2e |
+| P-16 | Sort options | incl. "Length" by minutes | "Length" by pages | e2e `sort-and-rating-filter` |
+| P-17 | Sort section headings | "Length: under 5h / 5–10h / 10–15h / 15–20h / 20h+ / unknown / series" | "Length: under 200 pages / 200–350 / 350–500 / 500–750 / 750+ pages / unknown / series" | unit `sortGroupLabel` |
+| P-18 | View toggle: covers / cards / list | as today | same | e2e `view-toggles` |
+| P-19 | Entry count line, infinite scroll | as today | same | e2e |
+| P-20 | Empty states, per filter (7 strings) | listening wording; Crowd empty state mentions "the metadata refresh script" | reading wording; Crowd empty state points to Settings → Refresh metadata (the operator scripts stay audiobook-only, see Part E "Not in scope") | unit render test |
+| P-21 | Card view: cover, loved heart, title, series link, author, narrator line (Mic), status chip, stars, length, Libby chip, subgenre, lukewarm note | as today | no narrator line; length "320 pages"; heart and chips blue | e2e screenshot; unit card test |
+| P-22 | Cover tile view | as today | same | e2e |
+| P-23 | List row view: narrator column (md+), length column | as today | no narrator column or line; length column in pages ("320 p") | unit list-row test |
+| P-24 | Status chips READ/NOW/WANT/REC/DNF | colours: emerald, sky, violet, accent, zinc | emerald, **cyan**, violet, **blue**, zinc | computed-colour check |
+| P-25 | Libby chip: hold / available / wait / absent | "Libby on hold", "Libby", "Libby · ~Nd wait", "Audible only" | …, "Kindle only" | unit `libbyBadge` |
+| P-26 | Card action menu: Borrowed it, Edit, Add/Remove Up Next, Audible, Libby (+wait on phones), Put on/Edit hold, Goodreads, Delete (confirm) | as today | "Audible" → "Kindle" (Kindle URL, `Tablet` icon) | e2e `card-menu-*` |
+| P-27 | Read-only menu (shared page): Add to my library, Audible, Libby, Goodreads | as today | Kindle in place of Audible | e2e share steps |
+| P-28 | Up Next / Now Reading drawer (desktop) and accordion (phone): titles "Listening" / "Now Reading" / "Up Next", row length, reorder, start ("Start listening" tooltip and "Start listening to <title>" label), remove | `Headphones`, `ListMusic`, length in h/m | title "Reading" when both lists show; "Start reading"; `BookOpenText`, `ListOrdered`; length in pages | e2e `up-next-*` (both viewports) |
+| P-29 | Crowd-pick nudge when the queue is empty | "Your queue is empty — the crowd says start with…" | same | e2e |
+| P-30 | Starter explainer card (3 views) | "…recommended for you by AudioLib…" | "…by StoryLib…" | unit render test |
+| P-31 | "Use your library with Claude" promo (3 views), thresholds 5 / +20, dismissal | "ask it what to listen to next"; `mcp_promo_dismissed_at` | "read next"; `mcp_promo_dismissed_at_ebook` | unit + e2e |
+| P-32 | Share modal: link, copy, preview | `audiolib.io/share/<id>` | `storylib.io/share/<id>` (`window.location.origin`) | e2e |
+| P-33 | Contact modal → `feedback` | brand column NULL | brand `storylib` | integration test |
 
-**VIS-02** Capture MUST be deterministic for text: install a fixed clock before the
-first navigation (`page.clock.install({ time: "2026-06-15T12:00:00Z" })`) so hold
-countdowns, "today" and year-in-review are stable, and write the seeded account's
-dates relative to it. Two captures of the untouched baseline MUST compare
-identical before the harness counts as the INV-01 gate.
+### C.3 Add / edit (`BookForm.jsx`, `SeriesModal.jsx`)
 
-**VIS-03** `scripts/ui-test/copy-diff.mjs` (`npm run test:copy`) compares a capture
-with a baseline and prints an exact diff. `--baseline` checks tag
-`kind-aware-baseline` out into a git worktree, captures there, captures `HEAD`,
-and compares. Baselines are never committed. CI runs it on PRs into master during
-Phase 1.
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-34 | Dialog titles: Add Book / Edit Book / New Series / Edit Series | as today | same | e2e |
+| P-35 | Catalogue search-as-you-type | label "Search Audible"; results show narrator · year · series | label "Search ebooks"; results show year · pages · series | e2e `add-book-search` (stubbed ebook metadata) |
+| P-36 | Picking a result prefills fields | narrator, duration, cover, year, ASIN, ISBN, description, series position, genre, public rating | page count, cover, year, ISBN, description, series position, genre, public rating | unit `resultToBook(ebook)` |
+| P-37 | "Part of <series> — Add entire series" banner and bulk series panel | volumes show narrator · hours; "all marked Want to Listen" | volumes show pages; "Want to Read" | e2e `add-entire-series` (stub) |
+| P-38 | Manual "Create a new series" | as today | same | e2e |
+| P-39 | Fields: title, author, genre (grouped select), subgenre, status, **narrator**, rating, DNF reason + % reached, loved, add-to-existing-series | narrator input beside status | no narrator input; status takes the full row | unit form test |
+| P-40 | Status select labels | Read, Reading, **Want to Listen**, Recommended, DNF | …, **Want to Read**, … | unit |
+| P-41 | Genre groups | …, "Young Listeners" | …, "Young Readers" | unit |
+| P-42 | More details: started, finished, **Length (h + m)**, year, recommended by, tags, notes, cover URL | h/m inputs | **Pages** single number input | unit form test |
+| P-43 | Save / Add / Done / Create Series; "add another" reset | as today | same | e2e |
+| P-44 | Series modal: header, rating, loved, genre, count, edit/delete series | as today | same | e2e |
+| P-45 | Crowd-ratings sparkline across volumes | stroke `#f59e0b` | stroke = `accent-500` (blue) | computed-colour check |
+| P-46 | Series volume rows: menu, Libby chip, edit sub-book | as today | same; Kindle link | e2e |
+| P-47 | "Fetch missing volumes" | "Series not found on Audible" | ebook series source (D-08); "Series not found" | e2e (stub) |
 
-**TEST-09** `test/mcp-scope-columns.test.js` MUST snapshot the exact set of columns
-`cleanBookFields` lets through for an insert and for an update, as called by
-`mcp-scope.js`, into `test/fixtures/mcp-writable-columns.json`. It fails if the set
-changes without the fixture being edited, and fails unconditionally if `id`,
-`profile_id`, `account_id`, `created_at` or `updated_at` is ever writable. It also
-asserts `TABLES` in `mcp-scope.js` equals
+### C.4 Holds (`Holds.jsx`, `HoldModal.jsx`, `libbyStatus.js`)
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-48 | Holds tab: grouping, countdown, "may be ready", Borrowed, Open in Libby, Edit hold, empty state | Borrowed tooltip "…start listening…" | "…start reading…" | e2e `holds-*` |
+| P-49 | Hold modal: three framings, live wait, prefill, save/clear, "Open it in Libby" | "…as **Want to Listen**." | "…as **Want to Read**." | e2e `hold-*` |
+| P-50 | Libby links (deep link with library code; OverDrive fallback) | `/scope-auto/audiobooks/` | ebook segment (verify in R4 spike) | unit `libbySearchUrl` |
+| P-51 | Background availability refresh (24 h, 40/visit, 3 at a time) | audiobook formats | ebook formats (verify in R4) | unit metadata-core URL test |
+| P-52 | Borrowed action | as today | same | e2e `borrowed-*` |
+
+### C.5 Recommend (`Recommend.jsx`, `ai.js`, auto-recommender in `App.jsx`)
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-53 | Prompt box, Find, headline, note, errors with "Try again" | as today | same | e2e (stubbed AI) |
+| P-54 | Recommendation engine system prompt | "audiobook recommendation engine… listen exclusively on Audible… real, well-known audiobooks" | "ebook recommendation engine… read ebooks on Kindle and Libby… real, well-known books available as ebooks" | unit prompt snapshot (both) |
+| P-55 | Audience guardrails (adult / teens / children) | audiobook wording | ebook wording | unit |
+| P-56 | Public rating + "polarizing" per pick | Audible ratings | Open Library ratings; polarizing when the 1–2★ share ≥ 12% of ≥ 200 ratings (if the distribution is available, else never) | unit |
+| P-57 | Pick badges: Libby status / "LIBBY ↗" setup / AUDIBLE ↗ | as today | KINDLE ↗ | e2e |
+| P-58 | Libby setup dialog | as today | same | e2e |
+| P-59 | Add button | "Want to Listen" | "Want to Read" | e2e |
+| P-60 | Added rows: enriched, `recommended_by` | "AudioLib" | "StoryLib" | unit `recommendationFields` |
+| P-61 | More recommendations | as today | same | e2e |
+| P-62 | Loved authors panel | as today | same | e2e |
+| P-63 | Auto-recommender (keeps 2 recommended per library; cold-start query) | audiobook queries; "AudioLib" | ebook queries; "StoryLib"; ebook enrichment | unit query snapshot |
+
+### C.6 Stats (`Stats.jsx`, `stats.js`)
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-64 | Title | "Your year in audiobooks" / shared "My year in audiobooks" | "Your year in ebooks" / "My year in ebooks" | copy check |
+| P-65 | Year selector | as today | same | e2e |
+| P-66 | Goals: books ring/setter; **hours** ring/setter ("listening goal", "e.g. 200") | as today | **pages** ring/setter ("pages goal", "e.g. 10000") | e2e `goal-set` |
+| P-67 | Headline cards | Finished in Y; **"Nh" Listened in Y**; Finished all-time "Nh total"; Average | Finished in Y; **"N" Pages read in Y**; "N pages total"; Average | unit `computeStats(ebook)` |
+| P-68 | Top lists | authors, **narrators**, genres (3 columns) | authors, genres (2 columns) | unit render |
+| P-69 | Rating distribution | as today | same | e2e |
+| P-70 | Superlatives | "Longest listen", "Re-listens", DNF, crowd, hottest take, "Add durations to books…" | "Longest read" (pages), "Re-reads", …, "Add page counts to books…" | unit |
+| P-71 | Crowd prompt | "…pull public Audible ratings…" | "…pull public ratings…" | copy check |
+| P-72 | Hidden gems, contrarian takes | as today | same | unit |
+
+### C.7 Settings, onboarding, import/export
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-73 | Library select, rename, profile type | lists all (audiobook) libraries | lists ebook libraries | e2e |
+| P-74 | Libby code ("applies to your whole account") | as today | same value, shared | e2e |
+| P-75 | Subscriber toggle | "I'm an Audible subscriber" | "I'm a Kindle Unlimited subscriber" (D-06) | e2e |
+| P-76 | Import (file), Paste a list, Export CSV, Export JSON | as today | same; CSV columns per kind (no narrator/duration; `page_count`) | unit `booksToCSV(ebook)` |
+| P-77 | Import help text | "Accepts Audible Library Extractor (CSV or JSON), Goodreads, StoryGraph, or Libby…" | "Accepts Goodreads, StoryGraph, or Libby…" | copy check |
+| P-78 | Enrich checkbox | "…covers, narrators & durations…" | "…covers, page counts & series…" | copy check |
+| P-79 | Import guides | Audible, Goodreads, Libby, StoryGraph | Kindle (copy from Amazon → Paste a list), Goodreads, Libby, StoryGraph; accurate Libby note (R4 spike) | e2e |
+| P-80 | Format detection and parsers | as today | Goodreads also reads "Number of Pages" → `page_count`; Libby JSON keeps **ebook** entries; an Audible file is refused (D-11) | unit csv tests (ebook) |
+| P-81 | AI column mapping (field list) and row repair | includes narrator, duration_minutes | includes page_count, not narrator/duration | unit prompt snapshot |
+| P-82 | Import confirm / update confirm / triage ("haven't listened to yet") | as today | "…haven't read yet" | e2e (fixture CSV) |
+| P-83 | Smart-merge fill fields | narrator, duration_minutes, … | page_count, … | unit `mergeBook(ebook)` |
+| P-84 | Refresh metadata | "Searches Audible… narrators, durations…"; fills narrator, duration, year, cover, ASIN, rating | "Searches the ebook catalogue… page counts…"; fills page_count, year, cover, ISBN, rating | unit + e2e (stub) |
+| P-85 | Connect an AI assistant (tokens) | URL `audiolib.io/api/mcp`, CLI name `audiolib`, "listen" | `storylib.io/api/mcp`, `storylib`, "read" | unit render |
+| P-86 | Delete library (blocked for the last one) | counts audiobook libraries | counts ebook libraries | e2e |
+| P-87 | Account: email, sign out, OK | as today | same | e2e |
+| P-88 | Onboarding wizard (3 steps) | placeholder "e.g. Sam's Audiobooks"; "from Audible, Goodreads, StoryGraph, or Libby" | "e.g. Sam's Ebooks"; "from Goodreads, StoryGraph, or Libby" | e2e `onboarding-wizard-walk` |
+| P-89 | Paste import default status | "Want to Listen" | "Want to Read" | unit |
+
+### C.8 Public pages
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-90 | Landing page (nav, hero, mockup, integrations, borrow-or-buy, bring-your-own-AI, features, how it works, CTA, footer) | as today | same sections, ebook copy, Kindle, Open Library cover art in the mockup, blue | e2e `landing-page` + leak check |
+| P-91 | Login: email/password, sign-up (or "sign-ups disabled"), reset, Google | audiobook tagline; sign-up sends no redirect, so confirmation links go to the Site URL (audiolib.io) | "An ebook bookshelf and recommendation librarian"; shared-account note (D-13); sign-up sends `emailRedirectTo` = storylib origin and `signup_brand` (R8-04) | e2e `signup-form-renders`; R8 manual sign-up |
+| P-92 | Password recovery dialog | as today | same | e2e |
+| P-93 | Shared library page: header brand, Library/Stats tabs, filters, views, book detail ("Narrated by", length, Audible), add to my library (library picker), affiliate footer | as today | StoryLib chrome; no narrator; pages; Kindle; picker lists ebook libraries only; cross-domain redirect (D-16) | e2e `share-*` |
+| P-94 | `index.html` meta: title, description, canonical, og:*, JSON-LD, favicon, icons | as today | StoryLib equivalents | R8 curl checks |
+| P-95 | `robots.txt`, `sitemap.xml` | as today | StoryLib's own | R8 curl checks |
+
+### C.9 Admin (`Admin.jsx`, `api/_lib/admin-core.js`)
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-96 | Users, delete user, settings (model, affiliate tag, sign-ups), feedback list | as today; counts and feedback filtered to audiobook/AudioLib, which equals today's figures (A.3-5) | same; counts and feedback filtered to ebook/StoryLib; affiliate note names Kindle links | e2e `admin-tab` (local admin flag set in setup) |
+
+### C.10 Server and MCP
+
+| ID | Surface | AudioLib | StoryLib | Check |
+|---|---|---|---|---|
+| P-97 | `/api/metadata` search / series / libby | audiobook sources | `kind=ebook` → ebook sources and formats | unit metadata-core |
+| P-98 | `/v1/messages` AI proxy, Gemini fallback | as today | same | existing tests |
+| P-99 | MCP identity (`initialize`): name, title, websiteUrl, description, icons | AudioLib | StoryLib (host-based) | unit snapshot |
+| P-100 | MCP server instructions | audiobook | ebook | unit snapshot |
+| P-101 | MCP tools (20) and prompt (1): names | unchanged | unchanged | unit |
+| P-102 | MCP tool descriptions, input schemas, outputs | audiobook (narrator, duration_minutes, hours_listened, listened_minutes, top_narrators, audible_url, `share_url` on audiolib.io) | ebook (page_count, pages_read, kindle_url, share_url on storylib.io; no narrator fields) | unit snapshot (ebook) + byte-identical audiobook snapshot |
+| P-103 | MCP catalogue enrichment on add | Audible; stamps `source:"audible"` | ebook catalogue; no source stamp | unit |
+| P-104 | Token/library kind mismatch | n/a | refused with the right URL (D-12) | unit |
+
+### C.11 Mechanisms with no visible surface
+
+| ID | Mechanism | Ebook behaviour | Check |
+|---|---|---|---|
+| P-105 | Status side effects (`withStatusEffects`) | same | existing tests |
+| P-106 | Re-read logging, `book_reads` | same | existing tests |
+| P-107 | Library snapshots | same | existing tests |
+| P-108 | Rejected recommendations | same | existing tests |
+| P-109 | Series grouping on import (`_series`) | uses ebook series ids | unit |
+| P-110 | Stale-response guard on library switch | same | e2e `rapid-library-switch` (R0) |
+| P-111 | Theme and size before first paint | same; brand class too (no flash of amber) | e2e screenshot of first paint |
+
+---
+
+# Part D — Architecture
+
+```
+src/brand/                 per-domain chrome (data only, Node-safe)
+  index.js                 resolveBrandId(), brandConfig(id)
+  audiolib.js  storylib.js name, domain, titleSuffix, recommenderName,
+                           affiliateDisclosure, defaultKind, mcp identity
+src/kinds/                 per-kind contents (data only, Node-safe)
+  index.js                 kindConfig(kind)  — throws on unknown
+  audiobook.js  ebook.js   strings, fields, effort, links, libby, metadata, prompts
+  audiobook.strings.js  ebook.strings.js   flat objects of whole sentences
+  KindContext.jsx          <KindProvider>, useKind() → { kind, config, t, tRich }
+  BrandContext.jsx         <BrandProvider>, useBrand()
+  icons.jsx                client-only icon map per kind (lucide components)
+src/index.css              accent + info tokens; .brand-storylib overrides them
+```
+
+- **Brand** is resolved once at startup (`main.jsx`): `?app=` override (localhost,
+  127.0.0.1, `*.vercel.app` only, persisted in `sessionStorage`) → `<meta
+  name="app-brand">` in the served HTML entry → `VITE_DEFAULT_BRAND` →
+  `"audiolib"`. `main.jsx` adds `brand-<id>` to `<html>` before first paint.
+- **Kind** comes from the active library (`profile.kind`). The app lists only
+  libraries whose kind equals `brand.defaultKind`, so in practice kind and brand
+  agree; the shared page uses the shared library's kind.
+- **Theme**: `index.css` defines `--color-accent-*` (amber, unchanged) and new
+  `--color-info-*` (sky values, unchanged) in `@theme` (not `@theme inline`, so
+  utilities reference the variables); `.brand-storylib` overrides both sets
+  (blue, cyan). Components use `accent-*` and `info-*` classes only.
+- **Strings**: `t(key, vars)` returns whole sentences; `tRich` handles inline
+  `<strong>`. The audiobook file is the reference key set; the ebook file must have
+  exactly the same keys (TEST-03).
+- **Fields**: each kind config has `fields` (plain data: key, type, label,
+  form control, card slot, csv aliases, export flag, MCP-writable flag). Shared
+  columns live in `src/kinds/sharedFields.js`. Every field list in the code
+  derives from these (FIELD-02).
+- **Server**: `api/_lib/metadata-core.js` takes `kind` and reads
+  `kindConfig(kind).metadata` / `.libby`. The MCP server reads `profiles.kind` for
+  the bound token and `brandConfig` from the request host.
+
+---
+
+# Part E — Releases
+
+Every release: one or more PRs into master, each passing CI (unit, e2e, mobile,
+and from R0 the AudioLib invariance job), each deployed to production on merge.
+After each production deploy, run the **AudioLib smoke check** (E.0) on
+audiolib.io. A failed smoke check means revert the PR and redeploy.
+
+## E.0 Shared procedures
+
+**AudioLib smoke check (manual, 5 minutes, after every production deploy):** sign
+in on audiolib.io; open a library; add, edit and delete a book; open the series
+modal; run a recommendation; open Stats, Holds, Settings; open a `/share/` link
+signed out; call `get_library` through a connected MCP client. Every step must
+behave as before.
+
+**Requirement format.** Each requirement has an ID, a MUST statement, and an
+acceptance criterion as Given / When / Then with the named test that proves it.
+The agent writes the test first, sees it fail (or, for invariance tests, pass
+against the untouched code), then implements.
+
+**Per-release definition of done.** All of the release's acceptance criteria
+pass; INV-1 checks pass; the PR description lists the requirement IDs it closes;
+the parity-matrix rows it touches are ticked in `docs/parity-checklist.md`
+(created in R0).
+
+## R0 — Safety net (no app changes)
+
+**R0-01 AudioLib text and screenshot baseline.** `coverage.mjs` and
+`mobile-audit.mjs` MUST gain a capture mode (`UI_TEST_CAPTURE=<dir>`): after each
+step passes, write `<step>.txt` (`document.body.innerText`, whitespace-normalised)
+and `<step>.png` (viewport). `scripts/ui-test/compare.mjs` (`npm run
+test:invariance`) checks out tag `ebooks-baseline` into a git worktree, captures
+there and on `HEAD` in the same run, and compares: text byte-identical; PNGs via
+`pixelmatch` (devDependency, with `pngjs`) at threshold 0.
+
+**R0-02 Determinism.** Before the first navigation: fixed clock
+(`page.clock.install({ time: "2026-06-15T12:00:00Z" })`, seed dates relative to
+it); every cover host routed to `scripts/ui-test/fixtures/cover.png`; Google Fonts
+routed to vendored Inter files and `document.fonts.ready` awaited; reduced motion
+and `animations: "disabled"`. Two captures of the untouched baseline MUST compare
+identical. A shot that can't be made stable gets a written reason and a per-shot
+pixel tolerance in `compare.mjs`; its text comparison stays exact.
+
+> Given tag `ebooks-baseline` and an unchanged `HEAD`
+> When `npm run test:invariance` runs twice
+> Then both runs report 0 text differences and 0 differing pixels
+> Test: CI job `invariance`
+
+Captures are matched **by step name**. A step present on `HEAD` but not in the
+baseline is reported as "new — not compared" and never fails the job. To keep
+later screenshots comparable, new e2e steps are **appended** after the existing
+ones (or gated to `UI_TEST_BRAND=storylib`), never inserted between them.
+
+**Re-baselining.** If Em ships an intended AudioLib change outside this plan
+while it is under way, the tag moves to that merge commit, in a PR that says so
+and that Em approves. Nothing in this plan may move it.
+
+**R0-03 Contract snapshots.** Add `test/invariance.test.js`, which snapshots into
+`test/fixtures/audiobook/`:
+- the MCP `initialize` result, `tools/list`, `prompts/list` and instructions
+  (built from a fake audiobook profile);
+- the outbound URLs `metadata-core` builds for audiobook search, series and Libby
+  availability (stubbed `fetch`);
+- the AI system prompts built by `fetchRecommendations`, `identifyBookList`,
+  `inferImportMapping`, and the auto-recommender queries;
+- `booksToCSV` output for the seed library.
+
+**R0-04 MCP writable-column snapshot (TEST-09).** `test/mcp-scope-columns.test.js`
+snapshots the columns `cleanBookFields` lets through for insert and update into
+`test/fixtures/mcp-writable-columns.json`; fails on any change without a fixture
+edit, and always fails if `id`, `profile_id`, `account_id`, `created_at` or
+`updated_at` becomes writable. Asserts `TABLES` in `mcp-scope.js` equals
 `["books","book_reads","profiles","user_settings","mcp_tokens"]`.
 
-*Verified by:* the baseline compares identical to itself; TEST-09 green.
+**R0-05 `rapid-library-switch` e2e step.** Create three libraries with distinct
+books, switch A→B→C with no waits, assert only C's books show.
 
-## Step 1.1 — Kind config and strings
+**R0-06 Parity checklist.** Create `docs/parity-checklist.md` listing P-01…P-111
+and DIFF-01…13 with an empty status column, to be ticked as releases land.
 
-**KIND-01** Add `src/kinds/audiobook.js`, a plain object (no factory, no schema):
+**R0-07 CI.** Add the `invariance` job (PRs into master) running
+`test:invariance` and uploading diff images; add every new `node --test` file to
+`npm test`.
 
-```js
-export default {
-  kind: "audiobook",
-  strings,                         // ./audiobook.strings.js (VOCAB-01)
-  fields,                          // FIELD-01, filled in Step 1.3
-  effort: {
-    column: "duration_minutes",
-    perItem: (item) => item.duration_minutes ?? 0,
-    format: (minutes) => string,   // "12h"; ebook: "340 pages"
-  },
-  genreGroups: { Fiction: [...], Nonfiction: [...], "Young Listeners": [...] },
-  libby: {
-    searchSegment: "audiobooks",                             // libbySearchUrl
-    overdriveFormats: ["audiobook-overdrive", "audiobook-mp3"], // metadata-core.js:214
-    timelineFormat: "audiobook",                             // csv.js Libby JSON filter
-  },
-  metadata: { sources: ["audible", "openlibrary", "itunes"], itunesMedia: "audiobook" },
-  prompts: { mediumNoun, recommenderSystem, identifySystem, repairSystem,
-             adultGuidance, audienceChildren, audienceTeens, autoRecommendQuery },
-};
-```
+*Done when:* tag `ebooks-baseline` exists on the merge commit; the invariance job
+is green and required by branch protection (Em task F-01).
 
-`src/kinds/index.js` exports `kindConfig(kind)`, which throws on an unknown kind.
-Phase 1 has only `audiobook`, and the app always uses it (Phase 3 reads
-`profiles.kind`).
+## R1 — Brand and theme tokens (AudioLib looks identical)
 
-**KIND-02** A `KindProvider` / `useKind()` context in `src/kinds/KindContext.jsx`
-gives components the active config and `t()`. `App.jsx` wraps the shell in it.
+**R1-01 Tokens.** Replace every hard-coded amber and sky colour in `src/` with
+tokens: `sky-*` → `info-*` (new `--color-info-*` = Tailwind sky values, every
+shade in use); `#f59e0b` in `SeriesModal.jsx` → `var(--color-accent-500)`;
+`accent-amber-500` in `PublicProfile.jsx` → `accent-accent-500`. `amber-*` used
+as a *warning* (lukewarm note) and the landing mockup's window dots stay literal.
+`index.css` gains `.brand-storylib { --color-accent-*: blue; --color-info-*:
+cyan }` (D-03, D-04).
 
-**VOCAB-01** Copy is i18n-style: `src/kinds/audiobook.strings.js` is a flat object
-of **whole sentences** keyed by name; components render with `t(key, vars)`
-(`tRich` for strings with inline `<strong>`). Move the user-facing `listen*`,
-`audiobook*`, `narrator*`, `Audible` and user-collection "library" wording. Known
-members, from the earlier audit:
+> Given the audiolib brand
+> When `npm run test:invariance` runs
+> Then 0 text and 0 pixel differences
+> Test: CI `invariance`
 
-| Key | AudioLib value |
-|---|---|
-| `itemSingular` / `itemPlural` | "audiobook" / "audiobooks" |
-| `profileSingular` / `profilePlural` | "library" / "libraries" |
-| `statusWantLabel` | "Want to Listen" |
-| `secondaryCreatorLabel` | "Narrator" |
-| `effortTotalLabel` | "Hours listened" |
-| `searchPlaceholder` | "Search title, author, narrator…" |
-| `nowSectionLabel` / `queueBarLabel` | "Now Reading" / "Listening" |
-| `startAction` | "Start listening" |
-| `holdStartTitle` | "Clear the hold and start listening to it now" (`Holds.jsx:119`) |
-| `holdAddedAs` | "It'll be added to your library as <strong>Want to Listen</strong>." (`HoldModal.jsx:92`) |
-| `libbyAbsent` | "Audible only" (`libbyStatus.js:106`) |
-| `topSecondaryCreatorsLabel` | "Top narrators" |
-| `longestLabel` / `repeatLabel` | "Longest listen" / "Re-listens" |
-| `yearReviewTitle` | "Your year in audiobooks" |
-| `profileEmpty` | "Your library is empty — hit <strong>+ Add</strong> to get started." (`App.jsx:1098`) |
-| `profileLoadError` | "Couldn't load library: {message}" (`App.jsx:288`) |
-| `profileCreateFirst`, `profileNamePrompt` | "Create your first library", "Name your library" |
-| `sharedProfileFallback` | "Shared library" (`PublicProfile.jsx:287`) |
-| `emptyState.<filter>` | the seven per-filter strings at `App.jsx:1100–1108` |
-| `libbyTimelineSkipped` | "{n} non-audiobook entries skipped" (`csv.js:153`) |
+> Given the dev server and `/?app=storylib`
+> When the computed background of the primary "Sign in" button is read
+> Then it is `rgb(59, 130, 246)`; with `/` it is `rgb(245, 158, 11)`
+> Test: `scripts/ui-test/theme-check.mjs` (Playwright; Tailwind CSS isn't built
+> under jsdom, so this can't be a jsdom test)
 
-The table is a starting point, not the full set; a grep for
-`/listen|audiobook|narrat|audible|librar(y|ies)/i` in rendered strings is the
-working list. "Library" in the *public library* sense (Libby: "Library holds",
-"your library doesn't carry it") stays literal — it means the same thing for
-ebooks.
+**R1-05 Component test stack.** Add `vitest`, `jsdom` and
+`@testing-library/react` (devDependencies) and `npm run test:components` (in CI's
+`test` job). The "unit render test" checks in Part C use it from R2 on.
 
-**VOCAB-02** `STATUS_LABEL` is assembled from `STATUS_SHORT`'s neutral members plus
-`t("statusWantLabel")`. `read`, `reading`, `recommended` and `dnf` stay literal.
-
-**VOCAB-03** `ADULT_AUDIENCE_GUIDANCE`, `audienceInstruction` and the five `ai.js`
-prompt sentences (lines 82, 91, 180, 229, 261) take medium wording from
-`config.prompts`. The audience helpers stay one definition, shared by `ai.js` and
-`api/_lib/mcp-tools.js`, taking the config as an argument. The stubbed e2e match
-on `/recommendation engine/i` (`coverage.mjs:72`) keeps working because the
-audiobook prompt text is unchanged.
-
-**STATS-01** `computeStats(flat, year, config)` reads effort from
-`config.effort.perItem` (replacing `duration_minutes` at `stats.js:43, 44, 54`) and
-tallies the field with `role: "secondaryCreator"` (replacing `"narrator"` at
-`:108`; until Step 1.3 the audiobook config can name `narrator` directly). The MCP
-passes the audiobook config. Existing assertions in `mcp-core.test.js` pass
-unchanged.
-
-**LIBBY-01** `libbySearchUrl(item, libbyKey, searchSegment)`; callers pass
-`config.libby.searchSegment`. The Libby timeline importer takes
-`config.libby.timelineFormat`.
-
-> Given `libbySearchUrl(item, "lapl", "ebooks")`
-> Then the URL contains `/scope-auto/ebooks/` and is otherwise unchanged
-> Test: `test/libby.test.js` — "libby url honours format segment"
-
-Ship 1.1 as several PRs by area (strings in components; prompts; stats and Libby)
-if one is too large to review. Each must keep `test:copy --baseline` identical.
-
-*Verified by:* full e2e + `test:copy --baseline`; TEST-03.
-
-## Step 1.2 — Brand
-
-**BRAND-01** `resolveBrandId()` in `src/brand/index.js` runs **once**, at startup
-in `main.jsx`:
-
-1. **Override** — `?app=<id>`, honoured **only** on `localhost`, `127.0.0.1` or
-   `*.vercel.app`; persisted to `sessionStorage` (try/catch) so reloads and
-   `/share/` navigations in that tab keep it.
-2. **Served entry** — `<meta name="app-brand" content="audiolib">` in the HTML entry
-   the host rewrite served (Phase 2 adds `storylib`).
-3. **Default** — `import.meta.env.VITE_DEFAULT_BRAND ?? "audiolib"`.
+**R1-02 Brand resolution.** `src/brand/index.js` exports `resolveBrandId()`
+(rules in Part D) and `brandConfig(id)`. `main.jsx` resolves once, sets the
+`brand-<id>` class before first paint, and wraps the tree in `BrandProvider`.
 
 > Given hostname `audiolib.io` and `?app=storylib`
-> Then `resolveBrandId()` returns `"audiolib"`
-> Test: `test/brand.test.js` — plus localhost override, sessionStorage, preview
-> host, default
+> When `resolveBrandId()` runs
+> Then it returns `"audiolib"`
+> Test: `test/brand.test.js` — also localhost override, sessionStorage
+> persistence, `*.vercel.app` override, meta tag, default
 
-`coverage.mjs` and `mobile-audit.mjs` honour `UI_TEST_BRAND` by adding `?app=` to
-their first navigation.
+**R1-03 Brand values.** `src/brand/audiolib.js` holds: `name` "AudioLib",
+`domain` "audiolib.io", `titleSuffix` "AudioLib.io", `recommenderName`
+"AudioLib", `affiliateDisclosure`, `defaultKind` "audiobook", MCP identity
+(today's `SERVER_INFO`). Replace the literals at `App.jsx:294, 349, 597, 1198,
+1355, 1363, 1371`, `Recommend.jsx:169`, `PublicProfile.jsx` (header brand,
+footer), `Login.jsx` brand, `McpTokens.jsx:16`, `api/_lib/mcp-core.js:30–40`.
+All three `recommended_by` writes go through `recommendationFields(brand)`.
 
-**BRAND-02** `src/brand/audiolib.js` carries every chrome string, read through a
-`useBrand()` context:
+> Given the audiolib brand
+> When each of the three recommendation insert paths runs
+> Then `recommended_by` is `"AudioLib"`
+> Test: `test/brand.test.js` — "recommendationFields"; invariance job
 
-| Member | AudioLib value | Replaces |
-|---|---|---|
-| `name` | "AudioLib" | landing brand text; "recommended for you by AudioLib" (`App.jsx:1355/1363/1371`) |
-| `recommenderName` | "AudioLib" | `recommended_by: "AudioLib"` at `App.jsx:349`, `App.jsx:597`, `Recommend.jsx:169` |
-| `titleSuffix` | "AudioLib.io" | `document.title` at `App.jsx:294` |
-| `affiliateDisclosure` | "As an Amazon Associate, AudioLib.io earns from qualifying purchases." | `App.jsx:1198` |
-| `defaultKind` | "audiobook" | the kind a new library gets (Phase 3) |
+**R1-04 Test harness brand switch.** `coverage.mjs` and `mobile-audit.mjs`
+honour `UI_TEST_BRAND` by adding `?app=<brand>` to the first navigation.
 
-`Landing.jsx` stays where it is; `App.jsx` picks the landing component by brand id
-(StoryLib's arrives in Phase 2). All three `recommended_by` writes go through one
-helper, `recommendationFields(brand)`.
+*Rollback:* revert; no data touched.
 
-*Verified by:* `test/brand.test.js`, full e2e, `test:copy --baseline`.
+## R2 — Kind config, strings and icons (AudioLib reads identical)
 
-## Step 1.3 — One field list
+**R2-01** Add `src/kinds/` (Part D) with `audiobook.js` and
+`audiobook.strings.js`, and `KindProvider` around the signed-in app and the
+shared page. Until R5 the kind is always `audiobook`.
 
-**FIELD-01** `config.fields` is the single list of the kind's item fields, on top
-of a short list of shared columns (title, author, series, status, rating, dates,
-Libby/hold columns, …) in `src/kinds/sharedFields.js`. A field entry is plain data:
+**R2-02 Strings.** Every user-visible string that names the format, the store,
+the brand or listening, including `aria-label`, `title`, `placeholder` and `alt`
+attributes, moves into `audiobook.strings.js` as a whole sentence and renders
+through `t()`/`tRich()`. Working list: `grep -niE
+"listen|audiobook|narrat|audible|headphone|AudioLib|hours?|runtime|duration"`
+over `src/` (rendered strings only), plus every string named in Part C. Include
+`STATUS_LABEL.wanttoread`, `GENRE_GROUPS` "Young Listeners", the seven
+empty-state strings, wizard placeholder, paste default status, import help, enrich
+label, refresh help, Holds tooltip, HoldModal sentence, UpNext titles, Stats
+titles/labels, Settings subscriber toggle, Landing, Login, PublicProfile,
+McpTokens, MCP promo, Admin affiliate note, AudiblePromo, ImportGuides.
 
-```js
-{
-  key: "narrator",
-  type: "text",                    // text | int | date | bool | text[]
-  role: "secondaryCreator",        // optional
-  label: "Narrator",
-  form: { control: "text", group: "details" },
-  card: { slot: "secondary" },
-  csv: { aliases: ["narrator", "narrators"], exportable: true },
-  description: "Who narrates this audiobook",
-}
-```
+**R2-03 Prompts.** The AI prompt sentences in `ai.js` (recommender, audience
+guidance, mapping field list, repair, identify) and the auto-recommender queries
+in `App.jsx` move into `audiobook.js` `prompts`. `ADULT_AUDIENCE_GUIDANCE` and
+`audienceInstruction` take the config and stay single definitions shared with
+`mcp-tools.js`.
 
-Icons are not in the field list; `BookCard` and `BookForm` choose them in the
-component. The hours/minutes pair (`BookForm.jsx:420–440`) is control `hm`.
+**R2-04 Icons.** `src/kinds/icons.jsx` maps roles to lucide components per kind:
+`brand`, `drawer`, `queue`, `storeLink`, `secondaryCreator`. Components take
+icons from it.
 
-**FIELD-02** These enumerations MUST be replaced by values derived from the field
-list: `BOOK_COLUMNS` (`bookUtils.js:170`), `MAPPABLE_FIELDS` and `EXPORT_COLUMNS`
-(`csv.js`), the merge-field list in `importBooks.js:48`, and the field list in the
-AI mapping prompt (`ai.js:180`).
+**R2-05 Links.** `audibleSearchUrl` becomes `config.links.store(book, tag)`;
+`libbySearchUrl(book, key, segment)` takes `config.libby.searchSegment`. The
+store link's label and icon come from the config.
+
+> Given the audiobook config
+> When `npm run test:invariance` and `test/invariance.test.js` run
+> Then 0 text, 0 pixel and 0 prompt/URL snapshot differences
+> Test: CI `invariance`, `npm test`
+
+> Given the audiobook strings file
+> When every `t("…")` literal key in `src/` is collected
+> Then each exists in the file
+> Test: `test/kinds.test.js` — "every used key exists" (TEST-03 part 1)
+
+*Rollback:* revert.
+
+## R3 — Fields, length and stats through the config (AudioLib identical)
+
+**R3-01 Field list.** `config.fields` + `sharedFields.js` replace `BOOK_COLUMNS`
+(`bookUtils.js`), `MAPPABLE_FIELDS` and `EXPORT_COLUMNS` (`csv.js`), the
+`FILL_FIELDS` list in `importBooks.js`, `FIELD_LABELS` in `ImportConfirm.jsx`, the
+AI mapping prompt's field list, `EMPTY` in `BookForm.jsx`, and the MCP
+`add_books`/`update_books` schema properties (generated for ebooks in R7; for
+audiobooks they MUST equal today's, TEST-04b).
+
+**R3-02 `cleanFields(fields, config)`** replaces `cleanBookFields`, preserving
+today's rules (`"" → null`, series headers' rating/status null, non-positive
+rating null, unknown keys dropped). `mcp-scope.js` passes the audiobook config.
+Ships as its own PR. **TEST-09's fixture must not change.**
+
+**R3-03 Length.** `config.effort` = `{ column, perItem(book), format(total),
+short(book), bucket(book), totalLabel… }`. Card, list row, series panel, Up Next
+row, sort comparator and `sortGroupLabel`, `listenedMinutes` (→
+`effortDone(book, year, config)`), and `computeStats` read it. `computeStats`
+returns `effortEver` / `effortYear` and keeps `minutesEver` / `minutesYear`
+aliases for the audiobook config so `mcp-tools.js` output is unchanged.
+
+**R3-04 Secondary creator.** Narrator display, search match, top-list tally and
+the form input are driven by the field with `role: "secondaryCreator"`; a kind
+without one renders none of them.
 
 > Given a new field added to `config.fields`
-> Then it is writable via `cleanFields`, mappable on import, present in CSV export,
-> merged on re-import and named in the AI mapping prompt, with no other file edited
-> Test: `test/fields.test.js` — "one field definition reaches every consumer"
+> When the app builds
+> Then it is writable via `cleanFields`, mappable on import, exported to CSV,
+> merged on re-import and named in the AI mapping prompt, with no other file
+> edited
+> Test: `test/fields.test.js` — "one definition reaches every consumer"
 
-**FIELD-03** `cleanBookFields` becomes `cleanFields(fields, config)`: shared columns
-plus the kind's, preserving today's behaviour (`"" → null`, series headers forced to
-`rating: null, status: null`, non-positive ratings nulled, unknown keys dropped).
-`mcp-scope.js:27` passes `kindConfig("audiobook")`. **TEST-09's fixture MUST be
-unchanged.** This is the only edit to `mcp-scope.js` in Phase 1 and ships as its
-own PR — that file is the entire authorization boundary for the MCP server.
+> Given the audiobook config
+> When the MCP `add_books` and `update_books` input schemas are built
+> Then their property sets equal the audiobook writable fields and the R0 snapshot
+> Test: `test/fields.test.js` — "MCP schemas match the registry" (TEST-04b)
 
-**FIELD-04** `BookCard` renders the kind's `card` slots rather than naming
-`narrator` and `duration_minutes`; `BookForm` builds its kind-specific inputs from
-the field list. A saved form sends only declared fields, so a column the kind does
-not declare is never nulled (Phase 5 relies on this).
+*Rollback:* revert.
 
-*Verified by:* TEST-04, TEST-09 unchanged, full e2e, `test:copy --baseline`.
+## R4 — Ebook data sources (server only; AudioLib URLs identical)
 
-## Step 1.4 — The server asks "which kind?"
+**R4-00 Spike (first, recorded in `docs/ebook-sources-spike.md`).** Against live
+services, with a fixed sample of 50 ebook titles (25 standalone, 25 in series,
+mixed genres and eras; list committed with the doc):
+1. Open Library search: top-3 contains the right work for ≥ 90%; page count
+   present for ≥ 80%; cover for ≥ 90%; ratings present for ≥ 50%; check whether
+   `ratings_count_1`…`_5` are returned.
+2. Series via Audible: for the 25 series titles, the correct series and volume
+   order resolve for ≥ 80%; each volume gets a page count from Open Library for
+   ≥ 70%.
+3. OverDrive Thunder: the ebook `format=` list (expected
+   `ebook-overdrive,ebook-epub-adobe,ebook-kindle,ebook-epub-open,ebook-pdf-adobe`)
+   returns owned/available/wait for a known library and known titles.
+4. Libby deep link: the search URL segment for ebooks (expected `ebooks`)
+   opens Libby's ebook results.
+5. Libby exports: the JSON timeline's `cover.format` value for ebooks (expected
+   `ebook`); whether the CSV export carries any format signal.
+6. Supabase email templates: `{{ .Data.signup_brand }}` renders in a test project
+   (D-14).
+7. Open Library's usage terms and rate limits for server-side use; set a
+   descriptive `User-Agent` without personal details.
+8. Kindle guide (D-11): the current URL of Amazon's *Manage Your Content and
+   Devices* book list, and that copying its visible list into **Paste a list**
+   yields correct titles for a 20-book sample (≥ 90% identified).
 
-**PROV-01** `searchBooks(q, limit, kind)`, `libbyAvailability(key, title, author,
-kind)` and `seriesVolumes(asin, kind)` in `src/lib/metadata.js` append
-`&kind=<kind>`.
+If 1 or 2 miss a threshold, switch to the fallback in D-08 and re-run the same
+test with the same sample. Record every number. The spike output also fixes the
+genre mapping from Open Library subjects (reuse `GENRE_PATTERNS`).
 
-**PROV-02** `api/_lib/metadata-core.js` reads `kind`, resolves `kindConfig(kind)`,
-and takes from it the metadata source order, the iTunes `media=` value (`:137`) and
-the OverDrive `format=` list (`:214`). A missing `kind` resolves to `"audiobook"`
-and logs a warning until Phase 4, when it becomes a 400. An unknown `kind` is a 400
-now.
+**R4-01 `kind` on the metadata API.** The client functions in
+`src/lib/metadata.js` add `&kind=<kind>`; `handleMetadataRequest` reads it. Missing
+`kind` = `audiobook` (every existing client) — no warning, no behaviour change.
+Unknown `kind` → 400.
 
-> Given `kind=audiobook`
-> Then outbound URLs are byte-identical to today's (stubbed `fetch`)
-> Test: `test/metadata-core.test.js` — "audiobook kind builds today's URLs";
-> "unknown kind is rejected"
+**R4-02 Ebook provider.** `searchBooks(q, limit, "ebook")`,
+`seriesVolumes(id, "ebook")` and `libbyAvailability(key, title, author, "ebook")`
+implement D-08 and the spike's findings, returning the same result shape as the
+audiobook path (`asin` may be null; `narrator` and `duration_minutes` null;
+`page_count` set; `public_rating` `{ average, count, polarizing }` or null;
+`series` `{ asin, title, position }` where `asin` is an opaque series id).
 
-**PROV-03** The MCP server uses the audiobook config in Phase 1 and
-`profiles.kind` from Phase 3, passing it to `metadata-core`, `computeStats` and
-`cleanFields`. `mcp-tools.js` MUST NOT import `messages-core.js` (the server does
-no inference of its own), and `mcp-scope.js` keeps its table allowlist and
-`profile_id` filter on every read and id-targeted write.
+> Given `kind` absent or `audiobook`
+> When search, series and availability URLs are built
+> Then they are byte-identical to the R0 snapshot
+> Test: `test/invariance.test.js`
 
-*Verified by:* `test/mcp-core.test.js` unchanged, TEST-09 unchanged, a live MCP
-call against a real library.
+> Given `kind=ebook` and stubbed upstream responses
+> When each endpoint runs
+> Then it returns the normalised shape with `page_count`, and the OverDrive call
+> uses the ebook format list
+> Test: `test/metadata-core.test.js` — "ebook search", "ebook series", "ebook
+> availability", "unknown kind is rejected"
 
-## Test requirements
+**R4-03 Ebook importers.** Goodreads parser reads "Number of Pages" into
+`page_count` (dropped for audiobooks by `cleanFields`); Libby JSON filter takes
+`config.libby.timelineFormat`; `detectImportFormat` results for Audible files
+are refused under the ebook config with the D-11 message.
 
-**TEST-01** `test/kinds.test.js` imports every `src/kinds/*.js` and
-`src/brand/*.js` file under plain Node (proving INV-02).
+*Rollback:* revert. No client sends `kind=ebook` yet.
 
-**TEST-03** Every kind's `strings` key set equals the audiobook reference set, and
-every literal key passed to `t("…")` in `src/` exists in it (collected by a regex
-over the source; `t()` calls take literal keys).
+## R5 — Schema (additive) and kind-aware library lists
 
-**TEST-04** `test/fields.test.js` asserts FIELD-02, plus **TEST-04b**: the property
-names in the `add_books` / `update_books` MCP input schemas equal the writable
-field set for the audiobook kind.
-
-**TEST-05** Existing suites pass with no edits beyond passing the audiobook config
-where a function gains a `config` / `kind` argument.
-
-**TEST-07** `npm test` names test files explicitly; add every new file.
-
-**TEST-09** MCP writable-column snapshot — Step 1.0.
-
-## Done when
-
-`test:copy --baseline` is identical after 1.4; the suite is green; every rendered
-audiobook word comes from `src/kinds/audiobook.strings.js`; every field list
-derives from `config.fields`; and `/api/metadata` takes `kind`.
-
-## Optional, separate from this plan
-
-Worth doing on their own merits; none blocks StoryLib.
-
-- **Auto-recommender duplicate guard.** The once-per-profile guard is a component
-  ref (`App.jsx:297–360`), and there is no unique index on `books` titles, so a
-  remount can insert duplicate recommendations. Move the guard to a module-level
-  `Set` keyed by profile id and re-count `recommended` rows before inserting.
-- **Breaking up `App.jsx`** (1,482 lines, ~30 `useState`). Easier after Phase 1,
-  since strings and fields will already be out of it.
-- **Bundle size** — see `to-do.md`.
-
----
-
-# Part C — Phases 2–5 (plan, not yet specced)
-
-Each ships to production on its own. Spec each one when it starts.
-
-## Phase 2 — storylib.io live with a landing page
-
-Prove the two-domain mechanism with a real deploy.
-
-**Entries.** Vercel serves real files **before** rewrites, and `/` resolves to
-`/index.html` on the filesystem — so a host rewrite would never reach `/`,
-`/robots.txt` or `/sitemap.xml` while those files exist. Therefore:
-- Rename `index.html` → `audiolib.html` and add `storylib.html` (two Vite
-  `build.rollupOptions.input` entries), each with its own `<meta name="app-brand">`,
-  title, `og:` tags, favicon and JSON-LD. A dev-server middleware maps `/` and SPA
-  paths to `audiolib.html` (or `storylib.html` when `?app=storylib`).
-- Move `public/robots.txt` / `public/sitemap.xml` to `public/hosts/audiolib/` and
-  `public/hosts/storylib/`, served by host rewrites. Favicons likewise.
-- Add `src/brand/storylib.js` and a StoryLib landing component.
-
-**Rewrites — order matters.** The existing `/v1/` and `/share/` rules come first:
-
-```json
-{ "rewrites": [
-  { "source": "/v1/:path*", "destination": "/api/v1/:path*" },
-
-  { "source": "/robots.txt",  "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/hosts/storylib/robots.txt" },
-  { "source": "/sitemap.xml", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/hosts/storylib/sitemap.xml" },
-  { "source": "/robots.txt",  "destination": "/hosts/audiolib/robots.txt" },
-  { "source": "/sitemap.xml", "destination": "/hosts/audiolib/sitemap.xml" },
-
-  { "source": "/share/:path*", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/storylib.html" },
-  { "source": "/share/:path*", "destination": "/audiolib.html" },
-
-  { "source": "/(.*)", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/storylib.html" },
-  { "source": "/(.*)", "destination": "/audiolib.html" }
-]}
-```
-
-(`www.` variants redirect to the apex in Vercel's domain settings.) The spike MUST
-confirm `/api/metadata` and `/api/mcp` still answer on both hosts.
-
-**AUTH-01 — prerequisite, owner: Em** (needs dashboard access):
-- Supabase → Auth → URL configuration: add `https://storylib.io/**` (and the
-  preview pattern) to the redirect allow-list. Site URL stays audiolib.io.
-- Google Cloud OAuth client: add storylib.io to authorised JavaScript origins and
-  domains; decide whether the consent-screen app name should be neutral.
-- `Login.jsx:31` redirects to `window.location.origin` and needs no change.
-
-*Verified by:* a real social-preview fetch per host (no JavaScript run); `curl` of
-`/robots.txt` and `/sitemap.xml` per host; Google sign-in and `/api/*` on both
-hosts. **Independent of Phase 1; spike it any time.**
-
-**Fallback — two Vercel projects** from the same repo and commit, if the spike shows
-static-file precedence can't be overcome cleanly, `/api/*` misroutes, or per-host
-previews are unreliable. Costs duplicated env vars, secrets, previews and log
-views; no code drift.
-
-## Phase 3 — Schema: `profiles.kind` and `page_count`
-
-**SCHEMA-01** Release N — migration:
+**R5-01 Migration** `supabase/migrations/<ts>_ebooks.sql`, applied with the
+Supabase MCP to the production project "Library" (memory: Supabase migrations):
 
 ```sql
 alter table public.profiles add column kind text not null default 'audiobook';
@@ -506,132 +672,413 @@ alter table public.books add constraint books_page_count_check
   check (page_count is null or page_count > 0);
 
 alter table public.reading_goals drop constraint reading_goals_goal_type_check;
-alter table public.reading_goals add  constraint reading_goals_goal_type_check
+alter table public.reading_goals add constraint reading_goals_goal_type_check
   check (goal_type in ('books', 'hours', 'pages'));
+
+alter table public.feedback add column brand text;
+alter table public.feedback add constraint feedback_brand_check
+  check (brand is null or brand in ('audiolib', 'storylib'));
 ```
 
-No `books.kind`: a row's kind is its library's kind.
+No new tables (so the default-grants trap in `20260603000050_grants.sql` doesn't
+apply). The new columns inherit the existing table-level grants, so `anon` can
+read `profiles.kind` for share pages and `authenticated` can write it. Confirm
+both on the local stack with `npm run test:integration` before production (the
+"missing GRANTs" trap in memory).
 
-**SCHEMA-02** Release N — code: `createProfile(name, ageGroup, kind)` always sends
-`kind` (from `brand.defaultKind`); the app picks `kindConfig(profile.kind)` for the
-active library; `seed-local.mjs` captures and inserts `kind`; MCP reads
-`profiles.kind` (PROV-03).
+**R5-02 Code.** `createProfile(name, ageGroup, kind)` sends
+`kind = brand.defaultKind`. `App.jsx` filters `profiles` to the brand's kind for
+the switcher, Settings select, delete guard and default selection;
+`default_profile_id` is used only when its kind matches. `seed-local.mjs`
+captures and inserts `kind` and `page_count`. The MCP profile lookup selects
+`kind`. `ContactModal` writes `brand` only when it is not `audiolib`.
+`admin-core.js` and `listFeedback` take the brand's kind and filter counts and
+feedback by it (A.3-5). Nothing in the app ever updates `profiles.kind`, and the
+MCP `update_library` tool's allowlist (name, age_group) stays as it is.
 
-**SCHEMA-03** Release N+1, once N has been live and open tabs have reloaded:
-`alter table public.profiles alter column kind drop default;` so a forgotten `kind`
-fails loudly instead of silently meaning audiobook.
+**R5-03 Keep the default for now.** The `kind` default stays until R9 (SCHEMA
+follow-up below): AudioLib clients from before R5 don't send `kind`, and the
+default is what keeps them correct.
 
-**No renames.** `books` and `profiles` keep their names — they are referenced by RLS
-policies, FKs, `mcp-scope.js`, share URLs, seed scripts and tests.
+> Given production data cloned locally (`npm run db:clone-prod`)
+> When the migration runs
+> Then every existing profile has `kind='audiobook'`, every existing book has
+> `page_count` NULL, no other value changes (row-by-row hash before vs after), and
+> `/share/<id>` still reads as `anon`
+> Test: `scripts/verify-ebooks-migration.mjs` (new), run before applying to
+> production
 
-⚠️ `20260603000050_grants.sql` grants every new table to `anon` by default, so a new
-table without `enable row level security` is world-readable *and* writable. No new
-tables here; keep it on the checklist.
+> Given an audiobook-only account on audiolib.io
+> When the app loads
+> Then the switcher, Settings and delete guard behave exactly as before
+> Test: CI `invariance`; e2e
 
-*Verified by:* rehearsal against a clone of production (`npm run db:clone-prod`);
-confirm constraints, that `/share/:profileId` still reads as `anon`, and that an
-insert into `profiles` without `kind` fails after SCHEMA-03.
+*Rollback:* revert the code PR. The columns stay (additive).
 
-## Phase 4 — StoryLib as a real product
+## R6 — StoryLib app, complete, preview-only
 
-- `src/kinds/ebook.js` and `ebook.strings.js`: the strings, a `page_count` field,
-  effort over pages, Open Library first in `metadata.sources`,
-  `libby: { searchSegment: "ebooks", overdriveFormats: ["ebook-overdrive", "ebook-epub-adobe", "ebook-kindle"], timelineFormat: "ebook" }`
-  (verify the format ids against a live response). **StoryLib launches
-  Libby-only** — no Kindle/Kobo links yet.
-- Inline `kind === "ebook"` branches where the screens really differ: no Audible
-  promo or import guides, page-count control in place of hours/minutes, the
-  card's secondary line, stats labels.
-- The library list filters to the brand's kind; "+ new library" creates that kind
-  without asking. `metadata-core` starts rejecting requests without `kind`.
-- **MCP wording:** `mcp-tools.js` builds its input schemas from the field list and
-  its descriptions and `renderTasteBlock` headings (`=== Listener profile ===`,
-  `LISTENING NOW`, `NARRATORS THEY RETURN TO`, "…with its Audible link") from the
-  bound library's kind. Its own PR; TEST-09 stays unchanged for audiobooks.
-- **E2E-01:** CI runs `coverage.mjs` and `mobile-audit.mjs` as a matrix over
-  `UI_TEST_BRAND: [audiolib, storylib]`. Copy assertions read expected text from
-  the active kind's strings file. **This is the main guard against audiobook words
-  leaking into StoryLib**, so add a check that no StoryLib page's text matches
-  `/listen|audiobook|narrat|audible/i`.
+Everything a StoryLib user sees, reachable only via `?app=storylib` on localhost
+and preview deployments (INV-3).
 
-## Phase 5 — The cross-app integration
+**R6-01 Brand.** `src/brand/storylib.js`: name "StoryLib", domain "storylib.io",
+`titleSuffix` "StoryLib.io", `recommenderName` "StoryLib", affiliate disclosure
+"As an Amazon Associate, StoryLib.io earns from qualifying purchases.",
+`defaultKind` "ebook", MCP identity (name `storylib`, title "StoryLib", website,
+description "One ebook library: what you have read, loved, abandoned, and want
+next.", StoryLib icons).
 
-A flag in `user_settings.settings` (e.g. `connected_kinds: ["ebook"]`) — no schema
-change. When set, the switcher gains a **"From StoryLib"** section listing that
-account's ebook libraries, badged. Opening one keeps the chrome; words, fields and
-links follow the library's kind. Columns the kind doesn't declare are not shown,
-not editable, and never overwritten (FIELD-04). If the user has no library of the
-other kind, offer to create one.
+**R6-02 Ebook config and strings.** `src/kinds/ebook.js`, `ebook.strings.js`
+covering every key (D-21; Part C rows). Fields: shared + `page_count` (`type
+int`, label "Pages", form control `number`, card slot `length`, csv aliases
+`["page_count","pages","number of pages","num pages"]`, exportable,
+MCP-writable). No secondary creator. Effort: pages; `format(n)` → `"12,345
+pages"`; `short` → `"320 pages"` (card) / `"320 p"` (list column); buckets per
+P-17. Links: Kindle (D-05). Libby: spike values. Metadata: `kind=ebook`. Prompts:
+ebook wording (P-54, P-55, P-63, P-81). Goal type `pages`.
 
-**Open question — where this lives:** Settings → Connected apps; inside
-"+ new library"; or a permanent switcher section. Decide against a working UI.
+**R6-03 StoryLib-only components.** `KindlePromo` (D-06 copy: title "Find this
+book on Kindle"; body "“<title>” — read it on Kindle. New to Kindle Unlimited?
+Start a free trial and read from millions of titles."; primary "Find it on
+Kindle" (Kindle link with tag); secondary "I'm a Kindle Unlimited subscriber");
+ImportGuides ebook set (Kindle: "Kindle has no library export. Open Manage Your
+Content and Devices on Amazon, copy your book list, then use Paste a list — the
+librarian sorts out the titles." with the URL and steps verified in spike item 8);
+StoryLib `Landing` (same sections and layout as AudioLib's, ebook copy,
+Kindle, Open Library cover art); Login tagline and shared-account note (D-13).
 
-*Verified by:* integration **off** — audiolib.io shows no ebook libraries;
-**on** — badged, AudioLib chrome, ebook words and fields, and an ebook row carrying
-`duration_minutes` survives an edit with the value intact.
+**R6-04 Ebook-specific rules.** Goal setter/ring in pages; Stats with two top
+lists; list view without narrator column; BookForm without narrator, with Pages;
+series panel showing pages; Up Next rows showing pages; share page per D-16:
+on a production host, a library whose kind belongs to the other brand redirects
+to that brand's domain when `brandConfig(other).live` is true (set for StoryLib
+in R8), and otherwise shows the existing "Library not found" screen;
+`mcp_promo_dismissed_at_ebook`; `kindle_unlimited_subscriber`;
+`kindle_promo_day`.
 
-⚠️ If a combined view ever reaches MCP: `mcp-scope.js` is the entire authorization
-boundary. Sibling profile IDs MUST be resolved server-side from the token's
-`account_id`, and writes stay pinned to the bound `profile_id`.
+**R6-05 Favicons and icons.** `public/hosts/storylib/favicon.svg` (book glyph,
+blue `#3b82f6` on `#18181b`, same frame as AudioLib's), plus
+`apple-touch-icon.png` (180), `icon-512.png` and `favicon.ico` (a 32×32 PNG
+wrapped in an ICO header), rendered from the SVG by a Playwright script committed
+as `scripts/render-icons.mjs`.
 
-## Risks
+**R6-06 Dual-brand e2e.** CI runs `coverage.mjs` and `mobile-audit.mjs` as a
+matrix over `UI_TEST_BRAND: [audiolib, storylib]` against `localhost:5173`. The
+stubbed `/api/metadata` serves ebook fixtures when `kind=ebook`. Copy assertions
+read expected text from the active strings file. New steps covering P-rows that
+lack one: `add-book-search`, `add-entire-series`, `goal-set`,
+`library-switcher-kind`, `share-signed-out`, `share-add-to-my-library`,
+`kindle-promo`, `import-goodreads-ebook`, `audible-file-refused`, `refresh-metadata`,
+`admin-tab` (setup sets `accounts.is_admin` for the throwaway account on the
+local stack). New steps are appended after the existing ones (R0-02).
 
-| Risk | Mitigation |
-|---|---|
-| Copy drift while moving strings (1.1) | `test:copy --baseline` text diff; TEST-03 |
-| Audiobook words leak into StoryLib | E2E-01 dual-brand run + the leak check; TEST-03 key parity |
-| `kind ===` branches spread | Revisit trigger in Part A (third kind, or ~25 sites) |
-| `mcp-scope.js` change (1.3) | TEST-09 from 1.0; own PR; FIELD-03 |
-| Server importing client code | INV-02; TEST-01 |
-| Host rewrites unproven (2) | Entry rename + `public/hosts/`; spike early; two-project fallback |
-| Sign-in rejected on storylib.io | AUTH-01 before launch |
-| `profiles.kind` default footgun | CHECK constraint; SCHEMA-03 drops the default |
-| A new field costs a migration | Accepted at two kinds |
+**R6-07 Leak check.** On every captured StoryLib page (all e2e steps, both
+viewports), the visible text **and** every `aria-label`, `title`, `placeholder`
+and `alt` attribute MUST NOT match
+`/\b(listen|listened|listening|listener|listens|audiobooks?|narrat\w*|audible|AudioLib|hours?|runtime)\b/i`,
+except the allow-listed sentences: the shared-account note on Login (names
+AudioLib) and the refused-Audible-file message. The allow-list lives in the test
+with a reason per entry. ("hours" appears in shared copy nowhere today; it is
+audiobook-only.)
 
-## Standing verification
+**R6-08 Colour check.** On every captured StoryLib page, no element's computed
+`color`, `background-color`, `border-color`, `fill` or `stroke` equals any amber
+accent value (`#fffbeb #fef3c7 #fde68a #fcd34d #fbbf24 #f59e0b #d97706 #b45309`),
+except the lukewarm warning note and the mockup's window dots (allow-listed by
+selector).
 
-```bash
-npm test                          # node --test suites
-npm run test:e2e                  # Playwright flows
-npm run test:mobile               # 390px + 320px layout audit
-npm run test:copy -- --baseline   # Phase 1: page-text diff vs kind-aware-baseline
-npm run db:reset                  # migrations apply clean
-npm run test:integration          # auth + RLS against live Supabase
+**R6-09 Parity check.** `test/parity.test.js` reads `docs/parity-checklist.md`
+and fails if any P-row lacks a named check or that check is missing from the
+suite.
+
+> Given `UI_TEST_BRAND=storylib`
+> When `coverage.mjs` and `mobile-audit.mjs` run
+> Then every step passes, R6-07 and R6-08 report nothing, and no mobile layout
+> issue is reported that the audiolib run doesn't also report
+> Test: CI e2e matrix
+
+> Given the ebook strings file
+> When compared to the audiobook strings file
+> Then the key sets are equal and no value is empty
+> Test: `test/kinds.test.js` (TEST-03 part 2)
+
+> Given `UI_TEST_BRAND=audiolib`
+> When `npm run test:invariance` runs
+> Then 0 differences
+> Test: CI `invariance`
+
+*Rollback:* revert. Ebook libraries created on previews are test data only.
+
+## R7 — MCP for StoryLib
+
+**R7-01 Host-based identity.** `handleMcpRequest` resolves the brand from the
+request host (`storylib.io` → storylib; anything else → audiolib) and serves that
+brand's `SERVER_INFO`, `realm` in `WWW-Authenticate`, and `User-Agent`.
+
+**R7-02 Kind-aware tools.** `TOOLS`, `PROMPTS` and `SERVER_INSTRUCTIONS` become
+functions of `(brand, config)`. For the ebook config: descriptions use reading
+vocabulary and "the ebook catalogue"; schemas are generated from the field list
+(no narrator/duration; `page_count`); outputs use `page_count`, `pages_read`,
+`pages_ever`/`pages_this_year`, `top_authors`/`top_genres` (no `top_narrators`),
+`kindle_url`, `share_url` on `storylib.io`; `list_books`'s sort enum uses
+`length` where the audiobook enum has `duration`; `renderTasteBlock` headings
+`=== Reader profile ===`, `READING NOW`, and no narrators line;
+`enrichFromCatalog` uses the ebook catalogue and stamps no `source`;
+`get_series_volumes`/`add_series_volumes` keep the `series_asin` parameter name
+(described as "series id"). Tool names do not change.
+
+**R7-03 Mismatch.** A token whose library kind ≠ the host brand's `defaultKind`
+gets a 401 with `error_description` "This token belongs to a <Brand> library —
+connect it at https://<domain>/api/mcp".
+
+> Given an audiobook token at `audiolib.io/api/mcp`
+> When `initialize`, `tools/list`, `prompts/list` run and every tool is called on
+> the seed library
+> Then responses are byte-identical to the R0 snapshots
+> Test: `test/invariance.test.js`, `test/mcp-core.test.js` (unchanged)
+
+> Given an ebook token at `storylib.io/api/mcp`
+> When the same calls run
+> Then they match `test/fixtures/ebook/` snapshots and contain none of the R6-07
+> words
+> Test: `test/mcp-ebook.test.js`
+
+> Given an ebook token at `audiolib.io/api/mcp`
+> Then the response is 401 naming `https://storylib.io/api/mcp`
+> Test: `test/mcp-ebook.test.js` — "kind mismatch"
+
+**R7-04 Scope unchanged.** `mcp-scope.js` changes only to pass the kind config
+to `cleanFields`; TEST-09 unchanged; table allowlist unchanged.
+
+## R8 — storylib.io on the shared host (soft launch)
+
+Prerequisites: F-02 (domain), F-03 (Supabase URLs), F-04 (Google OAuth origins),
+F-05 (Amazon Associates site), F-06 (email templates).
+
+**R8-01 Entries.** Rename `index.html` → `audiolib.html` (content unchanged;
+no brand meta, since `audiolib` is the default brand); add `storylib.html` with
+`<meta name="app-brand" content="storylib">`, StoryLib title, description,
+canonical, `og:*`, JSON-LD, icons, and **`<meta name="robots"
+content="noindex">`** for the soft launch. Two Vite inputs. A dev middleware maps
+`/` and SPA paths to `audiolib.html`, or `storylib.html` with `?app=storylib`.
+
+**R8-02 Host files.** Move `public/robots.txt`, `sitemap.xml`, `favicon.svg`,
+`favicon.ico`, `apple-touch-icon.png` and `icon-512.png` to
+`public/hosts/audiolib/` (bytes unchanged); add StoryLib's set (robots with
+`Disallow: /` during soft launch) under `public/hosts/storylib/`.
+
+**R8-03 Rewrites** in `vercel.json`, order exactly:
+
+```json
+{ "rewrites": [
+  { "source": "/v1/:path*", "destination": "/api/v1/:path*" },
+  { "source": "/robots.txt",  "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/hosts/storylib/robots.txt" },
+  { "source": "/sitemap.xml", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/hosts/storylib/sitemap.xml" },
+  { "source": "/:file(favicon.svg|favicon.ico|apple-touch-icon.png|icon-512.png)", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/hosts/storylib/:file" },
+  { "source": "/robots.txt",  "destination": "/hosts/audiolib/robots.txt" },
+  { "source": "/sitemap.xml", "destination": "/hosts/audiolib/sitemap.xml" },
+  { "source": "/:file(favicon.svg|favicon.ico|apple-touch-icon.png|icon-512.png)", "destination": "/hosts/audiolib/:file" },
+  { "source": "/share/:path*", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/storylib.html" },
+  { "source": "/share/:path*", "destination": "/audiolib.html" },
+  { "source": "/(.*)", "has": [{ "type": "host", "value": "storylib.io" }], "destination": "/storylib.html" },
+  { "source": "/(.*)", "destination": "/audiolib.html" }
+]}
 ```
+
+AudioLib's icon URLs are unchanged (the MCP `SERVER_INFO` icons and
+`audiolib.html` keep pointing at them). `www.storylib.io` redirects to the apex
+(Vercel domain settings). Before merging, test on a preview deployment that `/`,
+`/signin`, `/share/<id>`, `/robots.txt`, `/sitemap.xml`, each icon URL,
+`/api/metadata?q=dune`, `/api/mcp` (POST) and `/v1/messages` answer correctly;
+then after merge, on both production hosts.
+
+**Fallback, same project** (if host-conditioned rewrites misbehave in the
+preview test): a root `middleware.js` (Vercel Routing Middleware) that rewrites
+by host before the filesystem is consulted, mapping the same paths to the same
+destinations. One project, one deployment (INV-4). Record the reason in the PR.
+
+**R8-04 Auth.** On StoryLib only, `Login.jsx`'s `signUp` call passes
+`options: { emailRedirectTo: window.location.origin, data: { signup_brand:
+"storylib" } }`, so the confirmation link returns to storylib.io and the email
+can be branded (D-14). AudioLib's `signUp` call stays exactly as it is (no
+options: its links keep going to the Site URL, audiolib.io). OAuth and
+password-reset `redirectTo` already use `window.location.origin` and need no
+change once F-03/F-04 are done.
+
+**R8-05 Production verification (soft launch).**
+
+> Given storylib.io attached
+> When each URL in R8-03 is requested on both hosts (`curl -sI` and a no-JS
+> social preview fetch)
+> Then each returns its own brand's file or entry; audiolib.io returns bytes
+> identical to before R8 for `/robots.txt`, `/sitemap.xml` and each icon URL,
+> and its `/` HTML is identical apart from asset hashes
+> Test: `scripts/verify-hosts.mjs` (new; captures the audiolib.io bytes before
+> the R8 deploy and compares after), output saved to the PR
+
+> Given a fresh Google account and a fresh email account
+> When each signs up and signs in on storylib.io
+> Then sign-in completes on storylib.io, an ebook library can be created, and
+> the email (if D-14 passed) is StoryLib-branded
+> Test: manual checklist in the PR, owner Em (F-07)
+
+> Then the AudioLib smoke check (E.0) passes on audiolib.io
+
+## R9 — Launch and close-out
+
+**R9-01** Remove `noindex` and the soft-launch `Disallow`; StoryLib sitemap lists
+`https://storylib.io/`. Em submits it in Search Console (F-08).
+
+**R9-02 Drop the `kind` default** (one release after R5 is in production, and
+after confirming no profile was created without `kind` since R5):
+`alter table public.profiles alter column kind drop default;`
+
+> Given the default dropped
+> When an insert into `profiles` omits `kind`
+> Then it fails
+> Test: `npm run test:integration` — new case. Update every other profile
+> insert first: `scripts/test-integration.js`, `scripts/seed-local.mjs`, and any
+> fixture that creates profiles.
+
+**R9-03 Run the Definition of Done (Part G.1)** and record results in
+`docs/parity-checklist.md`.
+
+**R9-04** Update `README.md`, `to-do.md` (add: AudioLib's Libby guide says ebooks
+are skipped, but the CSV export can't be filtered; `identifyBook` in `ai.js` is
+unused), and the memory notes.
+
+## Not in scope
+
+- Cross-app features: seeing or linking the other app's libraries (D-19).
+- Operator scripts in `scripts/` that call Audible (`refresh-metadata.js`,
+  `backfill-covers.js`, `migrate-legacy.js`): they stay audiobook-only. StoryLib
+  users have the in-app Refresh metadata (P-84).
+- Re-branding the Google consent screen (D-13).
+- A social-card image (`og:image`), which AudioLib doesn't have either.
 
 ---
 
-# Appendix — What changed from the 2026-11-25 plan
+# Part F — Owner tasks (Em)
 
-**Dropped**
-- `src/core`, `src/packs`, `src/mcp` directories and the file-assignment table.
-- The pack contract (`defineCollection`, zod validation, `ui.jsx` split, registry).
-- ESLint boundary rules (LINT-01..05) and the core-boundary test.
-- Breaking `App.jsx` into hooks (HOOK-01..05) and the component-test stack with its
-  characterization tests (TEST-06) — they existed to guard that step.
-- Pixel-identical screenshots (VIS pixel diff, fonts, cover routing).
-- Generating a distributable core.
+| ID | Task | Needed by |
+|---|---|---|
+| F-01 | Add the `invariance` CI job (and later the e2e matrix jobs) to branch protection's required checks | end of R0, R6 |
+| F-02 | Confirm/buy **storylib.io**; add it (and `www.`) to the Vercel project | R8 |
+| F-03 | Supabase → Auth → URL configuration: add `https://storylib.io/**` to the redirect allow-list (Site URL stays audiolib.io) | R8 |
+| F-04 | Google Cloud OAuth client: add `https://storylib.io` to authorised JavaScript origins and `storylib.io` to authorised domains | R8 |
+| F-05 | Amazon Associates: add storylib.io to the account's website list (required before Kindle affiliate links go live) | R8 |
+| F-06 | Paste the email templates the agent prepares (D-14) into Supabase → Auth → Email templates | R8 |
+| F-07 | Run the R8 sign-in checklist with a fresh Google account and a fresh email | R8 |
+| F-08 | Submit `storylib.io/sitemap.xml` in Google Search Console | R9 |
+| F-09 | Only if the R4 spike falls back: create a Google Books API key and add it to Vercel env (`GOOGLE_BOOKS_API_KEY`) | R4 |
 
-**Kept, renamed or simplified**
-- Strings file + `t()` (VOCAB) — now in `src/kinds/`.
-- One field list (FIELD) — plain data per kind, no FieldDef schema.
-- Brand resolution and brand object (BRAND) — `src/brand/`.
-- `kind` on `/api/metadata` (PROV) and Libby segment / formats.
-- TEST-09 MCP writable-column snapshot — unchanged.
-- Page-text comparison — kept, without pixels.
-- Phases 2, 3 and 5 — essentially unchanged; Phase 4 swaps "write a pack" for
-  "write the ebook config and add inline branches".
+---
 
-**Moved to "Optional, separate"**
-- The auto-recommender duplicate guard (was HOOK-02).
+# Part G — Measuring done, and the audit log
 
-**Points from the earlier review that still apply:** the Libby-is-shared
-decision; the missing items in the vocabulary table (`profileEmpty`,
-`profileLoadError`); the server can't import `.jsx` (INV-02); the server hardcodes
-formats (PROV-02); `recommended_by` ×3 and `document.title` (BRAND-02); no brand for
-localhost/previews (BRAND-01); `mcp-scope.js` as the authorization boundary
-(TEST-09, FIELD-03); static files beating rewrites and rewrite order (Phase 2);
-auth for a second origin (AUTH-01); the `profiles.kind` default (SCHEMA-03); and
-the duplicate auto-recommendation risk (now optional). Its points about the lint
-rule, core moves, `ai.js`/Holds move order and `App.jsx` decomposition no longer
-apply.
+## G.1 Definition of done
+
+StoryLib is done when **all** of these are true, each measured as stated:
+
+| ID | Criterion | Measure |
+|---|---|---|
+| DOD-1 | Every parity row has a passing check | `test/parity.test.js` green; `docs/parity-checklist.md` shows all 111 P-rows ✓ with the check name |
+| DOD-2 | StoryLib passes the whole suite | CI e2e and mobile matrix green for `storylib`; `npm test` green |
+| DOD-3 | No audiobook vocabulary leaks into StoryLib | R6-07 leak check: 0 findings across all captured pages; R7 ebook MCP snapshots contain none of the words |
+| DOD-4 | StoryLib is blue, not orange | R6-08 colour check: 0 findings |
+| DOD-5 | AudioLib is unchanged | `test:invariance` vs `ebooks-baseline`: 0 text and 0 pixel differences (beyond recorded per-shot tolerances); all R0 snapshots identical; TEST-09 fixture unchanged; every pre-existing test green with only the edits INV-1(c) allows; R8 host bytes identical (`verify-hosts.mjs`) |
+| DOD-6 | AudioLib stayed live and working throughout | Every release's E.0 smoke check recorded as passed in its PR; Vercel runtime errors on audiolib.io for the 7 days after R9 show no new error signature (compare `get_runtime_errors` against the 7 days before R0) |
+| DOD-7 | StoryLib works in production | R8-05 checks pass on storylib.io; a real ebook library is created, a book added via search, a series added, a hold recorded, a recommendation run, stats shown with a pages goal, a share link opened signed out, and an MCP client connected at `storylib.io/api/mcp` and answered `get_taste_profile` |
+| DOD-8 | Differences are exactly the documented ones | Each DIFF-01…13 has a test asserting it, and the leak/colour allow-lists contain only entries traceable to a DIFF or D row |
+| DOD-9 | Data is safe | `verify-ebooks-migration.mjs` row-hash check passed before production; `kind` default dropped (R9-02) and its test green |
+
+## G.2 Audit log (review against Em's expectations)
+
+Review method: for each expectation E1–E5, trace every requirement and check for
+gaps; then check the plan for internal contradictions; then check that an agent
+could act on each release without asking a question. Findings are listed with
+their resolution, all already applied to the text above.
+
+**Pass 1 — findings and resolutions**
+
+| # | Finding | Resolution |
+|---|---|---|
+| 1 | Series lookup had no ebook source (E1) | D-08: Audible series graph matched by title/author + Open Library volumes; measurable spike thresholds; fallback named |
+| 2 | Kindle Unlimited promo copied from Audible would falsely say every book is free (E1, honesty) | D-06 honest wording; R6-03 exact copy |
+| 3 | Sky "reading" chip vs blue accent "recommended" chip nearly identical → degraded StoryLib (E3) | D-04 info token: sky for AudioLib, cyan for StoryLib (measured; teal was rejected as too close to emerald); R1-01, P-24 |
+| 4 | Hard-coded amber values (`#f59e0b` in SeriesModal, `accent-amber-500` in PublicProfile, favicon) would leak orange (E4) | R1-01 replacements; R6-05 StoryLib icons; R6-08 colour check |
+| 5 | Google consent screen can't be branded per app without changing AudioLib's (E2 vs E3 conflict) | D-13: E2 wins; documented as DIFF-12; StoryLib login explains the shared account |
+| 6 | Auth emails are one template for both (E3) | D-14 conditional on user metadata; AudioLib output identical when absent; spike + fallback |
+| 7 | MCP `share_url` and `MCP_URL` hard-coded to audiolib.io (E1) | R1-03 brand values; R7-02 |
+| 8 | Deleting the "last library" guard and default-library selection would count the other app's libraries (E1/E2) | R5-02 filters by brand kind; AudioLib behaviour unchanged for audiobook-only accounts |
+| 9 | Goodreads exports have page counts; ignoring them weakens StoryLib imports (E1) | R4-03 reads "Number of Pages"; `cleanFields` drops it for audiobooks so AudioLib writes are unchanged (TEST-09) |
+| 10 | Libby CSV export has no format column, and AudioLib's guide claims ebooks are skipped (pre-existing inaccuracy) | Spike item 5 decides StoryLib's wording; AudioLib copy left untouched (E2) and the inaccuracy recorded in `to-do.md` (R9-04) |
+| 11 | An ebook token used at audiolib.io would present AudioLib identity with ebook data | D-12 / R7-03 refuse with the right URL |
+| 12 | Feedback couldn't tell the apps apart | D-17 nullable `brand`; AudioLib writes nothing |
+| 13 | Amazon Associates requires each site to be listed | F-05 before R8 |
+| 14 | `kind` default could hide forgotten writes | R9-02 drops it after one release, with a test |
+| 15 | "No change to AudioLib" needed a precise, testable definition | INV-1 (a)–(g) + A.3 exhaustive exception list + R0 baselines |
+
+**Pass 2 — contradiction check**
+
+- INV-1 vs schema changes: resolved by INV-1(g) and A.3-1 (additive, invisible).
+- INV-1 vs entry rename: A.3-2 requires byte-identical served HTML except asset
+  hashes; R8-05 measures it.
+- E3 "nearly identical" vs removed narrator panel: allowed by E1's
+  format-specific exception; DIFF-02 lists it; DOD-8 tests it.
+- D-02 (kind per library) vs D-16 (share page brand from kind, not host):
+  consistent; D-16 adds a redirect so host and kind agree in production.
+- R5-03 keeps the `kind` default while R9-02 drops it: sequential, with the
+  condition stated.
+- R3-03 renames stats internals while INV-1(e) requires byte-identical MCP
+  output: resolved by keeping `minutesEver`/`minutesYear` for the audiobook config.
+
+No open contradictions.
+
+**Pass 2b — second review, against the code (findings and resolutions)**
+
+| # | Finding | Resolution |
+|---|---|---|
+| 16 | Teal (first choice for StoryLib's info hue) measured ΔE 4 / 9 from the emerald READ/available chips | Cyan (≥ 9.9 / ≥ 20 against every chip hue); D-04, DIFF-01, P-24 |
+| 17 | StoryLib email sign-up sent no `emailRedirectTo`, so confirmation links would land on audiolib.io | R8-04 passes it on StoryLib only; AudioLib's call unchanged |
+| 18 | Vercel serves real files before rewrites, so the host rewrite for `/favicon.svg` would never fire | All icon files move under `public/hosts/*` with rewrites for both hosts (A.3-3, R8-02/03) |
+| 19 | The two-project fallback contradicted INV-4 and Em's architecture decision | Fallback replaced with Routing Middleware in the same project |
+| 20 | `<meta name="app-brand">` in `audiolib.html` would break "byte-identical HTML" | Meta only in `storylib.html`; AudioLib is the default brand |
+| 21 | Admin is part of AudioLib: StoryLib feedback and ebook counts would change it | Per-brand filtering of counts and feedback (D-17, R5-02); the account list exception stated in A.3-5 |
+| 22 | The leak check read only visible text; "Start listening to <title>" sits in an `aria-label` | Leak check covers `aria-label`, `title`, `placeholder`, `alt`; R2-02 moves them into strings |
+| 23 | Inserting new e2e steps mid-run would shift later screenshots and fail the invariance job falsely | Steps matched by name; new steps appended or brand-gated (R0) |
+| 24 | Preview deployments use the production database | INV-3 requires a dedicated test account and clean-up |
+| 25 | "Kindle syncs to Goodreads" could not be stated as fact | D-11 now uses the paste importer, with spike item 8 verifying the Amazon page |
+| 26 | Tailwind colours can't be computed under jsdom | R1-01 colour check moved to Playwright; R1-05 adds the component stack for text-level render tests |
+| 27 | An ebook share link on audiolib.io before StoryLib is live would redirect to a domain that doesn't answer yet | Redirect only when the target brand is `live` (set in R8), else "Library not found" |
+| 28 | Dropping the `kind` default would break scripts that insert profiles | R9-02 lists them to update first |
+| 29 | The ebook Crowd empty state would point to an audiobook-only operator script | P-20 points to Settings → Refresh metadata; "Not in scope" lists the scripts |
+| 30 | MCP `list_books` sort value `duration` is audiobook vocabulary | Ebook enum uses `length` (R7-02) |
+
+**Pass 3 — completeness against the code**
+
+Every file in `src/components/`, `src/lib/`, `api/_lib/`, `public/`,
+`index.html` and `vercel.json` maps to at least one P-row or release requirement.
+Checked specifically: `AudiblePromo` (P-75/R6-03), `ImportGuides` (P-79),
+`PasteImport` (P-89), `ImportConfirm` `FIELD_LABELS` (R3-01), `UpdateConfirm`
+(P-82), `ContactModal` (P-33), `Admin` (P-96), `McpTokens` (P-85), `UpNext`
+icons (P-28), `Holds` tooltip (P-48), `HoldModal` (P-49), `SeriesModal` hex
+(P-45), `Landing` mockup covers (P-90), `Login` (P-91), `PublicProfile` (P-93),
+`stats.js` (P-67/R3-03), `libbyStatus.js` (P-25), `csv.js` (P-76/P-80),
+`importBooks.js` (P-83), `importPipeline.js` labels (P-80), `ai.js` prompts
+(P-54/P-81; `identifyBook` is unused and left alone), `metadata.js`/`metadata-core.js`
+(P-97), `mcp-*.js` (P-99…P-104), `admin-core.js` (P-96), `index.css` (R1-01),
+`main.jsx` (R1-02).
+
+**Pass 4 — agent-executability**
+
+Each release names its files, its requirements, an acceptance test per
+requirement, and its rollback. Facts that can only be learned from live services
+are in the R4 spike, each with a threshold and a written fallback, so no release
+waits on a question. Dashboard work is isolated in Part F with the release that
+needs it.
+
+**Pass 5 — consistency sweep.** 111 P-rows numbered without gaps; 13 DIFF rows;
+21 decisions; every R-, D-, F- and DIFF- reference resolves to a definition; no
+stale references to superseded choices (teal, Goodreads sync, two projects).
+
+**Final review:** clean. No gaps, open questions or contradictions remain.
