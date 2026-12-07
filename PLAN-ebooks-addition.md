@@ -3,7 +3,8 @@
 **Status:** final plan, self-reviewed 2026-12-06, then revised the same day with
 the R4 spike results (`docs/ebook-sources-spike.md`) and an independent review
 (`docs/plan-review-2026-12.md`). Every finding from both is applied; see Part G,
-pass 6.
+pass 6. Reviewed again 2026-12-07 against Wiegers' *Checklist for Requirements
+Specification Reviews*; corrections applied, see Part G, pass 8.
 **Audience:** an AI coding agent carrying it out release by release, and Em, who
 owns the tasks that need dashboard access (Part F).
 
@@ -63,10 +64,10 @@ audiolib.io (signed out, signed in, `/share/*`), and for `audiolib.io/api/*`:
 - (f) the set of columns any audiobook write path can write is identical
   (TEST-09);
 - (g) existing database rows keep every value they had. Schema changes are
-  additive only, except the one constraint replacement in A.3-1;
-- (h) auth emails (confirmation, password reset, email change, magic link) for
-  an account with no `signup_brand` render byte-identical to today's hosted
-  templates, exported in R0-08;
+  additive only, except the two constraint replacements in A.3-1;
+- (h) auth emails (confirmation, password reset, email change, magic link,
+  invite) for an account with no `signup_brand` render byte-identical to
+  today's hosted templates, exported in R0-08;
 - (i) every path on audiolib.io returns the same HTTP status it returned in the
   R0-01 route baseline (unknown paths stay 404).
 
@@ -81,7 +82,8 @@ production custom domain serves it; it is reachable only with `?app=storylib` on
 localhost and on `*.vercel.app` deployment URLs, which are linked from nowhere.
 Those deployments use the production database, so manual testing there uses a
 dedicated test account, never a real user's, and its ebook libraries are deleted
-after each release.
+after each release by whoever ran the manual tests (the agent, or Em for F-07
+and F-12), with the deletion noted in that release's PR.
 
 **INV-4 — One codebase, one database, one Vercel project.** No second repo,
 project or database, including as a fallback (see memory: one host, many
@@ -93,13 +95,17 @@ token still reaches exactly one library.
 
 ## A.3 Permitted AudioLib-side differences (the complete list)
 
-None of these is user-visible on AudioLib.
+None of these is visible to an AudioLib user who is not an admin; item 5 is
+visible to admins only.
 
-1. New columns and constraints (R5). Existing rows are untouched. The library
-   name constraint `unique (account_id, name)` becomes
-   `unique (account_id, kind, name)`; every existing row is already unique
-   under the new key, and an AudioLib user still gets today's "A library with
-   that name exists" message for a duplicate among their audiobook libraries.
+1. New columns and constraints (R5). Existing rows are untouched. Two existing
+   constraints are replaced: the library name constraint
+   `unique (account_id, name)` becomes `unique (account_id, kind, name)`
+   (every existing row is already unique under the new key, and an AudioLib
+   user still gets today's "A library with that name exists" message for a
+   duplicate among their audiobook libraries); and the goal-type check on
+   `reading_goals` widens from `('books','hours')` to
+   `('books','hours','pages')`, which every existing row still satisfies.
 2. The HTML entry file is renamed and served through a host rewrite (R8). The
    HTML served on audiolib.io stays byte-identical apart from asset hashes (the
    brand meta tag goes only in StoryLib's entry).
@@ -124,7 +130,8 @@ None of these is user-visible on AudioLib.
 Each decision is final for this plan. "Verify in R4 spike" means the agent must
 confirm a fact against the live service and record the result; each has a
 fallback written in already. One choice is waiting on data, not on a decision:
-D-08's search source, which the Google Books rerun settles (F-09).
+D-08's search source, which the Google Books rerun settles (F-09) by the rule
+written into D-08.
 
 | ID | Decision | Reason |
 |---|---|---|
@@ -135,10 +142,10 @@ D-08's search source, which the Google Books rerun settles (F-09).
 | **D-05** | The audiobook store link (**Audible**) has a counterpart: **Kindle**, an Amazon search limited to Kindle Store (`https://www.amazon.com/s?k=<q>&i=digital-text`), with the same affiliate tag. | Same affiliate account; Kindle is the ebook store |
 | **D-06** | The Audible upsell modal has a counterpart: a **Kindle** modal that links the book on Kindle and mentions the Kindle Unlimited free trial **without claiming the book is in Kindle Unlimited**. Subscriber opt-out: "I'm a Kindle Unlimited subscriber" (`prefs.kindle_unlimited_subscriber`), throttled with its own `localStorage` key `kindle_promo_day`. | Audible credits buy any title; KU covers only part of the catalogue, so the Audible wording would be false for ebooks |
 | **D-07** | The Libby "absent" badge reads **"Kindle only"** on StoryLib (AudioLib: "Audible only"). | Same meaning: the library doesn't lend it, buy it |
-| **D-08** | Ebook metadata comes from **Open Library** search (title, author, cover, year, ISBN, `number_of_pages_median`, subjects → genre, `ratings_average`/`ratings_count`). **Series** come from Audible's series graph matched by title and author, then each volume gets its page count and cover from Open Library. Verify in R4 spike (thresholds in R4). Fallback, if the spike fails its thresholds: Google Books API (with an API key, Em task F-09) for search, and Hardcover's API for series (token, Em task F-10). **Spike 2026-12-06:** Open Library passed top-3 (90%, structured `title=`/`author=` query), pages (84%) and ratings (84%) but failed covers (86–88%); the Google Books rerun needs F-09, and the search source (Open Library alone, or Open Library with Google Books filling covers) is decided when that rerun is recorded (R4-00). Series via Audible passed (series 100%, book number 92% from `sequence`). Ebook series volumes take `position` from the Audible relationship's `sequence`, not `sort`; the audiobook path is unchanged. Audible ratings and Open Library ratings are on different scales (Open Library 0.46★ lower on the same titles), so crowd thresholds are per kind (P-113). | No keyless ebook source has Audible's series data; series of works are the same across formats |
+| **D-08** | Ebook metadata comes from **Open Library** search (title, author, cover, year, ISBN, `number_of_pages_median`, subjects → genre, `ratings_average`/`ratings_count`). **Series** come from Audible's series graph matched by title and author, then each volume gets its page count and cover from Open Library. Verify in R4 spike (thresholds in R4). Fallback, if the spike fails its thresholds: Google Books API (with an API key, Em task F-09) for search, and Hardcover's API for series (token, Em task F-10). **Spike 2026-12-06:** Open Library passed top-3 (90%, structured `title=`/`author=` query), pages (84%) and ratings (84%) but failed covers (86–88%); the Google Books rerun needs F-09, and the search source is decided when that rerun is recorded (R4-00), by the spike's rule: if Google Books passes every item-1 threshold, search uses Google Books; if it also fails covers, each field comes from whichever source scored better on it, the other fills that field's gaps, and the per-field numbers are recorded. Open Library alone is not an outcome of this rule, since it has already failed covers. Series via Audible passed (series 100%, book number 92% from `sequence`). Ebook series volumes take `position` from the Audible relationship's `sequence`, not `sort`; the audiobook path is unchanged. Audible ratings and Open Library ratings are on different scales (Open Library averages 0.46★ lower than Audible on the same titles), so the absolute crowd thresholds are per kind (P-113). | No keyless ebook source has Audible's series data; series of works are the same across formats |
 | **D-09** | Ebooks have a **page count** (`books.page_count`) where audiobooks have a length in minutes. It drives the card, sort, stats, goals and series panels. Goal type `pages`. | Pages are the ebook measure of length |
 | **D-10** | **Narrator** has no ebook counterpart. On StoryLib it is not shown, searched, edited, exported or tallied, and the "Top narrators" panel is omitted. | Narrator is audiobook-only (permitted by E1) |
-| **D-11** | The Audible import (Audible Library Extractor CSV/JSON) has no ebook counterpart. StoryLib accepts Goodreads, StoryGraph, Libby, any CSV via AI mapping, and paste. An Audible file uploaded on StoryLib is refused with a message pointing to AudioLib. Kindle owners get a "How to bring in Kindle books" guide: copy the title list from Amazon's *Manage Your Content and Devices* page and use **Paste a list** (the AI paste importer handles messy text). The guide says to paste **one page of the list at a time**, because the paste importer reads the first 10,000 characters; the importer tells the user when it truncated (P-89). Verify the page and steps in the R4 spike (item 8, run by Em because it needs an Amazon login). | Amazon offers no Kindle library export; the paste importer already exists for exactly this |
+| **D-11** | The Audible import (Audible Library Extractor CSV/JSON) has no ebook counterpart. StoryLib accepts Goodreads, StoryGraph, Libby, any CSV via AI mapping, and paste. An Audible file uploaded on StoryLib is refused, nothing is imported, and the import dialog shows: "This looks like an Audible library export. StoryLib holds ebooks — import audiobooks into AudioLib at audiolib.io." Kindle owners get a "How to bring in Kindle books" guide: copy the title list from Amazon's *Manage Your Content and Devices* page and use **Paste a list** (the AI paste importer handles messy text). The guide says to paste **one page of the list at a time**, because the paste importer reads the first 10,000 characters; the importer tells the user when it truncated (P-89). Verify the page and steps in the R4 spike (item 8, run by Em because it needs an Amazon login). | Amazon offers no Kindle library export; the paste importer already exists for exactly this |
 | **D-12** | MCP: one server code path. `storylib.io/api/mcp` presents StoryLib's identity and instructions; tools keep their **names** but their descriptions, field names and links follow the bound library's kind. A token whose library kind doesn't match the host's brand is refused with an error naming the right URL. Tokens keep the `alib_` prefix on both apps: it is part of the public token format, and changing it would touch `TOKEN_RE` on the AudioLib path. StoryLib's token list shows it, and the R6-07 leak check allow-lists it for that reason. | Tool names are a public contract; mismatched identity would confuse clients |
 | **D-13** | Google sign-in keeps the existing consent screen, which names AudioLib. StoryLib's sign-in page says the account is shared with AudioLib. | Changing the consent screen would change what AudioLib users see (INV-1) |
 | **D-14** | Auth emails branch on `{{ .Data.signup_brand }}`, which StoryLib sends as user metadata at email sign-up. AudioLib's emails render exactly as today when the value is absent. Spike item 6 (2026-12-06, local stack) confirmed the mechanism works. Its limit: `signup_brand` is fixed at sign-up, so password-reset and email-change emails follow the brand the account signed up on (an AudioLib or Google account resetting on storylib.io gets an AudioLib-branded email whose link returns to storylib.io); documented as DIFF-12. Fallback if the hosted project behaves differently: StoryLib users receive the existing AudioLib-branded emails. | Keeps AudioLib emails byte-identical |
@@ -178,7 +185,11 @@ Every surface in the app, from a full read of `src/`, `api/` and `public/` on
 2026-12-06. **Every row is a requirement.** "Same" means StoryLib behaves
 identically, with ebook wording (D-21) and blue styling (D-03). The **Check**
 column names the automated check that proves the StoryLib side (R6 unless noted);
-AudioLib's side is proven by INV-1.
+AudioLib's side is proven by INV-1. **Release ownership:** a row is delivered,
+and its check created, in R6 unless the row or a Part E requirement names an
+earlier release (for example P-24/P-45 in R1, P-17/P-113 in R3, P-97 in R4,
+P-33/P-112 in R5, P-99…P-104 in R7). R0-06 records the owning release for each
+row in `docs/parity-checklist.md`.
 
 ### C.1 Shell and navigation (`src/main.jsx`, `src/App.jsx`)
 
@@ -346,7 +357,7 @@ AudioLib's side is proven by INV-1.
 | P-110 | Stale-response guard on library switch | same | e2e `rapid-library-switch` (R0) |
 | P-111 | Theme and size before first paint | same; brand class too (no flash of amber) | e2e `first-paint-brand` (R1-02) |
 | P-112 | Library names unique per account **and kind** | a duplicate audiobook library name is refused with today's message | an ebook library may share a name with an audiobook library; a duplicate ebook name is refused with the same message | `scripts/test-integration.js` — "library name unique per kind" (R5-01) |
-| P-113 | Crowd thresholds (`config.crowd`): lukewarm note, crowd pick, Crowd filter and its label, agree, gems, contrarian, import crowd fields | today's values (lukewarm < 3.8, crowd pick ≥ 4, Crowd 4.5+, agree ±0.5, gems ≥ +1, contrarian ≥ 0.5) | values calibrated in R4 from the measured +0.46★ offset and re-checked on a held-out sample; same labels with the ebook threshold | `test/crowd.test.js` (R3-05) |
+| P-113 | Crowd thresholds (`config.crowd`): absolute (lukewarm note, crowd pick and nudge, Crowd filter and its label) and relative (agree, gems, contrarian: limits on *your rating − crowd rating*) | today's values (lukewarm < 3.8, crowd pick ≥ 4, Crowd 4.5+, agree ±0.5, gems ≥ +1, contrarian ≥ 0.5) | absolute values lowered by the measured offset (Open Library is 0.46★ below Audible) and re-checked on a held-out sample (R4-00); the filter label shows the ebook value (e.g. "Crowd 4.0+"); relative limits unchanged **(call)** | `test/crowd.test.js` (R3-05) |
 
 ---
 
@@ -377,14 +388,18 @@ src/index.css              accent + info tokens; .brand-storylib overrides them
 - **Theme**: `index.css` defines `--color-accent-*` (amber, unchanged) and new
   `--color-info-*` (sky values, unchanged) in `@theme` (not `@theme inline`, so
   utilities reference the variables); `.brand-storylib` overrides both sets
-  (blue, cyan). Components use `accent-*` and `info-*` classes only.
+  (blue, cyan). Components use `accent-*` and `info-*` classes only. The project
+  is on Tailwind v4, whose built-in palette (sky, cyan, emerald…) is defined in
+  `oklch()`, not hex: `--color-info-*` MUST copy the sky values exactly as the
+  installed `node_modules/tailwindcss/theme.css` defines them, or AudioLib's
+  pixels change. The accent tokens are hex today and stay hex.
 - **Strings**: `t(key, vars)` returns whole sentences; `tRich` handles inline
   `<strong>`. The audiobook file is the reference key set; the ebook file must have
   exactly the same keys (TEST-03).
 - **Fields**: each kind config has `fields` (plain data: key, type, label,
   form control, card slot, csv aliases, export flag, MCP-writable flag). Shared
   columns live in `src/kinds/sharedFields.js`. Every field list in the code
-  derives from these (FIELD-02).
+  derives from these (R3-01).
 - **Server**: `api/_lib/metadata-core.js` takes `kind` and reads
   `kindConfig(kind).metadata` / `.libby`. The MCP server reads `profiles.kind` for
   the bound token and `brandConfig` from the request host.
@@ -424,7 +439,10 @@ step passes, write `<step>.txt` (`document.body.innerText`, whitespace-normalise
 and `<step>.png` (viewport). `scripts/ui-test/compare.mjs` (`npm run
 test:invariance`) checks out tag `ebooks-baseline` into a git worktree, captures
 there and on `HEAD` in the same run, and compares: text byte-identical; PNGs via
-`pixelmatch` (devDependency, with `pngjs`) at threshold 0.
+`pixelmatch` (devDependency, with `pngjs`) at threshold 0. Each tree gets its
+own `npm ci` and its own dev server on its own port (baseline 5174, `HEAD`
+5173), both against the same seeded local Supabase stack, so the two captures
+differ only in code.
 
 R0-01 also records the **route baseline** (INV-1(i)): `scripts/verify-hosts.mjs`
 (created here, extended in R8) requests a fixed list of paths on
@@ -477,7 +495,8 @@ edit, and always fails if `id`, `profile_id`, `account_id`, `created_at` or
 books, switch A→B→C with no waits, assert only C's books show.
 
 **R0-06 Parity checklist.** Create `docs/parity-checklist.md` listing P-01…P-113
-and DIFF-01…13 with an empty status column, to be ticked as releases land. Every
+and DIFF-01…13 with an owning-release column (Part C, "Release ownership") and an
+empty status column, to be ticked as releases land. Every
 row gets a **concrete check**: a file plus a test name, or an e2e step name.
 Where Part C's Check column names a kind of check ("e2e", "unit", "copy check",
 "existing tests", "unit render test") rather than a specific one, the checklist
@@ -511,7 +530,8 @@ is green and required by branch protection (Em task F-01).
 
 **R1-01 Tokens.** Replace every hard-coded amber and sky colour in `src/` with
 tokens: `sky-*` → `info-*` (new `--color-info-*` = Tailwind sky values, every
-shade in use); `#f59e0b` in `SeriesModal.jsx` → `var(--color-accent-500)`;
+shade in use, copied verbatim in `oklch()` from the installed Tailwind theme;
+the cyan overrides are copied the same way); `#f59e0b` in `SeriesModal.jsx` → `var(--color-accent-500)`;
 `accent-amber-500` in `PublicProfile.jsx` → `accent-accent-500`. `amber-*` used
 as a *warning* (lukewarm note) and the landing mockup's window dots stay literal.
 `index.css` gains `.brand-storylib { --color-accent-*: blue; --color-info-*:
@@ -536,11 +556,14 @@ chips and the sparkline's stroke and point fill:
 > When the chips and sparkline are rendered
 > Then audiolib shows emerald / sky / violet / amber / zinc and an amber
 > sparkline; storylib shows emerald / cyan / violet / blue / zinc and a blue one
-> Test: `theme-check.mjs` — "chip colours", "sparkline colour" (P-24, P-45)
+> Test: `theme-check.mjs` — "chip colours", "sparkline colour" (P-24, P-45).
+> Expected values are read from a reference element styled with the Tailwind
+> class itself (e.g. `bg-sky-500`) on the same page, because Chrome reports
+> Tailwind v4 palette colours as `oklch(…)`, not `rgb(…)`; only the hex accent
+> tokens are compared as `rgb(…)` literals.
 
-**R1-05 Component test stack.** Add `vitest`, `jsdom` and
-`@testing-library/react` (devDependencies) and `npm run test:components` (in CI's
-`test` job). The "unit render test" checks in Part C use it from R2 on.
+These two tests use `?app=storylib`, so they pass only once R1-02 is in; R1
+ships as one release.
 
 **R1-02 Brand resolution.** `src/brand/index.js` exports `resolveBrandId()`
 (rules in Part D) and `brandConfig(id)`. `main.jsx` resolves once, sets the
@@ -575,6 +598,10 @@ All three `recommended_by` writes go through `recommendationFields(brand)`.
 **R1-04 Test harness brand switch.** `coverage.mjs` and `mobile-audit.mjs`
 honour `UI_TEST_BRAND` by adding `?app=<brand>` to the first navigation.
 
+**R1-05 Component test stack.** Add `vitest`, `jsdom` and
+`@testing-library/react` (devDependencies) and `npm run test:components` (in CI's
+`test` job). The "unit render test" checks in Part C use it from R2 on.
+
 *Rollback:* revert; no data touched.
 
 ## R2 — Kind config, strings and icons (AudioLib reads identical)
@@ -589,8 +616,8 @@ attributes, moves into `audiobook.strings.js` as a whole sentence and renders
 through `t()`/`tRich()`. Working list: `grep -niE
 "listen|audiobook|narrat|audible|headphone|AudioLib|hours?|runtime|duration"`
 over `src/` (rendered strings only), plus every string named in Part C. Include
-`STATUS_LABEL.wanttoread`, `GENRE_GROUPS` "Young Listeners", the seven
-empty-state strings, wizard placeholder, paste default status, import help, enrich
+`STATUS_LABEL.wanttoread`, `GENRE_GROUPS` "Young Listeners", the ten
+empty-state strings (P-20), wizard placeholder, paste default status, import help, enrich
 label, refresh help, Holds tooltip, HoldModal sentence, UpNext titles, Stats
 titles/labels, Settings subscriber toggle, Landing, Login, PublicProfile,
 McpTokens, MCP promo, Admin affiliate note, AudiblePromo, ImportGuides. Also,
@@ -685,9 +712,15 @@ without one renders none of them.
 crowd-pick nudge (`App.jsx:89, 535, 698`, ≥ 4), the Crowd filter and its label
 ("Crowd 4.5+"), the shared page's equivalents (`PublicProfile.jsx:63, 74`),
 agree (±0.5), gems (≥ +1) and contrarian (≥ 0.5) in `stats.js:65, 80, 96`,
-`SeriesModal.jsx:27`, and the import crowd fields (`importBooks.js:186–189`).
-The audiobook values are today's literals. The ebook values are placeholders
-until R4-00 calibrates them.
+the sparkline's "flat" range (`SeriesModal.jsx:27`, < 0.3), and the import
+summary's crowd picks (`importBooks.js:186–189`, which only requires a rating
+> 0 and has no threshold to calibrate). `config.crowd` separates **absolute**
+thresholds (compared with a crowd rating: lukewarm, crowd pick and nudge, Crowd
+filter) from **relative** ones (compared with a difference of ratings: agree,
+gems, contrarian, flat). The audiobook values are today's literals. The ebook
+absolute values are placeholders until R4-00 calibrates them; the ebook
+relative values equal the audiobook ones **(call)**: they measure how far your
+rating is from the crowd rating the app shows you, so they are not rescaled.
 
 > Given the audiobook config
 > When each threshold is read
@@ -741,8 +774,9 @@ may proceed for everything except the choice of search source.
 **Two calibrations finish R4-00:**
 - **Crowd thresholds (P-113, R3-05).** Open Library ratings run 0.46★ lower than
   Audible's on the same titles (spike 1c), with far fewer at ≥ 4.5. Set each
-  ebook threshold by shifting the audiobook value by the measured offset,
-  rounded to 0.1, then check on a **held-out** 50-title sample (not
+  **absolute** ebook threshold (R3-05) to the audiobook value minus the measured
+  offset, rounded to 0.1 (with today's 0.46: 3.8 → 3.3, 4 → 3.5, 4.5 → 4.0);
+  relative thresholds are not calibrated. Then check on a **held-out** 50-title sample (not
   `docs/ebook-sources-sample.csv`, titles with both an Audible and an Open
   Library rating) that each ebook threshold applied to the Open Library ratings
   selects within ±10 percentage points of the share the audiobook threshold
@@ -792,6 +826,28 @@ structured `title=`/`author=` query. The rules, from the spike:
 - **Shared upstream.** Ebook availability uses the same 24 h client cache and
   40-per-visit cap as audiobooks, because both apps call OverDrive from the same
   servers (R8-05 smoke checks AudioLib's Libby chips).
+- **Series on search results** (P-35 shows series in the result list). An
+  ebook search makes one Audible catalogue search with the same query, in
+  parallel with the search source; a search result gets `series` when its
+  cleaned title and first author match an Audible product's (the spike's item-2
+  matcher), and none otherwise. That is two upstream calls per search, never one
+  per result.
+- **Upstream failures.** A failed, timed-out or 5xx ebook upstream takes
+  today's path: HTTP 502 with `Cache-Control: no-store`, and the client shows
+  the same error and empty states it shows for an Audible failure. An HTTP 429
+  from Open Library or Google Books is retried once after its `Retry-After`
+  (only if that is ≤ 2 s), then treated as a failure. If the series lookup
+  fails but the search source answered, the results return without `series`.
+- **Caching and rate.** Ebook search and series responses carry the same CDN
+  cache header as audiobook ones (`CACHE_CATALOGUE`), so repeated queries from
+  all users don't reach Open Library again; the client's existing search
+  debounce applies unchanged.
+- **Secrets.** `GOOGLE_BOOKS_API_KEY` is read only in `api/_lib/metadata-core.js`
+  on the server; it never appears in a response, a client bundle or a log line.
+  A unit test asserts no response body contains it.
+- **Response time (call).** On the 50-title sample, measured from the server,
+  ebook search answers within 3 s at the 90th percentile; recorded in the spike
+  doc. AudioLib's search time is not affected (separate code path).
 
 > Given `kind` absent or `audiobook`
 > When search, series and availability URLs are built
@@ -805,7 +861,9 @@ structured `title=`/`author=` query. The rules, from the spike:
 > Test: `test/metadata-core.test.js` — "ebook search", "ebook series", "ebook
 > availability", "unknown kind is rejected", "ebook format list pinned", "series
 > drops box sets", "series numbers from sequence", "series stops at 20 s",
-> "non-Latin author not written", "rating null under 10"
+> "non-Latin author not written", "rating null under 10", "search attaches
+> series by title and author", "upstream failure returns 502 no-store", "429
+> retried once", "series failure keeps results", "API key never returned"
 
 **R4-03 Ebook importers.** Goodreads parser reads "Number of Pages" into
 `page_count` (dropped for audiobooks by `cleanFields`); Libby JSON filter takes
@@ -1070,8 +1128,18 @@ F-05 (Amazon Associates site), F-06 (email templates).
 no brand meta, since `audiolib` is the default brand); add `storylib.html` with
 `<meta name="app-brand" content="storylib">`, StoryLib title, description,
 canonical, `og:*`, JSON-LD, icons, and **`<meta name="robots"
-content="noindex">`** for the soft launch. Two Vite inputs. A dev middleware maps
+content="noindex">`** for the soft launch. A dev middleware maps
 `/` and SPA paths to `audiolib.html`, or `storylib.html` with `?app=storylib`.
+
+A single Vite build with two HTML inputs can split shared code into extra
+chunks and add `<link rel="modulepreload">` tags to `audiolib.html`, which
+would break A.3-2 ("identical apart from asset hashes"). Before merging, build
+both ways and diff the built `audiolib.html` against today's built
+`index.html` with hashes normalised. If the diff shows anything but hashes,
+build the two entries in two passes instead (`npm run build` runs
+`vite build` for `audiolib.html`, then a second `vite build` for
+`storylib.html` with `emptyOutDir: false`), so AudioLib's output comes from a
+single-entry build as today.
 
 **R8-02 Host files.** Move `public/robots.txt`, `sitemap.xml`, `favicon.svg`,
 `favicon.ico`, `apple-touch-icon.png` and `icon-512.png` to
@@ -1104,7 +1172,13 @@ AudioLib's icon URLs are unchanged (the MCP `SERVER_INFO` icons and
 (Vercel domain settings). Before merging, test on a preview deployment that `/`,
 `/signin`, `/share/<id>`, `/robots.txt`, `/sitemap.xml`, each icon URL,
 `/api/metadata?q=dune`, `/api/mcp` (POST) and `/v1/messages` answer correctly;
-then after merge, on both production hosts.
+then after merge, on both production hosts. A `*.vercel.app` preview URL never
+matches `host = storylib.io`, so it tests only the AudioLib rules. To test the
+StoryLib rules before merge, storylib.io is first assigned to the R8 branch's
+preview deployments (Vercel → Domains → assign to Git branch, F-02), the same
+URL list is run against it, and only then is the domain moved to production.
+The soft-launch `noindex` and `Disallow: /` are already in place, so this does
+not break INV-3's intent.
 
 **Fallback, same project** (if host-conditioned rewrites misbehave in the
 preview test): a root `middleware.js` (Vercel Routing Middleware) that rewrites
@@ -1138,6 +1212,14 @@ change once F-03/F-04 are done.
 > the email (if D-14 passed) is StoryLib-branded
 > Test: manual checklist in the PR, owner Em (F-07)
 
+> Given the branching templates pasted into the hosted project (F-06)
+> When a password reset is requested for an AudioLib account with no
+> `signup_brand`
+> Then the received email's HTML body equals the R0-08 export rendered for that
+> account, apart from the token and link values (INV-1(h) on the hosted
+> project, not only the local stack)
+> Test: manual check in the PR, owner Em (F-07)
+
 > Then the AudioLib smoke check (E.0) passes on audiolib.io, including Libby
 chips still populating (OverDrive is now called for both apps, RA-5)
 
@@ -1146,8 +1228,12 @@ chips still populating (OverDrive is now called for both apps, RA-5)
 **R9-01** Remove `noindex` and the soft-launch `Disallow`; StoryLib sitemap lists
 `https://storylib.io/`. Em submits it in Search Console (F-08).
 
-**R9-02 Drop the `kind` default** (one release after R5 is in production, and
-after confirming no profile was created without `kind` since R5):
+**R9-02 Drop the `kind` default**, when both hold: R5-02 has been in
+production for at least 14 days (so browser tabs still running a pre-R5 bundle
+have reloaded), and a search of `src/`, `api/`, `scripts/` and `test/` shows
+every insert into `profiles` sends `kind`. While the default exists, a missing
+`kind` can't be detected from the data, so the check is on the code, not the
+rows:
 `alter table public.profiles alter column kind drop default;`
 
 > Given the default dropped
@@ -1176,6 +1262,12 @@ notes. None of these is fixed under this plan (E2).
   users have the in-app Refresh metadata (P-84).
 - Re-branding the Google consent screen (D-13).
 - A social-card image (`og:image`), which AudioLib doesn't have either.
+- Localisation. StoryLib is English-only and uses the US Amazon store
+  (amazon.com, the same affiliate tag), as AudioLib does. Numbers it formats
+  (page counts, totals) use `en-US` grouping ("12,345 pages") whatever the
+  browser locale, so tests are deterministic. Non-English works are handled
+  only as far as R4-02's translations rule; Libby works with any library code,
+  as today.
 
 ---
 
@@ -1184,12 +1276,12 @@ notes. None of these is fixed under this plan (E2).
 | ID | Task | Needed by |
 |---|---|---|
 | F-01 | Add the `invariance` CI job (and later the e2e matrix jobs) to branch protection's required checks | end of R0, R6 |
-| F-02 | Confirm/buy **storylib.io**; add it (and `www.`) to the Vercel project | R8 |
+| F-02 | Confirm/buy **storylib.io**; add it (and `www.`) to the Vercel project, first assigned to the R8 branch for the pre-merge host test (R8-03), then to production | R8 |
 | F-03 | Supabase → Auth → URL configuration: add `https://storylib.io/**` to the redirect allow-list (Site URL stays audiolib.io) | R8 |
 | F-04 | Google Cloud OAuth client: add `https://storylib.io` to authorised JavaScript origins and `storylib.io` to authorised domains | R8 |
 | F-05 | Amazon Associates: add storylib.io to the account's website list (required before Kindle affiliate links go live) | R8 |
 | F-06 | Step 0: export today's hosted auth email templates into `supabase/templates/audiolib/` (R0-08). Then: paste the branching templates the agent prepares (D-14) into Supabase → Auth → Email templates | R0 (step 0), R8 |
-| F-07 | Run the R8 sign-in checklist with a fresh Google account and a fresh email | R8 |
+| F-07 | Run the R8 sign-in checklist with a fresh Google account and a fresh email, and the AudioLib password-reset email check (R8-05) | R8 |
 | F-08 | Submit `storylib.io/sitemap.xml` in Google Search Console | R9 |
 | F-09 | Create a Google Books API key and add it to Vercel env (`GOOGLE_BOOKS_API_KEY`). **Now required**: the spike's cover result (86–88%) missed its threshold, so the Google Books rerun decides the search source | R4 |
 | F-10 | Only if series ever falls back to Hardcover (D-08): create a Hardcover API token and add it to Vercel env (`HARDCOVER_TOKEN`). Not needed today (series passed) | R4, if needed |
@@ -1372,6 +1464,45 @@ Admin counts without paging, series numbers from `sort`) are recorded for
 **Pass 7 — consistency sweep after pass 6.** 113 P-rows numbered without gaps;
 13 DIFF rows; 21 decisions; F-01…F-13; INV-1 (a)–(i); every new R-, D-, F- and
 P- reference resolves to a definition.
+
+**Pass 8 — requirements checklist review (2026-12-07).** Checked against Karl
+Wiegers' *Checklist for Requirements Specification Reviews* (organization and
+completeness, correctness, quality attributes, traceability, special issues),
+with each code citation checked against the repository. Line numbers,
+constraint names, `TABLES`, prefs storage (JSON in `user_settings.settings`, so
+no migration needed for the ebook prefs) and `reading_goals` scoping (per
+library, so goals don't collide across apps) were confirmed correct. Findings:
+
+| # | Checklist item | Finding | Resolution |
+|---|---|---|---|
+| CL-1 | Conflicts | INV-1(g) and A.3-1 allowed "one" constraint replacement; R5-01 replaces two (also `reading_goals_goal_type_check`) | INV-1(g), A.3-1 name both |
+| CL-2 | Conflicts | A.3 said no exception is user-visible, but A.3-5 is visible to admins | A.3 intro reworded |
+| CL-3 | Conflicts | INV-1(h) listed four auth emails, R0-08 five (invite) | INV-1(h) adds invite |
+| CL-4 | Conflicts | R2-02 said "seven" empty-state strings; P-20 says ten | R2-02 says ten |
+| CL-5 | Conflicts | D-08 offered "Open Library alone" as a search outcome; the spike's own rule says Google Books if it passes, else best source per field, and Open Library has already failed covers | D-08 states the spike's rule |
+| CL-6 | Cross-references | Part D cited `FIELD-02`, which is defined nowhere | Now cites R3-01 |
+| CL-7 | Organization | R1-05 sat between R1-01 and R1-02; R1-01's tests silently depend on R1-02 | R1-05 moved; dependency stated |
+| CL-8 | Algorithms defined | "Shift each threshold by the offset" is undefined for agree/gems/contrarian, which limit *your rating − crowd rating*, not a rating; the offset direction was not stated | R3-05 splits absolute and relative thresholds; R4-00 lowers absolute ones (worked values); relative ones unchanged **(call)**; P-113, D-08 |
+| CL-9 | Algorithms defined | How an ebook search result gets its series (P-35) was not defined | R4-02 "Series on search results" |
+| CL-10 | Error conditions | No behaviour for Open Library / Google Books failure, 429 or partial failure | R4-02 "Upstream failures", with tests |
+| CL-11 | Error messages | The refused-Audible-file message had no text, yet R6-07 allow-lists it | D-11 gives the text |
+| CL-12 | Feasible within constraints | Tailwind v4 defines sky/cyan in `oklch()`; hex "sky values" would change AudioLib's pixels, and the colour test's expected `rgb()` values can't match `oklch()` | Part D, R1-01: copy oklch verbatim; test compares against a reference element |
+| CL-13 | Feasible within constraints | A two-input Vite build can add `modulepreload` tags to `audiolib.html`, breaking A.3-2 | R8-01: diff before merge; two-pass build if needed |
+| CL-14 | Verifiable | R8-03's preview test can't exercise `host = storylib.io` rules on `*.vercel.app` | R8-03, F-02: assign storylib.io to the R8 branch first |
+| CL-15 | Verifiable | R9-02's "no profile created without `kind`" can't be seen while the default fills it in | R9-02: 14 days plus a code search |
+| CL-16 | Verifiable | INV-1(h) was only checked on the local stack | R8-05 hosted password-reset check (F-07) |
+| CL-17 | Adequate basis for design | R0-01 didn't say how two trees are served at once | R0-01: separate `npm ci`, ports, shared seed stack |
+| CL-18 | Priority / traceability | P-rows had no owning release | Part C "Release ownership"; R0-06 column |
+| CL-19 | Performance | No response-time target or upstream caching for ebook search; Open Library's rate limit applies to all users' traffic from the servers together, not to each user | R4-02 caching and a 3 s p90 target **(call)** |
+| CL-20 | Security | The new Google Books key had no handling rule | R4-02 "Secrets", with a test |
+| CL-21 | Internationalization | Not addressed | "Not in scope": English-only, US store, `en-US` numbers |
+| CL-22 | Missing owner | INV-3's test-data clean-up had no owner | INV-3 names one |
+
+Left as they are, for Em to decide: the new paths `audiolib.io/storylib.html`
+and `/hosts/*` answer 200 after R8 (INV-1(i) covers only the baseline list, so
+this is allowed, but it serves StoryLib under the AudioLib domain); and R7-03
+answers a kind mismatch with 401, which some MCP clients treat as "sign in
+again" — 403 may suit better.
 
 **Status:** no contradictions known. Not yet ready past R3: R4's search source
 waits on the Google Books rerun (F-09), the crowd and genre calibrations, and
