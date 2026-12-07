@@ -4,7 +4,9 @@
 the R4 spike results (`docs/ebook-sources-spike.md`) and an independent review
 (`docs/plan-review-2026-12.md`). Every finding from both is applied; see Part G,
 pass 6. Reviewed again 2026-12-07 against Wiegers' *Checklist for Requirements
-Specification Reviews*; corrections applied, see Part G, pass 8.
+Specification Reviews*; corrections applied, see Part G, pass 8. Em decided
+the ebook catalogue the same day: Google Books alone, if it meets the targets
+(D-08; Part G, pass 9).
 **Audience:** an AI coding agent carrying it out release by release, and Em, who
 owns the tasks that need dashboard access (Part F).
 
@@ -142,7 +144,7 @@ written into D-08.
 | **D-05** | The audiobook store link (**Audible**) has a counterpart: **Kindle**, an Amazon search limited to Kindle Store (`https://www.amazon.com/s?k=<q>&i=digital-text`), with the same affiliate tag. | Same affiliate account; Kindle is the ebook store |
 | **D-06** | The Audible upsell modal has a counterpart: a **Kindle** modal that links the book on Kindle and mentions the Kindle Unlimited free trial **without claiming the book is in Kindle Unlimited**. Subscriber opt-out: "I'm a Kindle Unlimited subscriber" (`prefs.kindle_unlimited_subscriber`), throttled with its own `localStorage` key `kindle_promo_day`. | Audible credits buy any title; KU covers only part of the catalogue, so the Audible wording would be false for ebooks |
 | **D-07** | The Libby "absent" badge reads **"Kindle only"** on StoryLib (AudioLib: "Audible only"). | Same meaning: the library doesn't lend it, buy it |
-| **D-08** | Ebook metadata comes from **Open Library** search (title, author, cover, year, ISBN, `number_of_pages_median`, subjects → genre, `ratings_average`/`ratings_count`). **Series** come from Audible's series graph matched by title and author, then each volume gets its page count and cover from Open Library. Verify in R4 spike (thresholds in R4). Fallback, if the spike fails its thresholds: Google Books API (with an API key, Em task F-09) for search, and Hardcover's API for series (token, Em task F-10). **Spike 2026-12-06:** Open Library passed top-3 (90%, structured `title=`/`author=` query), pages (84%) and ratings (84%) but failed covers (86–88%); the Google Books rerun needs F-09, and the search source is decided when that rerun is recorded (R4-00), by the spike's rule: if Google Books passes every item-1 threshold, search uses Google Books; if it also fails covers, each field comes from whichever source scored better on it, the other fills that field's gaps, and the per-field numbers are recorded. Open Library alone is not an outcome of this rule, since it has already failed covers. Series via Audible passed (series 100%, book number 92% from `sequence`). Ebook series volumes take `position` from the Audible relationship's `sequence`, not `sort`; the audiobook path is unchanged. Audible ratings and Open Library ratings are on different scales (Open Library averages 0.46★ lower than Audible on the same titles), so the absolute crowd thresholds are per kind (P-113). | No keyless ebook source has Audible's series data; series of works are the same across formats |
+| **D-08** | **Em's decision, 2026-12-07: the ebook catalogue is Google Books alone** (Books API with a key, F-09): search, title, author, cover, year, ISBN, page count, categories → genre, `averageRating`/`ratingsCount`. **Series** come from Audible's series graph matched by title and author (no catalogue has Audible's series data), then each volume gets its page count and cover from Google Books. "Alone" holds if the R4-00 rerun of Google Books on the same 50-title sample meets **every** target: right work in the top 3 ≥ 90%, page count ≥ 80%, cover ≥ 90%, ratings ≥ 50%, and series-volume page counts ≥ 70%. For each target it misses, Open Library is added **for that field only**, to fill Google Books' gaps; the per-field numbers are recorded and Em is told which fields needed it. If Google Books misses the top-3 search target itself, the agent stops and asks Em. **Spike 2026-12-06** (Open Library, for reference): top-3 90%, pages 84%, ratings 84%, covers 86–88% (failed). Series via Audible passed (series 100%, book number 92% from `sequence`). Ebook series volumes take `position` from the Audible relationship's `sequence`, not `sort`; the audiobook path is unchanged. Catalogue ratings and Audible ratings are on different scales (Open Library averaged 0.46★ below Audible; Google Books' offset is measured in the rerun), so the absolute crowd thresholds are per kind (P-113). | One keyed API built for apps, rather than a free service whose terms say it is "not intended to serve as a data backend for third-party services"; Google Books also fills the cover gap that failed Open Library |
 | **D-09** | Ebooks have a **page count** (`books.page_count`) where audiobooks have a length in minutes. It drives the card, sort, stats, goals and series panels. Goal type `pages`. | Pages are the ebook measure of length |
 | **D-10** | **Narrator** has no ebook counterpart. On StoryLib it is not shown, searched, edited, exported or tallied, and the "Top narrators" panel is omitted. | Narrator is audiobook-only (permitted by E1) |
 | **D-11** | The Audible import (Audible Library Extractor CSV/JSON) has no ebook counterpart. StoryLib accepts Goodreads, StoryGraph, Libby, any CSV via AI mapping, and paste. An Audible file uploaded on StoryLib is refused, nothing is imported, and the import dialog shows: "This looks like an Audible library export. StoryLib holds ebooks — import audiobooks into AudioLib at audiolib.io." Kindle owners get a "How to bring in Kindle books" guide: copy the title list from Amazon's *Manage Your Content and Devices* page and use **Paste a list** (the AI paste importer handles messy text). The guide says to paste **one page of the list at a time**, because the paste importer reads the first 10,000 characters; the importer tells the user when it truncated (P-89). Verify the page and steps in the R4 spike (item 8, run by Em because it needs an Amazon login). | Amazon offers no Kindle library export; the paste importer already exists for exactly this |
@@ -171,7 +173,7 @@ Everything not on this list must match (E3). The R6 tests assert each one.
 | DIFF-06 | Audible upsell modal | Kindle modal (honest KU wording) | D-06 |
 | DIFF-07 | "Audible only" Libby badge | "Kindle only" | D-07 |
 | DIFF-08 | Audible import + guide | Kindle-via-paste guide; Audible files refused | D-11 |
-| DIFF-09 | Audiobook catalogue (Audible) | Ebook catalogue (Open Library + series) | D-08 |
+| DIFF-09 | Audiobook catalogue (Audible) | Ebook catalogue (Google Books + Audible series) | D-08 |
 | DIFF-10 | Audio icons | Book icons | D-20 |
 | DIFF-11 | Listening vocabulary | Reading vocabulary | D-21 |
 | DIFF-12 | — | Google consent screen names AudioLib; password-reset and email-change emails follow the brand the account signed up on | D-13, D-14 |
@@ -270,7 +272,7 @@ row in `docs/parity-checklist.md`.
 | P-53 | Prompt box, Find, headline, note, errors with "Try again" | as today | same | e2e (stubbed AI) |
 | P-54 | Recommendation engine system prompt | "audiobook recommendation engine… listen exclusively on Audible… real, well-known audiobooks" | "ebook recommendation engine… read ebooks on Kindle and Libby… real, well-known books available as ebooks" | unit prompt snapshot (both) |
 | P-55 | Audience guardrails (adult / teens / children) | audiobook wording | ebook wording | unit |
-| P-56 | Public rating + "polarizing" per pick | Audible ratings | Open Library ratings, stored only when ≥ 10 ratings (`goodreads_rating` null otherwise); polarizing when the 1–2★ share ≥ 12% of ≥ 200 ratings (if the distribution is available, else never); tooltip "Readers either love this or hate it…" | unit |
+| P-56 | Public rating + "polarizing" per pick | Audible ratings | Google Books ratings (D-08), stored only when ≥ 10 ratings (`goodreads_rating` null otherwise); polarizing when the 1–2★ share ≥ 12% of ≥ 200 ratings (if the distribution is available, else never); tooltip "Readers either love this or hate it…" | unit |
 | P-57 | Pick badges: Libby status / "LIBBY ↗" setup / AUDIBLE ↗ | as today | KINDLE ↗ | e2e |
 | P-58 | Libby setup dialog | as today | same | e2e |
 | P-59 | Add button | "Want to Listen" | "Want to Read" | e2e |
@@ -308,7 +310,7 @@ row in `docs/parity-checklist.md`.
 | P-81 | AI column mapping (field list) and row repair | includes narrator, duration_minutes | includes page_count, not narrator/duration | unit prompt snapshot |
 | P-82 | Import confirm / update confirm / triage ("haven't listened to yet") | as today | "…haven't read yet" | e2e (fixture CSV) |
 | P-83 | Smart-merge fill fields | narrator, duration_minutes, … | page_count, … | unit `mergeBook(ebook)` |
-| P-84 | Refresh metadata | "Searches Audible… narrators, durations…"; fills narrator, duration, year, cover, ASIN, rating | "Searches the ebook catalogue… page counts…"; fills page_count, year, cover, ISBN, rating; waits ≥ 1 s between Open Library lookups (≥ 0.34 s once identified, R4-00 item 7) | unit + e2e (stub) |
+| P-84 | Refresh metadata | "Searches Audible… narrators, durations…"; fills narrator, duration, year, cover, ASIN, rating | "Searches the ebook catalogue… page counts…"; fills page_count, year, cover, ISBN, rating; paced to the Google Books quota (R4-00 item 7) | unit + e2e (stub) |
 | P-85 | Connect an AI assistant (tokens) | URL `audiolib.io/api/mcp`, CLI name `audiolib`, "listen" | `storylib.io/api/mcp`, `storylib`, "read" | unit render |
 | P-86 | Delete library (blocked for the last one) | counts audiobook libraries | counts ebook libraries | e2e |
 | P-87 | Account: email, sign out, OK | as today | same | e2e |
@@ -319,7 +321,7 @@ row in `docs/parity-checklist.md`.
 
 | ID | Surface | AudioLib | StoryLib | Check |
 |---|---|---|---|---|
-| P-90 | Landing page (nav, hero, mockup, integrations, borrow-or-buy, bring-your-own-AI, features, how it works, CTA, footer) | as today | same sections, ebook copy, Kindle, Open Library cover art in the mockup, blue | e2e `landing-page` + leak check |
+| P-90 | Landing page (nav, hero, mockup, integrations, borrow-or-buy, bring-your-own-AI, features, how it works, CTA, footer) | as today | same sections, ebook copy, Kindle, catalogue cover art in the mockup, blue | e2e `landing-page` + leak check |
 | P-91 | Login: email/password, sign-up (or "sign-ups disabled"), reset, Google | audiobook tagline; sign-up sends no redirect, so confirmation links go to the Site URL (audiolib.io) | "An ebook bookshelf and recommendation librarian"; shared-account note (D-13); sign-up sends `emailRedirectTo` = storylib origin and `signup_brand` (R8-04) | e2e `signup-form-renders`; R8 manual sign-up |
 | P-92 | Password recovery dialog | as today | same | e2e |
 | P-93 | Shared library page: header brand, Library/Stats tabs, filters, views, book detail ("Narrated by", length, Audible), add to my library (library picker), affiliate footer | as today | StoryLib chrome; no narrator; pages; Kindle; picker lists ebook libraries only; cross-domain redirect (D-16) | e2e `share-*` |
@@ -357,7 +359,7 @@ row in `docs/parity-checklist.md`.
 | P-110 | Stale-response guard on library switch | same | e2e `rapid-library-switch` (R0) |
 | P-111 | Theme and size before first paint | same; brand class too (no flash of amber) | e2e `first-paint-brand` (R1-02) |
 | P-112 | Library names unique per account **and kind** | a duplicate audiobook library name is refused with today's message | an ebook library may share a name with an audiobook library; a duplicate ebook name is refused with the same message | `scripts/test-integration.js` — "library name unique per kind" (R5-01) |
-| P-113 | Crowd thresholds (`config.crowd`): absolute (lukewarm note, crowd pick and nudge, Crowd filter and its label) and relative (agree, gems, contrarian: limits on *your rating − crowd rating*) | today's values (lukewarm < 3.8, crowd pick ≥ 4, Crowd 4.5+, agree ±0.5, gems ≥ +1, contrarian ≥ 0.5) | absolute values lowered by the measured offset (Open Library is 0.46★ below Audible) and re-checked on a held-out sample (R4-00); the filter label shows the ebook value (e.g. "Crowd 4.0+"); relative limits unchanged **(call)** | `test/crowd.test.js` (R3-05) |
+| P-113 | Crowd thresholds (`config.crowd`): absolute (lukewarm note, crowd pick and nudge, Crowd filter and its label) and relative (agree, gems, contrarian: limits on *your rating − crowd rating*) | today's values (lukewarm < 3.8, crowd pick ≥ 4, Crowd 4.5+, agree ±0.5, gems ≥ +1, contrarian ≥ 0.5) | absolute values lowered by the measured offset of the catalogue's ratings below Audible's (D-08) and re-checked on a held-out sample (R4-00); the filter label shows the ebook value (e.g. "Crowd 4.0+"); relative limits unchanged **(call)** | `test/crowd.test.js` (R3-05) |
 
 ---
 
@@ -736,7 +738,10 @@ services, with a fixed sample of 50 ebook titles (25 standalone, 25 in series,
 mixed genres and eras; list committed with the doc):
 1. Open Library search: top-3 contains the right work for ≥ 90%; page count
    present for ≥ 80%; cover for ≥ 90%; ratings present for ≥ 50%; check whether
-   `ratings_count_1`…`_5` are returned.
+   `ratings_count_1`…`_5` are returned. **Rerun with Google Books** (F-09), same
+   sample, same thresholds, using a structured `intitle:`/`inauthor:` query; also
+   measure each series volume's page count from Google Books (target ≥ 70%, as in
+   item 2). The results decide D-08: Google Books alone if every target is met.
 2. Series via Audible: for the 25 series titles, the series name is correct, and
    the book's number (from `sequence`) is correct, for ≥ 80%; each volume gets a
    page count from Open Library for ≥ 70%.
@@ -752,10 +757,12 @@ mixed genres and eras; list committed with the doc):
    `ebook`); whether the CSV export carries any format signal.
 6. Supabase email templates: `{{ .Data.signup_brand }}` renders in a test project
    (D-14).
-7. Open Library's usage terms and rate limits for server-side use (measured:
-   1 req/s, or 3 req/s for requests that identify themselves). Set a
-   `User-Agent` naming StoryLib and a role contact address Em chooses (F-11);
-   never a personal address.
+7. Catalogue usage terms and limits for server-side use. Google Books: record
+   the key's daily and per-minute quota from Google Cloud Console and the
+   attribution the terms require. Open Library (measured: 1 req/s, or 3 req/s
+   for requests that identify themselves) matters only if D-08 adds it for a
+   field; then set a `User-Agent` naming StoryLib and a role contact address Em
+   chooses (F-11), never a personal address.
 8. Kindle guide (D-11), run by Em because it needs an Amazon login (F-12): the current URL of Amazon's *Manage Your Content and
    Devices* book list, and that copying its visible list into **Paste a list**
    yields correct titles for a 20-book sample (≥ 90% identified).
@@ -763,28 +770,31 @@ mixed genres and eras; list committed with the doc):
 If 1 or 2 miss a threshold, switch to the fallback in D-08 and re-run the same
 test with the same sample. Record every number.
 
-**Spike results, 2026-12-06** (`docs/ebook-sources-spike.md`): item 1 passed
-except covers (86–88%), so the Google Books rerun is required (F-09), and R4-02's
-search work waits for it; item 2 passed; items 3, 4, 6 and 7 passed with the corrections
+**Spike results, 2026-12-06** (`docs/ebook-sources-spike.md`): item 1 (Open
+Library) passed except covers (86–88%); Em has since chosen Google Books alone
+(D-08), so the Google Books rerun (F-09) is required, and R4-02's catalogue work
+waits for it; item 2 passed; items 3, 4, 6 and 7 passed with the corrections
 written into items 3, 4 and 7 above; item 5 is partly confirmed (the CSV has no
 format column; the JSON `cover.format` value comes from a third-party parser, not
 a real export) and is pending (F-13); item 8 is pending (F-12). R4-02 and R4-03
-may proceed for everything except the choice of search source.
+may proceed for everything except the catalogue calls themselves.
 
 **Two calibrations finish R4-00:**
-- **Crowd thresholds (P-113, R3-05).** Open Library ratings run 0.46★ lower than
-  Audible's on the same titles (spike 1c), with far fewer at ≥ 4.5. Set each
+- **Crowd thresholds (P-113, R3-05).** Measure how far the catalogue's ratings
+  (D-08) run below Audible's on the same titles (Open Library: 0.46★, spike 1c;
+  Google Books: measured in the rerun). Set each
   **absolute** ebook threshold (R3-05) to the audiobook value minus the measured
-  offset, rounded to 0.1 (with today's 0.46: 3.8 → 3.3, 4 → 3.5, 4.5 → 4.0);
+  offset, rounded to 0.1 (with an offset of 0.46: 3.8 → 3.3, 4 → 3.5, 4.5 → 4.0);
   relative thresholds are not calibrated. Then check on a **held-out** 50-title sample (not
-  `docs/ebook-sources-sample.csv`, titles with both an Audible and an Open
-  Library rating) that each ebook threshold applied to the Open Library ratings
+  `docs/ebook-sources-sample.csv`, titles with both an Audible and a catalogue
+  rating) that each ebook threshold applied to the catalogue ratings
   selects within ±10 percentage points of the share the audiobook threshold
   selects from the Audible ratings of the same titles. Record the values in
   `ebook.js` and the spike doc.
-- **Genre mapping.** An ebook subject mapping (Open Library subjects →
+- **Genre mapping.** An ebook subject mapping (Google Books categories →
   `GENRE_PATTERNS` groups), validated on the same held-out sample at ≥ 70%
-  exact. The spike measured 38% with the audiobook patterns. Until a mapping
+  exact. The spike measured 38% with the audiobook patterns on Open Library
+  subjects. Until a mapping
   passes, StoryLib leaves genre unset on auto-fill, as AudioLib does when
   Audible has none.
 
@@ -798,9 +808,10 @@ Unknown `kind` → 400.
 implement D-08 and the spike's findings, returning the same result shape as the
 audiobook path (`asin` null; `narrator` and `duration_minutes` null;
 `page_count` set; `public_rating` `{ average, count, polarizing }` or null, and
-null when Open Library has fewer than 10 ratings; `series` `{ asin, title,
-position }` where `asin` is an opaque series id). Search uses Open Library's
-structured `title=`/`author=` query. The rules, from the spike:
+null when the catalogue has fewer than 10 ratings; `series` `{ asin, title,
+position }` where `asin` is an opaque series id). Search uses the catalogue chosen
+under D-08 (Google Books' structured `intitle:`/`inauthor:` query; Open
+Library's `title=`/`author=` only for a field D-08 assigns it). The rules, from the spike:
 
 - **Volume identity.** Ebook series volumes carry `id` = the Audible product
   ASIN, used only as a list key, and `asin: null`, because an Audible ASIN
@@ -814,14 +825,14 @@ structured `title=`/`author=` query. The rules, from the spike:
   collection / dramatisation patterns; duplicates by cleaned title keep the
   first. Placeholder titles ("Untitled …") are dropped by title as well.
 - **Title cleaning.** Titles drawn from Audible strip a trailing parenthetical
-  and a trailing `: <series>, Book N` before display, storage and the Open
-  Library lookup (`cleanAudibleTitle`, from
+  and a trailing `: <series>, Book N` before display, storage and the
+  catalogue lookup (`cleanAudibleTitle`, from
   `scripts/spike/02b-series-rescore.mjs`).
 - **Translations.** When the matched work's first author has no Latin letters,
   use the author the user typed (search) or the Audible author (series); never
   write a non-Latin author name over a Latin one.
 - **Time budget.** `api/metadata.js` allows 30 s. Per-volume page lookups for a
-  series run at ≤ 3 req/s (identified) and stop at 20 s; volumes not reached
+  series run within the catalogue's rate limit (R4-00 item 7) and stop at 20 s; volumes not reached
   return `page_count: null`, and Refresh metadata fills them later.
 - **Shared upstream.** Ebook availability uses the same 24 h client cache and
   40-per-visit cap as audiobooks, because both apps call OverDrive from the same
@@ -840,7 +851,7 @@ structured `title=`/`author=` query. The rules, from the spike:
   fails but the search source answered, the results return without `series`.
 - **Caching and rate.** Ebook search and series responses carry the same CDN
   cache header as audiobook ones (`CACHE_CATALOGUE`), so repeated queries from
-  all users don't reach Open Library again; the client's existing search
+  all users don't reach the catalogue again; the client's existing search
   debounce applies unchanged.
 - **Secrets.** `GOOGLE_BOOKS_API_KEY` is read only in `api/_lib/metadata-core.js`
   on the server; it never appears in a response, a client bundle or a log line.
@@ -872,10 +883,10 @@ checked (F-13), so the guide doesn't promise it); a Libby **CSV** into an ebook 
 always goes through the import preview (it imports directly today), so borrowed
 audiobooks can be unticked; `detectImportFormat` results for Audible files are
 refused under the ebook config with the D-11 message. On the ebook config,
-Refresh metadata and import enrichment wait ≥ 1 s between Open Library lookups
-(≥ 0.34 s once identified); the audiobook pacing (180 ms) is unchanged. The
-server's Open Library requests send the F-11 `User-Agent`; Audible requests keep
-today's.
+Refresh metadata and import enrichment are paced to stay within the
+catalogue's quota (R4-00 item 7; if D-08 adds Open Library for a field, ≥ 1 s
+between its lookups, or ≥ 0.34 s with the F-11 `User-Agent`); the audiobook
+pacing (180 ms) is unchanged, and Audible requests keep today's `User-Agent`.
 
 *Rollback:* revert. No client sends `kind=ebook` yet.
 
@@ -993,7 +1004,7 @@ Content and Devices on Amazon, copy your book list one page at a time, then use
 Paste a list — the librarian sorts out the titles." with the URL and steps
 verified in spike item 8; Libby: the P-79 wording);
 StoryLib `Landing` (same sections and layout as AudioLib's, ebook copy,
-Kindle, Open Library cover art); Login tagline and shared-account note (D-13).
+Kindle, catalogue cover art); Login tagline and shared-account note (D-13).
 
 **R6-04 Ebook-specific rules.** Goal setter/ring in pages; Stats with two top
 lists; list view without narrator column; BookForm without narrator, with Pages;
@@ -1283,9 +1294,9 @@ notes. None of these is fixed under this plan (E2).
 | F-06 | Step 0: export today's hosted auth email templates into `supabase/templates/audiolib/` (R0-08). Then: paste the branching templates the agent prepares (D-14) into Supabase → Auth → Email templates | R0 (step 0), R8 |
 | F-07 | Run the R8 sign-in checklist with a fresh Google account and a fresh email, and the AudioLib password-reset email check (R8-05) | R8 |
 | F-08 | Submit `storylib.io/sitemap.xml` in Google Search Console | R9 |
-| F-09 | Create a Google Books API key and add it to Vercel env (`GOOGLE_BOOKS_API_KEY`). **Now required**: the spike's cover result (86–88%) missed its threshold, so the Google Books rerun decides the search source | R4 |
+| F-09 | Create a Google Books API key and add it to Vercel env (`GOOGLE_BOOKS_API_KEY`). **Required**: Google Books is the chosen ebook catalogue (D-08), and the rerun on this key decides whether it is enough alone | R4 |
 | F-10 | Only if series ever falls back to Hardcover (D-08): create a Hardcover API token and add it to Vercel env (`HARDCOVER_TOKEN`). Not needed today (series passed) | R4, if needed |
-| F-11 | Choose a role contact address (not a personal one) for StoryLib's Open Library `User-Agent` | R4 |
+| F-11 | Only if D-08 adds Open Library for a field: choose a role contact address (not a personal one) for StoryLib's Open Library `User-Agent` | R4, if needed |
 | F-12 | Run spike item 8: copy one page of Kindle's *Manage Your Content and Devices* list into Paste a list on a preview deployment, and record the URL, steps and how many of 20 titles were identified | R4 (before R6-03) |
 | F-13 | Close spike item 5: export a real Libby timeline as JSON and as a spreadsheet (CSV), and record the `cover.format` value on ebook entries and whether any CSV column (including `Details`) shows the format. Until then `config.libby.timelineFormat` stays unverified and the guide doesn't promise ebook filtering | R4 (before R4-03 ships) |
 
@@ -1504,6 +1515,14 @@ this is allowed, but it serves StoryLib under the AudioLib domain); and R7-03
 answers a kind mismatch with 401, which some MCP clients treat as "sign in
 again" — 403 may suit better.
 
-**Status:** no contradictions known. Not yet ready past R3: R4's search source
+**Pass 9 — catalogue decision (2026-12-07).** Em chose Google Books alone for
+the ebook catalogue, if it meets the targets, because Open Library's terms say
+its API is "not intended to serve as a data backend for third-party services"
+and StoryLib is meant for Em's household and invited users. Changed: D-08 (the
+rule and its fallback per field), DIFF-09, P-56, P-84, P-90, P-113, R4-00 items
+1 and 7, the spike-results note, both calibrations, R4-02, R4-03, R6-03, F-09
+and F-11. Series still come from Audible; availability still from OverDrive.
+
+**Status:** no contradictions known. Not yet ready past R3: R4's catalogue
 waits on the Google Books rerun (F-09), the crowd and genre calibrations, and
 Em's Kindle test (F-12) and Libby export check (F-13). R0–R3 can start now.

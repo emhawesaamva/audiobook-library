@@ -7,13 +7,15 @@ Last reviewed: 2026-08-18.
 ## 0. StoryLib: waiting on Em (added 2026-12-06)
 
 From `PLAN-ebooks-addition.md` (Part F and Part G, pass 6). Releases R0–R3 can
-start without any of these; R4 can't finish without the first four.
+start without any of these; R4 can't finish without the Google Books key, the
+Kindle test and the Libby check.
 
-- [ ] **Google Books API key** → Vercel env `GOOGLE_BOOKS_API_KEY` (F-09). The
-      Open Library cover result missed its target, so the rerun with this key
-      decides StoryLib's search source.
-- [ ] **Contact email for Open Library** (F-11). A role address, not a personal
-      one; it goes in StoryLib's `User-Agent` and unlocks faster lookups.
+- [ ] **Google Books API key** → Vercel env `GOOGLE_BOOKS_API_KEY` (F-09). You
+      chose Google Books alone as StoryLib's catalogue (2026-12-07); the rerun
+      with this key checks it meets every target.
+- [ ] **Contact email for Open Library** (F-11). Only needed if Google Books
+      misses a target and Open Library has to fill that field. A role address,
+      not a personal one.
 - [ ] **Kindle paste test** (F-12). Copy one page of Amazon's *Manage Your Content
       and Devices* book list into StoryLib's Paste a list on a preview, and note
       the URL, steps and how many of 20 titles came through.
