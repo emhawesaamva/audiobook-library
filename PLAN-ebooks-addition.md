@@ -744,7 +744,8 @@ mixed genres and eras; list committed with the doc):
    item 2). The results decide D-08: Google Books alone if every target is met.
 2. Series via Audible: for the 25 series titles, the series name is correct, and
    the book's number (from `sequence`) is correct, for ≥ 80%; each volume gets a
-   page count from Open Library for ≥ 70%.
+   page count for ≥ 70%. The spike took page counts from Open Library; under D-08
+   they come from Google Books, measured in item 1's rerun.
 3. OverDrive Thunder: the ebook `format=` list
    `ebook-overdrive,ebook-epub-adobe,ebook-kindle,ebook-kobo,ebook-epub-open,ebook-pdf-adobe`
    returns owned/available/wait for a known library and known titles (measured
