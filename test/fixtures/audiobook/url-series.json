@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://api.audible.com/1.0/catalog/products/B0SERIES01?response_groups=relationships,product_attrs",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (AudiobookLibrary/2.0)"
+    }
+  },
+  {
+    "url": "https://api.audible.com/1.0/catalog/products?asins=B0ASIN0001,B0ASIN0002&response_groups=contributors,media,product_attrs,series,category_ladders,rating",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (AudiobookLibrary/2.0)"
+    }
+  }
+]

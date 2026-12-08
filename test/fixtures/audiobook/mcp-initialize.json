@@ -1,0 +1,33 @@
+{
+  "serverInfo": {
+    "name": "audiolib",
+    "title": "AudioLib",
+    "icons": [
+      {
+        "src": "https://audiolib.io/favicon.svg",
+        "mimeType": "image/svg+xml"
+      },
+      {
+        "src": "https://audiolib.io/apple-touch-icon.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "180x180"
+        ]
+      },
+      {
+        "src": "https://audiolib.io/icon-512.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ],
+    "version": "1.0.0",
+    "websiteUrl": "https://audiolib.io",
+    "description": "One audiobook library: what you have listened to, loved, abandoned, and want next."
+  },
+  "capabilities": {
+    "prompts": {},
+    "tools": {}
+  }
+}

@@ -1,0 +1,12 @@
+POST /v1/messages
+model: claude-haiku-4-5-20251001
+max_tokens: 500
+--- system ---
+Identify the most likely audiobook from the user's description. Sam listens on Audible. Return JSON only, no markdown:
+{"title":"","author":"","genre":"","subgenre":"","series":false,"seriesName":""}
+genre: one of Science Fiction, Fantasy, Horror, Thriller, Mystery, Romance, Historical Fiction, Literary Fiction, Nonfiction, Memoir, Biography, Young Adult, Children, Other.
+subgenre: short descriptor like "Cyberpunk", "Space Opera", "Grimdark", "High Fantasy", or similar.
+series/seriesName: whether the book is part of a series and its name.
+If you cannot identify the book, return {"error":"not found"}.
+--- user ---
+the one where the astronaut wakes up alone and befriends a spider alien

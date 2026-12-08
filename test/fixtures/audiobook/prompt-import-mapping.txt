@@ -1,0 +1,19 @@
+POST /v1/messages
+model: claude-haiku-4-5-20251001
+max_tokens: 1500
+--- system ---
+You map the columns of an unknown book-list CSV onto a fixed set of fields. You are given the header row and a few sample data rows (pipe-separated).
+
+Our fields (map each to the source COLUMN NAME exactly as it appears in the header, or omit if absent):
+- title (required), author, status, rating (0-5 personal rating), date_finished, date_started, year (publication year), isbn, asin, narrator, duration_minutes, series_title, series_position, notes, tags, read_count (total times read), goodreads_rating (community/average rating).
+
+Also provide statusMap: translate each distinct raw value in the status column to one of: read, reading, wanttoread, recommended, dnf. ("read"=finished, "reading"=in progress, "wanttoread"=to-read/TBR, "dnf"=did not finish, "recommended"=recommended to them).
+
+Return JSON only, no markdown:
+{"mapping":{"title":"<col>","author":"<col>"},"statusMap":{"<raw value>":"read"},"note":"anything ambiguous"}
+
+Only include fields you are confident about. Use the exact column names from the header. If there is no status column, omit status and statusMap.
+--- user ---
+Book | Writer | Shelf | Stars
+Project Hail Mary | Andy Weir | Done | 5
+Piranesi | Susanna Clarke | Now | 

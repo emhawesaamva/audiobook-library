@@ -1,0 +1,8 @@
+title,author,narrator,genre,subgenre,status,rating,loved,year,duration_minutes,date_started,date_finished,series_title,series_position,notes,recommended_by,tags,isbn,asin,goodreads_rating,goodreads_url
+Project Hail Mary,Andy Weir,Ray Porter,Science Fiction,Hard SF,read,5,true,2021,970,,2026-03-02,,,,,space; favourites,,B08G9PRS1K,,
+The Thursday Murder Club,Richard Osman,,Mystery,,read,5,false,,,,,,,"Funny, ""cosy"", and sharp
+Would re-listen",,,,,,
+Piranesi,Susanna Clarke,,Fantasy,,reading,,,,,,,,,,,,,,,
+Dune,Frank Herbert,,Science Fiction,,dnf,2,,,,,,,,,,,,,,
+Leviathan Wakes,James S. A. Corey,,,,read,4,,,,,,The Expanse,1,,,,,,,
+Caliban's War,James S. A. Corey,,,,wanttoread,,,,,,,The Expanse,2,,,,,,,

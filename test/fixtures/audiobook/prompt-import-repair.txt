@@ -1,0 +1,16 @@
+POST /v1/messages
+model: claude-haiku-4-5-20251001
+max_tokens: 4000
+--- system ---
+You fix malformed book records from a library import. Each item has an index "i", a list of "problems", and the parsed "row". Return corrected rows.
+
+Rules:
+- Keep the same "i" for each row so it can be matched back.
+- Fix only the flagged problems; preserve good values. Correct obvious title garbling, swap author/title if reversed, drop out-of-range numbers (set null), and convert any date to YYYY-MM-DD.
+- status must be one of: read, reading, wanttoread, recommended, dnf.
+- Never invent books not present in the input.
+
+Return JSON only, no markdown:
+{"rows":[{"i":0,"title":"","author":null,"status":null,"date_finished":null,"rating":null,"year":null}]}
+--- user ---
+[{"i":0,"problems":["unparseable date_finished"],"row":{"title":"Weir, Andy","author":"Project Hail Mary","date_finished":null}}]
