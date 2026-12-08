@@ -1,0 +1,27 @@
+{
+  "_note": "Exported by scripts/export-auth-templates.mjs (plan R0-08). Each template's file holds Supabase's content byte for byte. file null means the project uses Supabase's built-in default for that email, which is the reference to match.",
+  "project_ref": "lschyxipktswvmicodij",
+  "exported": "2026-12-08",
+  "templates": {
+    "confirmation": {
+      "subject": "Confirm your email address",
+      "file": "confirmation.html"
+    },
+    "recovery": {
+      "subject": "Reset your password",
+      "file": "recovery.html"
+    },
+    "email_change": {
+      "subject": "Confirm your new email address",
+      "file": "email_change.html"
+    },
+    "magic_link": {
+      "subject": "Your sign-in link",
+      "file": "magic_link.html"
+    },
+    "invite": {
+      "subject": "You've been invited",
+      "file": "invite.html"
+    }
+  }
+}
