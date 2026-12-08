@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test test/csv.test.js test/ai-helpers.test.js test/importPipeline.test.js test/importBooks.test.js test/messages-core.test.js test/holds.test.js test/libbyStatus.test.js test/libbyAvailability.test.js test/metadata-core.test.js test/bookUtils.test.js test/metadata.test.js test/mcp-core.test.js test/mcp-scope-columns.test.js test/invariance.test.js",
+    "test": "node --test test/csv.test.js test/ai-helpers.test.js test/importPipeline.test.js test/importBooks.test.js test/messages-core.test.js test/holds.test.js test/libbyStatus.test.js test/libbyAvailability.test.js test/metadata-core.test.js test/bookUtils.test.js test/metadata.test.js test/mcp-core.test.js test/mcp-scope-columns.test.js test/invariance.test.js test/compare.test.js",
     "test:e2e": "node scripts/ui-test/coverage.mjs",
     "test:mobile": "node scripts/ui-test/mobile-audit.mjs",
+    "test:invariance": "node scripts/ui-test/compare.mjs",
     "test:integration": "node scripts/test-integration.js",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
@@ -35,7 +36,9 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "pixelmatch": "^8.0.0",
     "playwright": "^1.60.0",
+    "pngjs": "^7.0.0",
     "vite": "^6.3.5"
   }
 }
