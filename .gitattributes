@@ -1,3 +1,7 @@
 # Snapshot fixtures are compared byte for byte (test/helpers/snapshot.js);
 # the CSV export snapshot contains CRLF. Never convert line endings.
 test/fixtures/** -text
+
+# Exported auth email templates are a byte-for-byte reference (plan R0-08,
+# INV-1(h)). Never convert their line endings.
+supabase/templates/** -text
