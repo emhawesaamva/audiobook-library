@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { assertNotProductionUrl } from '../production-refs.js';
+import { captureContextOptions, captureLaunchOptions, setupCapture, captureStep } from './capture.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SHOTS = path.join(__dirname, 'mobile-shots');
@@ -131,7 +132,7 @@ function note(area, msg) {
   console.log(`  [finding:${area}] ${msg}`);
 }
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true, ...captureLaunchOptions });
 const ctx = await browser.newContext({
   viewport: { width: 390, height: 844 },
   deviceScaleFactor: 2,
@@ -139,8 +140,10 @@ const ctx = await browser.newContext({
   hasTouch: true,
   userAgent:
     'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+  ...captureContextOptions,
 });
 const page = await ctx.newPage();
+await setupCapture(page);
 page.setDefaultTimeout(T);
 
 page.on('console', (m) => {
@@ -180,6 +183,7 @@ async function step(name, fn) {
     await fn();
     results.push({ step: name, status: 'PASS' });
     console.log('  PASS');
+    await captureStep(page, name);
   } catch (e) {
     const msg = e.message.split('\n').slice(0, 3).join(' | ');
     results.push({ step: name, status: 'FAIL', detail: msg });

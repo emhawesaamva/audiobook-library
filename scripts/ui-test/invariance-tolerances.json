@@ -1,0 +1,7 @@
+{
+  "_note": "Per-step pixel tolerances for npm run test:invariance (plan R0-02). Keyed by <suite>/<step>. Each entry needs a whole-number \"pixels\" and a \"reason\" saying why the shot can't be made stable. Text is always compared exactly. Empty means every screenshot must match pixel for pixel.",
+  "coverage/export-csv-and-json": {
+    "pixels": 20,
+    "reason": "The step ends with the pointer resting on the Export JSON button it just clicked. Its hover border's anti-aliased corners come out one colour level apart between runs (7 pixels seen, 2026-12-08). Moving the pointer away would change the run, so the corners are tolerated instead."
+  }
+}

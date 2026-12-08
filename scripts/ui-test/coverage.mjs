@@ -18,6 +18,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { authAdmin, findUserByEmail, assertNotProduction } from "../common.js";
+import { captureContextOptions, captureLaunchOptions, setupCapture, captureStep } from "./capture.mjs";
 
 assertNotProduction("the E2E coverage suite");
 
@@ -44,6 +45,7 @@ async function step(name, fn) {
     await fn();
     results.push({ name, status: "PASS" });
     console.log("  PASS");
+    await captureStep(page, name);
   } catch (e) {
     results.push({ name, status: "FAIL", detail: e.message.split("\n")[0] });
     console.log(`  FAIL: ${e.message.split("\n")[0]}`);
@@ -121,9 +123,10 @@ async function resetAccount() {
   await authAdmin("users", { method: "POST", body: { email: EMAIL, password: PASSWORD, email_confirm: true } });
 }
 
-const browser = await chromium.launch({ channel: "chrome", headless: true });
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+const browser = await chromium.launch({ channel: "chrome", headless: true, ...captureLaunchOptions });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, ...captureContextOptions });
 const page = await ctx.newPage();
+await setupCapture(page);
 page.setDefaultTimeout(20000);
 page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`[${current}] ${m.text().slice(0, 200)}`); });
 page.on("pageerror", (e) => consoleErrors.push(`[${current}] PAGEERROR ${String(e).slice(0, 200)}`));

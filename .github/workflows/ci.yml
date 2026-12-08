@@ -147,3 +147,77 @@ jobs:
       - name: Supabase logs on failure
         if: failure()
         run: npx supabase status || true
+
+  # AudioLib invariance (plan INV-1, R0-07). Runs both e2e suites in capture mode
+  # on the `ebooks-baseline` tag and on this PR, and fails on any difference in
+  # page text or any differing pixel (scripts/ui-test/compare.mjs). While the
+  # StoryLib work is under way this is what proves AudioLib is untouched; the
+  # report and a diff image per differing screenshot are uploaded either way.
+  invariance:
+    name: AudioLib invariance
+    runs-on: ubuntu-latest
+    # Four suite runs (two trees x two suites) plus an npm ci for the baseline.
+    timeout-minutes: 60
+    if: github.event_name == 'pull_request'
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The baseline tag has to be present to be checked out.
+          fetch-depth: 0
+      # The tag is created when R0 merges. Until then there is nothing to
+      # compare against, so the job says so and passes rather than failing
+      # every PR, including the one that adds it.
+      - name: Find the baseline
+        id: baseline
+        run: |
+          if git rev-parse --verify --quiet "ebooks-baseline^{commit}" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Tag ebooks-baseline does not exist yet; invariance not checked."
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.baseline.outputs.exists == 'true'
+        with:
+          node-version: 20
+          cache: npm
+      - if: steps.baseline.outputs.exists == 'true'
+        run: npm ci
+      - name: Ensure Chrome for Playwright
+        if: steps.baseline.outputs.exists == 'true'
+        timeout-minutes: 8
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "using preinstalled $(google-chrome --version)"
+          else
+            echo "no system Chrome found — installing via Playwright"
+            npx playwright install --with-deps chrome
+          fi
+      - name: Start local Supabase
+        if: steps.baseline.outputs.exists == 'true'
+        run: npx supabase start
+      - name: Apply migrations
+        if: steps.baseline.outputs.exists == 'true'
+        run: npx supabase db reset --no-seed
+      - name: Point .env at the local stack
+        if: steps.baseline.outputs.exists == 'true'
+        run: npm run db:use-local
+      - name: Compare against the baseline
+        if: steps.baseline.outputs.exists == 'true'
+        run: npm run test:invariance
+      - name: Upload invariance report and diffs
+        if: always() && steps.baseline.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: invariance-report
+          path: |
+            scripts/ui-test/invariance-out/report.md
+            scripts/ui-test/invariance-out/diffs/
+            scripts/ui-test/invariance-out/logs/
+            scripts/ui-test/invariance-out/captures/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Supabase logs on failure
+        if: failure()
+        run: npx supabase status || true
