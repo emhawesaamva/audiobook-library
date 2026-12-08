@@ -109,6 +109,16 @@ Return JSON only, no markdown:
   return { recommendations: recs, note: parsed.note ?? "", headline: parsed.headline ?? "" };
 }
 
+// The auto-recommender's one-book query (App.jsx keeps 2 "recommended" books
+// per library). Cold start (empty library): no assumptions about taste — pull
+// highly rated crowd-pleasers, each from a different genre, with some
+// randomness so every new library starts differently.
+export function autoRecommendQuery({ isEmpty, recGenres, lovedAuthors, excludeTitles }) {
+  return isEmpty
+    ? `This library is brand new and completely empty — assume NOTHING about taste. Recommend one broadly beloved, very highly rated audiobook. Be a little random and surprising in your pick rather than defaulting to the single most famous option.${recGenres.length ? ` It must be from a COMPLETELY different genre than: ${recGenres.join(", ")}.` : ""} Do not suggest: ${excludeTitles.join(", ") || "none"}.`
+    : `Find me an audiobook ${lovedAuthors.length ? `similar to books by these loved authors: ${lovedAuthors.join(", ")}` : "that is highly rated and popular"}. Already in my library — do not suggest these: ${excludeTitles.join(", ") || "none"}. Return one well-known match.`;
+}
+
 // Turn arbitrary pasted text (notes-app lists, numbered lists, random junk)
 // into a structured book list for the paste importer.
 export async function identifyBookList(text) {

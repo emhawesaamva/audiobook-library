@@ -1,0 +1,1023 @@
+{
+  "tools": [
+    {
+      "name": "get_taste_profile",
+      "description": "Call this FIRST, before answering, whenever the listener asks what to read or listen to next, asks for a recommendation, asks for something 'like X', or describes a mood they want matched. Returns their listening profile as a ready-to-use prompt block: loved books and authors, genres, what they are listening to now, what they abandoned, and every title they already own (never recommend those). This server does no inference — reason from this block yourself.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "max_titles": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 2000,
+            "description": "Cap on the owned-titles exclusion list. Default 400."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "prompt",
+              "data",
+              "both"
+            ],
+            "description": "Default 'both'."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_library",
+      "description": "The library this token is bound to: name, age group, book counts by status, the genres/tags/recommenders already in use, Libby settings, and its public share URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_books",
+      "description": "Query the library. Every filter is optional and they combine. Use this instead of asking for the whole library — it pages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "reading",
+                "wanttoread",
+                "recommended",
+                "dnf"
+              ]
+            }
+          },
+          "loved": {
+            "type": "boolean"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "subgenre": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string",
+            "description": "Substring, case-insensitive."
+          },
+          "narrator": {
+            "type": "string",
+            "description": "Substring, case-insensitive."
+          },
+          "search": {
+            "type": "string",
+            "description": "Free text over title, author, narrator and tags."
+          },
+          "min_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "min_crowd_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "queued": {
+            "type": "boolean",
+            "description": "Only books on the Up Next queue."
+          },
+          "has_hold": {
+            "type": "boolean",
+            "description": "Only books with a recorded Libby hold."
+          },
+          "libby_state": {
+            "type": "string",
+            "enum": [
+              "available",
+              "wait",
+              "absent"
+            ]
+          },
+          "series_id": {
+            "type": "string",
+            "description": "Only volumes of this series header."
+          },
+          "finished_year": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "description": "Default 'summary'."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "status",
+              "rating",
+              "crowd",
+              "recent",
+              "title",
+              "author",
+              "duration"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Default 50."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "get_book",
+      "description": "One book in full, with its series siblings and re-listen history. Give book_id, or title for a fuzzy match.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_series",
+      "description": "Series in the library with their volumes, derived status and rating, and any gaps in volume numbering (so you can spot a missing #3 without a catalogue call).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_volumes": {
+            "type": "boolean",
+            "description": "Default true."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "get_up_next",
+      "description": "The Up Next queue, in order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_stats",
+      "description": "Listening statistics: hours, books finished, top authors/narrators/genres, rating distribution, how their ratings compare to the crowd, hidden gems, re-listens and DNFs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_catalog",
+      "description": "Look a book up in Audible's catalogue. Use this to verify that every book you are about to recommend actually exists, and to get its real narrator, runtime, cover and crowd rating. Results carry an Audible link, a Libby link, and an in_library flag so you never pitch something the listener already owns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Title, ideally with the author."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Default 8."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_series_volumes",
+      "description": "Every volume of a series from Audible's catalogue, in order. Needs the series ASIN from a search_catalog result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series_asin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "series_asin"
+        ]
+      }
+    },
+    {
+      "name": "check_availability",
+      "description": "Whether the listener's library lends these audiobooks on Libby, and how long the wait is. Call this on every book you are about to recommend. If no library code is set it returns needs:'library_key' — ask the listener which library they borrow from, call set_libby_key, and try again. Anything with a wait: ask whether they placed a hold, and record it with set_hold.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "books": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "book_id": {
+                  "type": "string",
+                  "description": "If this book is already in the library, pass its id to cache the result."
+                }
+              }
+            }
+          },
+          "library_key": {
+            "type": "string",
+            "description": "Check one specific library without saving it as the default."
+          }
+        },
+        "required": [
+          "books"
+        ]
+      }
+    },
+    {
+      "name": "add_books",
+      "description": "Add books to the library. Only when the listener asks for something to be added — recommendations stay in the conversation until they say so. Set enrich to fill missing narrator/runtime/cover/year from Audible.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "books": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "narrator": {
+                  "type": "string"
+                },
+                "genre": {
+                  "type": "string"
+                },
+                "subgenre": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "cover_url": {
+                  "type": "string"
+                },
+                "isbn": {
+                  "type": "string"
+                },
+                "asin": {
+                  "type": "string"
+                },
+                "goodreads_url": {
+                  "type": "string"
+                },
+                "goodreads_rating": {
+                  "type": "number"
+                },
+                "recommended_by": {
+                  "type": "string",
+                  "description": "Who suggested it — a person's name, or an assistant's."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "reading",
+                    "wanttoread",
+                    "recommended",
+                    "dnf"
+                  ]
+                },
+                "rating": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "description": "0-5 in half-star steps."
+                },
+                "loved": {
+                  "type": "boolean"
+                },
+                "year": {
+                  "type": "integer"
+                },
+                "duration_minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "progress_percent": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "dnf_reason": {
+                  "type": "string"
+                },
+                "series_position": {
+                  "type": "number"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "audible",
+                    "goodreads",
+                    "libby",
+                    "storygraph",
+                    "other"
+                  ]
+                },
+                "date_started": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "date_finished": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "queue_position": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Up Next order; null removes it from the queue."
+                },
+                "series_id": {
+                  "type": "string",
+                  "description": "Attach as a volume of this series header."
+                }
+              }
+            }
+          },
+          "enrich": {
+            "type": "boolean",
+            "description": "Look each one up in Audible and fill missing metadata. Default false."
+          },
+          "today": {
+            "type": "string",
+            "description": "The listener's local date, YYYY-MM-DD. Status changes auto-set listening dates from it; defaults to UTC."
+          }
+        },
+        "required": [
+          "books"
+        ]
+      }
+    },
+    {
+      "name": "update_books",
+      "description": "Change books already in the library — status, rating, loved, tags, notes, progress, dates, queue position. Status changes auto-set listening dates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "updates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "book_id",
+                "patch"
+              ],
+              "properties": {
+                "book_id": {
+                  "type": "string"
+                },
+                "patch": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "author": {
+                      "type": "string"
+                    },
+                    "narrator": {
+                      "type": "string"
+                    },
+                    "genre": {
+                      "type": "string"
+                    },
+                    "subgenre": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "notes": {
+                      "type": "string"
+                    },
+                    "cover_url": {
+                      "type": "string"
+                    },
+                    "isbn": {
+                      "type": "string"
+                    },
+                    "asin": {
+                      "type": "string"
+                    },
+                    "goodreads_url": {
+                      "type": "string"
+                    },
+                    "goodreads_rating": {
+                      "type": "number"
+                    },
+                    "recommended_by": {
+                      "type": "string",
+                      "description": "Who suggested it — a person's name, or an assistant's."
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "read",
+                        "reading",
+                        "wanttoread",
+                        "recommended",
+                        "dnf"
+                      ]
+                    },
+                    "rating": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 5,
+                      "description": "0-5 in half-star steps."
+                    },
+                    "loved": {
+                      "type": "boolean"
+                    },
+                    "year": {
+                      "type": "integer"
+                    },
+                    "duration_minutes": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "progress_percent": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "dnf_reason": {
+                      "type": "string"
+                    },
+                    "series_position": {
+                      "type": "number"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "audible",
+                        "goodreads",
+                        "libby",
+                        "storygraph",
+                        "other"
+                      ]
+                    },
+                    "date_started": {
+                      "type": "string",
+                      "description": "YYYY-MM-DD"
+                    },
+                    "date_finished": {
+                      "type": "string",
+                      "description": "YYYY-MM-DD"
+                    },
+                    "queue_position": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "description": "Up Next order; null removes it from the queue."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "today": {
+            "type": "string",
+            "description": "The listener's local date, YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "updates"
+        ]
+      }
+    },
+    {
+      "name": "delete_book",
+      "description": "Remove a book from the library. Deleting a series header also removes its volumes — say how many when you report back.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    {
+      "name": "create_series",
+      "description": "Create a series header with its volumes. The header carries no rating or status of its own — both are derived from the volumes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "subgenre": {
+            "type": "string"
+          },
+          "cover_url": {
+            "type": "string"
+          },
+          "loved": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "volumes": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "narrator": {
+                  "type": "string"
+                },
+                "genre": {
+                  "type": "string"
+                },
+                "subgenre": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "cover_url": {
+                  "type": "string"
+                },
+                "isbn": {
+                  "type": "string"
+                },
+                "asin": {
+                  "type": "string"
+                },
+                "goodreads_url": {
+                  "type": "string"
+                },
+                "goodreads_rating": {
+                  "type": "number"
+                },
+                "recommended_by": {
+                  "type": "string",
+                  "description": "Who suggested it — a person's name, or an assistant's."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "reading",
+                    "wanttoread",
+                    "recommended",
+                    "dnf"
+                  ]
+                },
+                "rating": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "description": "0-5 in half-star steps."
+                },
+                "loved": {
+                  "type": "boolean"
+                },
+                "year": {
+                  "type": "integer"
+                },
+                "duration_minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "progress_percent": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "dnf_reason": {
+                  "type": "string"
+                },
+                "series_position": {
+                  "type": "number"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "audible",
+                    "goodreads",
+                    "libby",
+                    "storygraph",
+                    "other"
+                  ]
+                },
+                "date_started": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "date_finished": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "queue_position": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Up Next order; null removes it from the queue."
+                }
+              }
+            }
+          },
+          "today": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "add_series_volumes",
+      "description": "Add volumes to an existing series. With fetch_missing, looks the series up in Audible and adds whatever volumes the library doesn't have yet, as 'want to listen'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series_id": {
+            "type": "string"
+          },
+          "volumes": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "narrator": {
+                  "type": "string"
+                },
+                "genre": {
+                  "type": "string"
+                },
+                "subgenre": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "cover_url": {
+                  "type": "string"
+                },
+                "isbn": {
+                  "type": "string"
+                },
+                "asin": {
+                  "type": "string"
+                },
+                "goodreads_url": {
+                  "type": "string"
+                },
+                "goodreads_rating": {
+                  "type": "number"
+                },
+                "recommended_by": {
+                  "type": "string",
+                  "description": "Who suggested it — a person's name, or an assistant's."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "reading",
+                    "wanttoread",
+                    "recommended",
+                    "dnf"
+                  ]
+                },
+                "rating": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "description": "0-5 in half-star steps."
+                },
+                "loved": {
+                  "type": "boolean"
+                },
+                "year": {
+                  "type": "integer"
+                },
+                "duration_minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "progress_percent": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "dnf_reason": {
+                  "type": "string"
+                },
+                "series_position": {
+                  "type": "number"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "audible",
+                    "goodreads",
+                    "libby",
+                    "storygraph",
+                    "other"
+                  ]
+                },
+                "date_started": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "date_finished": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "queue_position": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Up Next order; null removes it from the queue."
+                }
+              }
+            }
+          },
+          "series_asin": {
+            "type": "string"
+          },
+          "fetch_missing": {
+            "type": "boolean"
+          },
+          "today": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "series_id"
+        ]
+      }
+    },
+    {
+      "name": "set_up_next",
+      "description": "Set, extend or clear the Up Next queue. 'replace' makes the given order the whole queue; 'append' adds to the end; 'remove' takes these off it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "replace",
+              "append",
+              "remove"
+            ],
+            "description": "Default 'replace'."
+          }
+        },
+        "required": [
+          "book_ids"
+        ]
+      }
+    },
+    {
+      "name": "set_hold",
+      "description": "Record that the listener placed a Libby hold, so it shows on their Holds tab and counts down. Call this whenever they say they placed or joined a hold. Pass weeks: null to clear one. If the book isn't in the library yet, add it first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          },
+          "weeks": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 104,
+            "description": "The wait Libby quoted, in weeks. null clears the hold."
+          },
+          "hold_date": {
+            "type": "string",
+            "description": "When it was placed, YYYY-MM-DD. Defaults to today."
+          },
+          "today": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    {
+      "name": "mark_borrowed",
+      "description": "The listener's Libby hold came through and they have the book. Clears the hold, marks it as being listened to now, and takes it out of Up Next — it is no longer something to get to. Reach for this whenever they say a hold arrived, that a book is ready, or that they just borrowed something.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          },
+          "today": {
+            "type": "string",
+            "description": "The listener's local date, YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    {
+      "name": "log_reread",
+      "description": "Record that the listener went through a book again. Increments their re-listen count (which is what the stats and listening hours use) and, if you give dates, files a dated entry too.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          },
+          "date_started": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "date_finished": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "book_id"
+        ]
+      }
+    },
+    {
+      "name": "update_library",
+      "description": "Rename this library, or change its age group. The age group decides what is appropriate to recommend, so confirm before changing it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "age_group": {
+            "type": "string",
+            "enum": [
+              "adult",
+              "teens",
+              "children"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "set_libby_key",
+      "description": "Save which library the listener borrows from, so availability checks work. The code is the slug in their libbyapp.com URL (e.g. 'lapl' for Los Angeles Public Library). Confirm it with them before saving — a wrong code reports every book as not stocked, which looks like a real answer. NOTE: this setting is account-wide, not per library.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "libby_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The library slug, or null to clear it."
+          }
+        }
+      }
+    }
+  ]
+}

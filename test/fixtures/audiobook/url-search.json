@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://api.audible.com/1.0/catalog/products?keywords=dune%20frank%20herbert&num_results=8&products_sort_by=Relevance&response_groups=contributors,media,product_attrs,series,category_ladders,rating",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (AudiobookLibrary/2.0)"
+    }
+  },
+  {
+    "url": "https://openlibrary.org/search.json?q=dune%20frank%20herbert&limit=8&fields=title,author_name,first_publish_year,cover_i,isbn",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (AudiobookLibrary/2.0)"
+    }
+  },
+  {
+    "url": "https://itunes.apple.com/search?term=dune%20frank%20herbert&media=audiobook&limit=8",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (AudiobookLibrary/2.0)"
+    }
+  }
+]
