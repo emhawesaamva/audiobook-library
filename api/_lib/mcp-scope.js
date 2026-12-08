@@ -21,6 +21,7 @@
 //   - every id-targeted write filters on BOTH id AND profile_id, so a forged id
 //     matches zero rows instead of another library's row
 //   - inserts are stamped with the bound profile_id, last, after cleanBookFields
+//   - patches never carry profile_id (test/mcp-scope-columns.test.js)
 //   - only an allowlist of tables is reachable at all
 //   - ids and filter values are validated/encoded, never interpolated raw
 
@@ -32,7 +33,8 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // unreachable: accounts, feedback, library_snapshots, app_settings (except the
 // narrow read below), reading_goals and rejected_recommendations are all out of
 // scope for the MCP by design.
-const TABLES = new Set(["books", "book_reads", "profiles", "user_settings", "mcp_tokens"]);
+// Exported for test/mcp-scope-columns.test.js only. Not for mutation.
+export const TABLES = new Set(["books", "book_reads", "profiles", "user_settings", "mcp_tokens"]);
 
 // One narrow exception: Audible links carry the affiliate tag the app appends
 // everywhere else, and it lives in app_settings. That table is already
@@ -151,6 +153,16 @@ export function makeScope(env, { accountId, profileId, tokenId, canWrite }) {
     return rest("books", "select=*", { method: "POST", body: stamped, prefer: "return=representation" });
   }
 
+  // profile_id is in BOOK_COLUMNS (the app's own insert path needs it), so
+  // cleanBookFields lets it through. On insert it is overwritten with the bound
+  // id; on a patch there is nothing to overwrite it with, so it is dropped.
+  // Without this, a patch of {profile_id: <another library>} would move one of
+  // this library's books into a library the token is not bound to.
+  function patchBody(patch) {
+    const { profile_id: _dropped, ...body } = cleanBookFields(patch);
+    return body;
+  }
+
   async function patchBook(bookId, patch) {
     assertWritable();
     const rows = await rest(
@@ -158,7 +170,7 @@ export function makeScope(env, { accountId, profileId, tokenId, canWrite }) {
       `${eq("id", assertUuid(bookId, "book id"))}&${scoped()}&select=*`,
       // Same reasoning as insertBooks: shape at the boundary, so a patch can
       // never carry a column the app's own write path would have rejected.
-      { method: "PATCH", body: cleanBookFields(patch), prefer: "return=representation" }
+      { method: "PATCH", body: patchBody(patch), prefer: "return=representation" }
     );
     if (!rows?.length) throw new McpScopeError("No such book in this library");
     return rows[0];

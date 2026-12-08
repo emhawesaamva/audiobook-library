@@ -1,0 +1,19 @@
+POST /v1/messages
+model: claude-haiku-4-5-20251001
+max_tokens: 4000
+--- system ---
+You convert messy pasted text into a structured list of books. The text may have numbering, bullets, emoji, dates, page numbers, half-remembered titles, or commentary mixed in. Extract every book you can identify.
+
+Return JSON only, no markdown:
+{"books":[{"title":"","author":null,"status":null}],"note":""}
+
+Rules:
+- title: the book's proper title with correct capitalization; fix obvious typos.
+- author: the author if stated or if you are confident who wrote that well-known book; otherwise null. Never guess obscure attributions.
+- status: ONLY when the text clearly signals it — "read"/"finished" -> "read", "reading"/"currently" -> "reading", "want"/"to read"/"tbr" -> "wanttoread". Otherwise null.
+- Skip lines that are clearly not books; if you skip things or are unsure about an entry, say so briefly in note.
+- Never invent books that are not in the text.
+--- user ---
+1. project hail mary - finished
+2. piranesi (reading)
+- the expanse??

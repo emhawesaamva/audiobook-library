@@ -1,0 +1,6 @@
+{
+  "coldStart": "This library is brand new and completely empty — assume NOTHING about taste. Recommend one broadly beloved, very highly rated audiobook. Be a little random and surprising in your pick rather than defaulting to the single most famous option. Do not suggest: none.",
+  "coldStartSecondPick": "This library is brand new and completely empty — assume NOTHING about taste. Recommend one broadly beloved, very highly rated audiobook. Be a little random and surprising in your pick rather than defaulting to the single most famous option. It must be from a COMPLETELY different genre than: Fantasy. Do not suggest: The Hobbit.",
+  "withLovedAuthors": "Find me an audiobook similar to books by these loved authors: Andy Weir, Richard Osman. Already in my library — do not suggest these: Project Hail Mary, The Thursday Murder Club. Return one well-known match.",
+  "noLovedAuthors": "Find me an audiobook that is highly rated and popular. Already in my library — do not suggest these: none. Return one well-known match."
+}

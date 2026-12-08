@@ -17,7 +17,8 @@ import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { authAdmin, findUserByEmail, assertNotProduction } from "../common.js";
+import { authAdmin, findUserByEmail, assertNotProduction, rest } from "../common.js";
+import { captureContextOptions, captureLaunchOptions, setupCapture, captureStep } from "./capture.mjs";
 
 assertNotProduction("the E2E coverage suite");
 
@@ -44,6 +45,7 @@ async function step(name, fn) {
     await fn();
     results.push({ name, status: "PASS" });
     console.log("  PASS");
+    await captureStep(page, name);
   } catch (e) {
     results.push({ name, status: "FAIL", detail: e.message.split("\n")[0] });
     console.log(`  FAIL: ${e.message.split("\n")[0]}`);
@@ -121,9 +123,10 @@ async function resetAccount() {
   await authAdmin("users", { method: "POST", body: { email: EMAIL, password: PASSWORD, email_confirm: true } });
 }
 
-const browser = await chromium.launch({ channel: "chrome", headless: true });
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+const browser = await chromium.launch({ channel: "chrome", headless: true, ...captureLaunchOptions });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, ...captureContextOptions });
 const page = await ctx.newPage();
+await setupCapture(page);
 page.setDefaultTimeout(20000);
 page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`[${current}] ${m.text().slice(0, 200)}`); });
 page.on("pageerror", (e) => consoleErrors.push(`[${current}] PAGEERROR ${String(e).slice(0, 200)}`));
@@ -776,6 +779,59 @@ try {
     await page.waitForTimeout(300);
     const after = await page.evaluate(() => document.documentElement.classList.contains("dark"));
     if (before === after) throw new Error("theme did not toggle");
+  });
+
+  // ---------- RAPID LIBRARY SWITCH (plan R0-05) ----------
+  // Switching libraries faster than their books load must never show a
+  // library that is no longer selected. selectProfile drops a load whose
+  // library is no longer active (activeIdRef); this pins that. A's and B's book
+  // loads are held back so they land AFTER C's — without the guard, a stale
+  // list would overwrite C's. Libraries are seeded over REST so the step tests
+  // switching, not creation.
+  await step("rapid-library-switch", async () => {
+    const user = await findUserByEmail(EMAIL);
+    const libs = await rest("profiles?select=id,name", {
+      method: "POST", headers: { Prefer: "return=representation" },
+      body: ["Switch A", "Switch B", "Switch C"].map((name, i) => ({ account_id: user.id, name, sort_order: 90 + i })),
+    });
+    const id = Object.fromEntries(libs.map((l) => [l.name, l.id]));
+    const marker = { "Switch A": "Marker Alpha Book", "Switch B": "Marker Bravo Book", "Switch C": "Marker Charlie Book" };
+    await rest("books", {
+      method: "POST",
+      body: Object.entries(marker).map(([lib, title]) => ({ profile_id: id[lib], title, author: "Switch Test", status: "read" })),
+    });
+
+    const delays = { [id["Switch A"]]: 2500, [id["Switch B"]]: 1500 };
+    const held = (url) => {
+      const u = new URL(url);
+      return u.pathname.endsWith("/rest/v1/books") && delays[(u.searchParams.get("profile_id") ?? "").replace(/^eq\./, "")];
+    };
+    const hold = async (route) => {
+      const ms = held(route.request().url());
+      await new Promise((r) => setTimeout(r, ms));
+      await route.continue().catch(() => {});
+    };
+    await page.route(held, hold);
+    try {
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await dismissWizard();
+      const tab = (name) => page.getByRole("button", { name, exact: true });
+      await tab("Switch C").waitFor({ state: "visible" });
+      // A -> B -> C with no waits between.
+      await tab("Switch A").click();
+      await tab("Switch B").click();
+      await tab("Switch C").click();
+      await page.getByText(marker["Switch C"]).first().waitFor({ state: "visible" });
+      // Let the held-back loads for A and B arrive, then look again.
+      await page.waitForTimeout(3500);
+      for (const lib of ["Switch A", "Switch B"]) {
+        if (await page.getByText(marker[lib]).count()) throw new Error(`${lib}'s book showed while Switch C was selected`);
+      }
+      if (!(await page.getByText(marker["Switch C"]).first().isVisible())) throw new Error("Switch C's book is gone");
+      if (await page.title() !== "Switch C · AudioLib.io") throw new Error(`title is "${await page.title()}"`);
+    } finally {
+      await page.unroute(held, hold);
+    }
   });
 
   await step("sign-out", async () => {

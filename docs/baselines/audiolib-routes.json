@@ -1,0 +1,84 @@
+{
+  "host": "https://audiolib.io",
+  "recorded": "2026-12-08",
+  "routes": [
+    {
+      "path": "/",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/signin",
+      "method": "HEAD",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/login",
+      "method": "HEAD",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/share/00000000-0000-4000-8000-000000000000",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/no-such-page-xyz",
+      "method": "HEAD",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/robots.txt",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/sitemap.xml",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "application/xml"
+    },
+    {
+      "path": "/favicon.svg",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "image/svg+xml"
+    },
+    {
+      "path": "/favicon.ico",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "image/vnd.microsoft.icon"
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "path": "/icon-512.png",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "path": "/api/metadata?q=dune",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "application/json"
+    },
+    {
+      "path": "/v1/messages",
+      "method": "GET",
+      "status": 400,
+      "content_type": "application/json"
+    }
+  ]
+}

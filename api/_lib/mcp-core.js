@@ -177,7 +177,9 @@ export async function resolveToken(env, authorization) {
   };
 }
 
-function buildServer(scope) {
+// Exported for test/invariance.test.js, which drives it over an in-memory
+// transport to snapshot the initialize result and the tool and prompt lists.
+export function buildServer(scope) {
   const server = new Server(SERVER_INFO, {
     capabilities: { tools: {}, prompts: {} },
     instructions: SERVER_INSTRUCTIONS,
