@@ -744,7 +744,8 @@ mixed genres and eras; list committed with the doc):
    item 2). The results decide D-08: Google Books alone if every target is met.
 2. Series via Audible: for the 25 series titles, the series name is correct, and
    the book's number (from `sequence`) is correct, for ≥ 80%; each volume gets a
-   page count from Open Library for ≥ 70%.
+   page count for ≥ 70%. The spike took page counts from Open Library; under D-08
+   they come from Google Books, measured in item 1's rerun.
 3. OverDrive Thunder: the ebook `format=` list
    `ebook-overdrive,ebook-epub-adobe,ebook-kindle,ebook-kobo,ebook-epub-open,ebook-pdf-adobe`
    returns owned/available/wait for a known library and known titles (measured
@@ -767,8 +768,11 @@ mixed genres and eras; list committed with the doc):
    Devices* book list, and that copying its visible list into **Paste a list**
    yields correct titles for a 20-book sample (≥ 90% identified).
 
-If 1 or 2 miss a threshold, switch to the fallback in D-08 and re-run the same
-test with the same sample. Record every number.
+If the Google Books rerun of item 1 misses a target, apply D-08: Open Library
+is added for that field only (its item-1 numbers are already recorded), and if
+Google Books misses the top-3 search target itself, stop and ask Em. Item 2 has
+passed; if a later rerun of it misses a threshold, Hardcover's API (F-10) is the
+series fallback, tested on the same sample. Record every number.
 
 **Spike results, 2026-12-06** (`docs/ebook-sources-spike.md`): item 1 (Open
 Library) passed except covers (86–88%); Em has since chosen Google Books alone
@@ -1295,7 +1299,7 @@ notes. None of these is fixed under this plan (E2).
 | F-07 | Run the R8 sign-in checklist with a fresh Google account and a fresh email, and the AudioLib password-reset email check (R8-05) | R8 |
 | F-08 | Submit `storylib.io/sitemap.xml` in Google Search Console | R9 |
 | F-09 | Create a Google Books API key and add it to Vercel env (`GOOGLE_BOOKS_API_KEY`). **Required**: Google Books is the chosen ebook catalogue (D-08), and the rerun on this key decides whether it is enough alone | R4 |
-| F-10 | Only if series ever falls back to Hardcover (D-08): create a Hardcover API token and add it to Vercel env (`HARDCOVER_TOKEN`). Not needed today (series passed) | R4, if needed |
+| F-10 | Only if series ever falls back to Hardcover (R4-00): create a Hardcover API token and add it to Vercel env (`HARDCOVER_TOKEN`). Not needed today (series passed) | R4, if needed |
 | F-11 | Only if D-08 adds Open Library for a field: choose a role contact address (not a personal one) for StoryLib's Open Library `User-Agent` | R4, if needed |
 | F-12 | Run spike item 8: copy one page of Kindle's *Manage Your Content and Devices* list into Paste a list on a preview deployment, and record the URL, steps and how many of 20 titles were identified | R4 (before R6-03) |
 | F-13 | Close spike item 5: export a real Libby timeline as JSON and as a spreadsheet (CSV), and record the `cover.format` value on ebook entries and whether any CSV column (including `Details`) shows the format. Until then `config.libby.timelineFormat` stays unverified and the guide doesn't promise ebook filtering | R4 (before R4-03 ships) |
