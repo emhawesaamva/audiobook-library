@@ -167,7 +167,9 @@ export function placeholderHue(title) {
 
 // ---- write-path shaping (used by db.js before every insert/update) ----
 
-const BOOK_COLUMNS = new Set([
+// Exported for test/mcp-scope-columns.test.js only, which probes the MCP write
+// boundary with every column here. Not for mutation.
+export const BOOK_COLUMNS = new Set([
   "profile_id", "parent_id", "is_series", "title", "author", "genre", "subgenre",
   "status", "rating", "loved", "notes", "year", "goodreads_rating", "goodreads_url",
   "cover_url", "narrator", "duration_minutes", "description", "date_started",
