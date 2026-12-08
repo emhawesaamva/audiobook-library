@@ -1,0 +1,20 @@
+{
+  "prompts": [
+    {
+      "name": "recommend_from_my_library",
+      "description": "Ask for an audiobook recommendation grounded in this library's taste profile.",
+      "arguments": [
+        {
+          "name": "mood",
+          "description": "What they're in the mood for. Optional.",
+          "required": false
+        },
+        {
+          "name": "count",
+          "description": "How many suggestions. Defaults to 5.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

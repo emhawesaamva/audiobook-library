@@ -2,7 +2,7 @@
 // tabs (Library / Stats / Recommend / Admin), and all data orchestration.
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import * as db from "./lib/db.js";
-import { fetchRecommendations } from "./lib/ai.js";
+import { fetchRecommendations, autoRecommendQuery } from "./lib/ai.js";
 import { searchBooks as metaSearch, resultToBook, libbyAvailability } from "./lib/metadata.js";
 import { getStatus, calcSeriesRating, flattenBooks, sameTitle, hasHold, today, withStatusEffects } from "./lib/bookUtils.js";
 import { booksNeedingLibbyCheck, toLibbyState } from "./lib/libbyStatus.js";
@@ -323,9 +323,7 @@ export default function App({ session, onSignOut }) {
           // some randomness so every new library starts differently.
           const isEmpty = books.length === 0;
           const recGenres = current.filter((b) => b.status === "recommended").map((b) => b.genre).filter(Boolean);
-          const query = isEmpty
-            ? `This library is brand new and completely empty — assume NOTHING about taste. Recommend one broadly beloved, very highly rated audiobook. Be a little random and surprising in your pick rather than defaulting to the single most famous option.${recGenres.length ? ` It must be from a COMPLETELY different genre than: ${recGenres.join(", ")}.` : ""} Do not suggest: ${excludeTitles.join(", ") || "none"}.`
-            : `Find me an audiobook ${lovedAuthors.length ? `similar to books by these loved authors: ${lovedAuthors.join(", ")}` : "that is highly rated and popular"}. Already in my library — do not suggest these: ${excludeTitles.join(", ") || "none"}. Return one well-known match.`;
+          const query = autoRecommendQuery({ isEmpty, recGenres, lovedAuthors, excludeTitles });
           let rec = null;
           try {
             const result = await fetchRecommendations({
