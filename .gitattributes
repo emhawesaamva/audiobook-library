@@ -1,0 +1,3 @@
+# Exported auth email templates are a byte-for-byte reference (plan R0-08,
+# INV-1(h)). Never convert their line endings.
+supabase/templates/** -text

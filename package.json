@@ -21,7 +21,8 @@
     "db:use-local": "node scripts/db-local.mjs",
     "backup": "node scripts/backup-legacy.js",
     "migrate": "node scripts/migrate-legacy.js",
-    "verify-migration": "node scripts/verify-migration.js"
+    "verify-migration": "node scripts/verify-migration.js",
+    "export:auth-templates": "node scripts/export-auth-templates.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
